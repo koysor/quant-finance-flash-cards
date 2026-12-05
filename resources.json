@@ -7527,6 +7527,28 @@
       }
     ]
   },
+  "financial-maths/compounding-conversion": {
+    "websites": [
+      {
+        "title": "Investopedia \u2014 Continuous Compounding",
+        "url": "https://www.investopedia.com/terms/c/continuouscompounding.asp"
+      },
+      {
+        "title": "Wikipedia \u2014 Compound interest",
+        "url": "https://en.wikipedia.org/wiki/Compound_interest"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Khan Academy \u2014 Introduction to compound interest and e",
+        "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/interest-tutorial/compound-interest-tutorial/v/introduction-to-compound-interest-and-e"
+      },
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      }
+    ]
+  },
   "financial-maths/day-count-conventions": {
     "websites": [
       {
@@ -8665,6 +8687,28 @@
       }
     ]
   },
+  "fixed-income/carry-and-roll-down": {
+    "websites": [
+      {
+        "title": "Investopedia \u2014 Roll-Down Return",
+        "url": "https://www.investopedia.com/terms/r/roll-down-return.asp"
+      },
+      {
+        "title": "Investopedia \u2014 Carry Trade",
+        "url": "https://www.investopedia.com/terms/c/carry-trade.asp"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+      },
+      {
+        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
+        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+      }
+    ]
+  },
   "fixed-income/cev-short-rate-smile": {
     "websites": [
       {
@@ -9007,6 +9051,50 @@
       }
     ]
   },
+  "fixed-income/curve-build-jacobian": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Jacobian matrix and determinant",
+        "url": "https://en.wikipedia.org/wiki/Jacobian_matrix_and_determinant"
+      },
+      {
+        "title": "Investopedia \u2014 Key Rate Duration",
+        "url": "https://www.investopedia.com/terms/k/keyrateduration.asp"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Khan Academy \u2014 The Jacobian matrix",
+        "url": "https://www.youtube.com/watch?v=bohL918kXQk"
+      },
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      }
+    ]
+  },
+  "fixed-income/curve-pillars": {
+    "websites": [
+      {
+        "title": "Investopedia \u2014 Key Rate Duration",
+        "url": "https://www.investopedia.com/terms/k/keyrateduration.asp"
+      },
+      {
+        "title": "Wikipedia \u2014 Bootstrapping (finance)",
+        "url": "https://en.wikipedia.org/wiki/Bootstrapping_(finance)"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+      }
+    ]
+  },
   "fixed-income/dai-singleton-classification": {
     "websites": [
       {
@@ -9073,6 +9161,72 @@
       }
     ]
   },
+  "fixed-income/discount-vs-projection-curve": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Multi-curve framework",
+        "url": "https://en.wikipedia.org/wiki/Multi-curve_framework"
+      },
+      {
+        "title": "Wikipedia \u2014 Interest rate swap",
+        "url": "https://en.wikipedia.org/wiki/Interest_rate_swap"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
+        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+      }
+    ]
+  },
+  "fixed-income/discount-vs-projection-risk": {
+    "websites": [
+      {
+        "title": "Investopedia \u2014 Basis Risk",
+        "url": "https://www.investopedia.com/terms/b/basisrisk.asp"
+      },
+      {
+        "title": "Wikipedia \u2014 Interest rate swap",
+        "url": "https://en.wikipedia.org/wiki/Interest_rate_swap"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+      }
+    ]
+  },
+  "fixed-income/discounting-switch-compensation": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Euro short-term rate",
+        "url": "https://en.wikipedia.org/wiki/Euro_short-term_rate"
+      },
+      {
+        "title": "Wikipedia \u2014 SOFR",
+        "url": "https://en.wikipedia.org/wiki/SOFR"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+      }
+    ]
+  },
   "fixed-income/discrete-time-affine-model": {
     "websites": [
       {
@@ -9092,6 +9246,28 @@
       {
         "title": "StatQuest \u2014 Linear Regression",
         "url": "https://www.youtube.com/watch?v=7ArmBVF2dCs"
+      }
+    ]
+  },
+  "fixed-income/dual-curve-bootstrapping": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Multi-curve framework",
+        "url": "https://en.wikipedia.org/wiki/Multi-curve_framework"
+      },
+      {
+        "title": "Wikipedia \u2014 Bootstrapping (finance)",
+        "url": "https://en.wikipedia.org/wiki/Bootstrapping_(finance)"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
+        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
       }
     ]
   },
@@ -9158,6 +9334,28 @@
       {
         "title": "Wikipedia \u2014 Short-rate model",
         "url": "https://en.wikipedia.org/wiki/Short-rate_model"
+      }
+    ]
+  },
+  "fixed-income/fed-funds-sofr-basis": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 SOFR",
+        "url": "https://en.wikipedia.org/wiki/SOFR"
+      },
+      {
+        "title": "Investopedia \u2014 Federal Funds Rate",
+        "url": "https://www.investopedia.com/terms/f/federalfundsrate.asp"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
       }
     ]
   },
@@ -9843,6 +10041,28 @@
       }
     ]
   },
+  "fixed-income/monotone-convex-interpolation": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Monotone cubic interpolation",
+        "url": "https://en.wikipedia.org/wiki/Monotone_cubic_interpolation"
+      },
+      {
+        "title": "Wikipedia \u2014 Bootstrapping (finance)",
+        "url": "https://en.wikipedia.org/wiki/Bootstrapping_(finance)"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
+        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+      }
+    ]
+  },
   "fixed-income/mortgage-backed-securities": {
     "websites": [
       {
@@ -10005,6 +10225,28 @@
       }
     ]
   },
+  "fixed-income/par-rate-vs-zero-rate-risk": {
+    "websites": [
+      {
+        "title": "Investopedia \u2014 Key Rate Duration",
+        "url": "https://www.investopedia.com/terms/k/keyrateduration.asp"
+      },
+      {
+        "title": "Wikipedia \u2014 Bootstrapping (finance)",
+        "url": "https://en.wikipedia.org/wiki/Bootstrapping_(finance)"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
+        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+      }
+    ]
+  },
   "fixed-income/prepayment-risk": {
     "websites": [
       {
@@ -10024,6 +10266,28 @@
       {
         "title": "Option-Adjusted Spread (OAS) for MBS \u2014 Bionic Turtle",
         "url": "https://www.youtube.com/watch?v=QarxYiJ7yWY"
+      }
+    ]
+  },
+  "fixed-income/price-alignment-interest": {
+    "websites": [
+      {
+        "title": "Investopedia \u2014 Variation Margin",
+        "url": "https://www.investopedia.com/terms/v/variationmargin.asp"
+      },
+      {
+        "title": "Wikipedia \u2014 Central counterparty clearing",
+        "url": "https://en.wikipedia.org/wiki/Central_counterparty_clearing"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
       }
     ]
   },
@@ -10134,6 +10398,50 @@
       {
         "title": "Wikipedia \u2014 Short-rate model",
         "url": "https://en.wikipedia.org/wiki/Short-rate_model"
+      }
+    ]
+  },
+  "fixed-income/september-2019-repo-spike": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 SOFR",
+        "url": "https://en.wikipedia.org/wiki/SOFR"
+      },
+      {
+        "title": "Investopedia \u2014 Repurchase Agreement (Repo)",
+        "url": "https://www.investopedia.com/terms/r/repurchaseagreement.asp"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+      }
+    ]
+  },
+  "fixed-income/settled-vs-collateralised-to-market": {
+    "websites": [
+      {
+        "title": "Investopedia \u2014 Variation Margin",
+        "url": "https://www.investopedia.com/terms/v/variationmargin.asp"
+      },
+      {
+        "title": "Wikipedia \u2014 Central counterparty clearing",
+        "url": "https://en.wikipedia.org/wiki/Central_counterparty_clearing"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
       }
     ]
   },
@@ -10659,6 +10967,28 @@
       }
     ]
   },
+  "fixed-income/yield-curve-calibration": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Hull\u2013White model",
+        "url": "https://en.wikipedia.org/wiki/Hull%E2%80%93White_model"
+      },
+      {
+        "title": "Wikipedia \u2014 Short-rate model",
+        "url": "https://en.wikipedia.org/wiki/Short-rate_model"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Term Structure Models (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+      }
+    ]
+  },
   "fixed-income/yield-curve-control": {
     "websites": [
       {
@@ -10876,6 +11206,28 @@
       {
         "title": "Wikipedia \u2014 Short-rate model",
         "url": "https://en.wikipedia.org/wiki/Short-rate_model"
+      }
+    ]
+  },
+  "fixed-income/zero-forward-discount-equivalence": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Discount factor",
+        "url": "https://en.wikipedia.org/wiki/Discount_factor"
+      },
+      {
+        "title": "Wikipedia \u2014 Forward rate",
+        "url": "https://en.wikipedia.org/wiki/Forward_rate"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
+        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+      },
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       }
     ]
   },
