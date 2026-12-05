@@ -13920,8 +13920,8 @@
   "machine-learning/glove": {
     "websites": [
       {
-        "title": "GloVe: Global Vectors for Word Representation \u2014 Stanford NLP",
-        "url": "https://nlp.stanford.edu/projects/glove/"
+        "title": "GloVe \u2014 Stanford NLP (GitHub)",
+        "url": "https://github.com/stanfordnlp/GloVe"
       },
       {
         "title": "GloVe \u2014 Wikipedia",
@@ -23105,8 +23105,8 @@
         "url": "https://en.wikipedia.org/wiki/Gauss%E2%80%93Markov_theorem"
       },
       {
-        "title": "Penn State STAT 414 \u2014 Gauss-Markov Theorem",
-        "url": "https://online.stat.psu.edu/stat415/lesson/7/7.2"
+        "title": "Statlect \u2014 Gauss-Markov Theorem",
+        "url": "https://www.statlect.com/fundamentals-of-statistics/Gauss-Markov-theorem"
       }
     ],
     "videos": [
@@ -24741,8 +24741,12 @@
   "stochastic-processes/backward-kolmogorov-equation": {
     "websites": [
       {
-        "title": "QuantStart \u2014 Deriving the Black-Scholes Equation",
-        "url": "https://www.quantstart.com/articles/Deriving-the-Black-Scholes-Equation/"
+        "title": "Wikipedia \u2014 Kolmogorov backward equations (diffusion)",
+        "url": "https://en.wikipedia.org/wiki/Kolmogorov_backward_equations_(diffusion)"
+      },
+      {
+        "title": "Wikipedia \u2014 Feynman\u2013Kac formula",
+        "url": "https://en.wikipedia.org/wiki/Feynman%E2%80%93Kac_formula"
       }
     ]
   },
