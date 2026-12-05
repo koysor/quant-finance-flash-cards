@@ -21,6 +21,13 @@ dev = [
     "ty>=1.2.0",
 ]
 
+[tool.pytest.ini_options]
+# Each app test copies the ~10 MB graph.db into its own tmp_path, about
+# 570 MB per run. Keeping every run's directories (pytest keeps the last
+# three) fills a small tmpfs /tmp and SQLite then fails with "disk I/O
+# error". Keep temp directories only for failed tests, for debugging.
+tmp_path_retention_policy = "failed"
+
 [tool.ruff.lint]
 # Bug-catching rules only (syntax errors, undefined names, unused imports).
 # Same set as the sibling repos; style is left to the author.
