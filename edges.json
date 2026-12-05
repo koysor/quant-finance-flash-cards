@@ -108,6 +108,12 @@
     "description": "The clearing economics framework explicitly compares the total cost of bilateral OTC trading against routing through a CCP, with multilateral netting at the CCP being the primary source of IM savings that drive clearing efficiency."
   },
   {
+    "source": "banking-regulation/clearing-economics",
+    "target": "fixed-income/discounting-switch-compensation",
+    "label": "context for",
+    "description": "Central clearing concentrates swaps in a few clearing houses, so a single change of discounting rate revalues the whole cleared market at once."
+  },
+  {
     "source": "banking-regulation/close-out-netting",
     "target": "banking-regulation/credit-value-adjustment-cva",
     "label": "reduces exposure input to",
@@ -574,6 +580,12 @@
     "target": "financial-maths/non-maturity-deposits",
     "label": "floors run-off of",
     "description": "Basel's LCR assigns prescribed run-off rates to different deposit categories, establishing a regulatory floor for how stable deposits can be assumed to be \u2014 this interacts with the behavioural assumptions used in NMD modelling."
+  },
+  {
+    "source": "banking-regulation/liquidity-coverage-ratio",
+    "target": "fixed-income/september-2019-repo-spike",
+    "label": "contributed to",
+    "description": "Liquidity requirements made large banks keep reserves rather than lend them in repo, removing the arbitrage that normally caps repo rates near the interest on reserves."
   },
   {
     "source": "banking-regulation/liquidity-coverage-ratio",
@@ -2740,6 +2752,12 @@
     "target": "calculus/natural-logarithm",
     "label": "applies to",
     "description": "Log laws apply to the natural logarithm ln \u2014 the identities ln(ab) = ln a + ln b and ln(a\u207f) = n ln a are used constantly in finance to convert multiplicative log-returns into additive sums."
+  },
+  {
+    "source": "calculus/logarithmic-and-exponential-functions",
+    "target": "financial-maths/compounding-conversion",
+    "label": "underpins",
+    "description": "The continuous-compounding limit (1 + r/m)^m \u2192 e^r and its inverse r_c = m ln(1 + r_m/m) are direct applications of the exponential and logarithm."
   },
   {
     "source": "calculus/logarithmic-and-exponential-functions",
@@ -8952,6 +8970,24 @@
     "description": "Margin requirements set the rules; collateral management is the operational process that executes them \u2014 calculating daily exposures, issuing margin calls, and tracking posted assets."
   },
   {
+    "source": "financial-maths/compounding-conversion",
+    "target": "financial-maths/day-count-conventions",
+    "label": "paired with",
+    "description": "A quoted rate is only fully specified by its compounding frequency together with its day count, and both must be converted before rates from different markets can be compared."
+  },
+  {
+    "source": "financial-maths/compounding-conversion",
+    "target": "financial-maths/time-value-of-money",
+    "label": "refines",
+    "description": "Time value of money calculations are only consistent when every rate is expressed in the same compounding convention, which is what conversion between frequencies guarantees."
+  },
+  {
+    "source": "financial-maths/compounding-conversion",
+    "target": "fixed-income/zero-forward-discount-equivalence",
+    "label": "feeds into",
+    "description": "Zero rates are quoted in many conventions, so converting compounding frequency is the step that turns a quoted rate into an unambiguous discount factor."
+  },
+  {
     "source": "financial-maths/day-count-conventions",
     "target": "fixed-income/yield-curve-regime",
     "label": "determines accrual in",
@@ -9649,6 +9685,18 @@
   },
   {
     "source": "financial-maths/repo-agreement",
+    "target": "fixed-income/fed-funds-sofr-basis",
+    "label": "drives",
+    "description": "SOFR is set from overnight Treasury repo trades, so repo funding stress, such as the September 2019 squeeze, moves SOFR and widens the basis with Fed Funds."
+  },
+  {
+    "source": "financial-maths/repo-agreement",
+    "target": "fixed-income/september-2019-repo-spike",
+    "label": "stressed in",
+    "description": "The September 2019 spike showed overnight repo rates can jump hundreds of basis points when reserves are scarce, raising funding costs for every leveraged repo position."
+  },
+  {
+    "source": "financial-maths/repo-agreement",
     "target": "risk/margin-requirements",
     "label": "analogous to",
     "description": "The repo haircut functions like an initial margin requirement \u2014 both protect the lender by requiring the borrower to have skin in the game, and both increase during market stress."
@@ -9922,6 +9970,12 @@
     "target": "fixed-income/cms-convexity-adjustment",
     "label": "used in",
     "description": "The derivative of the annuity factor with respect to the swap rate appears directly in the CMS convexity adjustment formula, quantifying how the annuity shrinks as rates rise."
+  },
+  {
+    "source": "fixed-income/annuity-factor",
+    "target": "fixed-income/discount-vs-projection-risk",
+    "label": "sizes",
+    "description": "Projection DV01 of a swap equals notional times the OIS annuity factor times one basis point, whatever the swap's current value."
   },
   {
     "source": "fixed-income/annuity-factor",
@@ -10260,6 +10314,18 @@
     "description": "The option-adjusted spread strips out the embedded call option's value from a callable bond's yield so that it can be compared fairly with non-callable bonds on an option-free basis \u2014 OAS is the primary tool for valuing callable bonds relative to the yield curve."
   },
   {
+    "source": "fixed-income/carry-and-roll-down",
+    "target": "derivatives/cost-of-carry-markets",
+    "label": "analogous to",
+    "description": "Carry in rates is the yield earned minus the funding paid, the same income-minus-financing logic that sets forward prices in cost-of-carry markets."
+  },
+  {
+    "source": "fixed-income/carry-and-roll-down",
+    "target": "risk/pnl-attribution",
+    "label": "component of",
+    "description": "In daily P&L explain for a rates book, carry and roll-down are the expected P&L from time passing, reported separately from P&L caused by quote moves."
+  },
+  {
     "source": "fixed-income/cev-short-rate-smile",
     "target": "fixed-income/interest-rate-cap-floor",
     "label": "explains smile in",
@@ -10348,6 +10414,18 @@
     "target": "banking-regulation/netting-set-csa",
     "label": "governed by",
     "description": "The Credit Support Annex (CSA) within the ISDA master agreement specifies the legal collateral rate c that determines which curve must be used for discounting \u2014 the CSA dictates the discount curve."
+  },
+  {
+    "source": "fixed-income/collateral-discounting",
+    "target": "fixed-income/discount-vs-projection-curve",
+    "label": "selects",
+    "description": "The collateral rate in the CSA determines which OIS curve serves as the discount curve, while the projection curve is left unchanged by the collateral terms."
+  },
+  {
+    "source": "fixed-income/collateral-discounting",
+    "target": "fixed-income/discounting-switch-compensation",
+    "label": "triggers",
+    "description": "Because the collateral rate sets the discount curve, a clearing house changing its collateral rate revalues every cleared trade and must compensate members in cash."
   },
   {
     "source": "fixed-income/collateral-discounting",
@@ -10572,6 +10650,42 @@
     "description": "The cross-currency basis spread in an xccy swap is the same quantity quoted in the cross-currency basis curve; a non-zero basis reflects funding imbalances between currencies that pure FX forward pricing cannot explain."
   },
   {
+    "source": "fixed-income/curve-build-jacobian",
+    "target": "fixed-income/curve-pillars",
+    "label": "maps risk onto",
+    "description": "The Jacobian converts sensitivities at the curve's pillar nodes into sensitivities to the quoted instrument at each pillar, giving bucketed par-rate risk."
+  },
+  {
+    "source": "fixed-income/curve-build-jacobian",
+    "target": "fixed-income/par-rate-vs-zero-rate-risk",
+    "label": "converts between",
+    "description": "The inverse Jacobian maps zero-rate node risk onto par-rate instrument risk, which is why the two bucketed reports differ for the same book."
+  },
+  {
+    "source": "fixed-income/curve-build-jacobian",
+    "target": "risk/key-rate-duration",
+    "label": "converts",
+    "description": "Key rate durations measured against zero-rate nodes become par-rate risk in executable swaps once multiplied by the inverse Jacobian."
+  },
+  {
+    "source": "fixed-income/curve-pillars",
+    "target": "fixed-income/dv01",
+    "label": "decomposes",
+    "description": "Bucketed DV01 splits a portfolio's total DV01 across curve pillars, with risk on cash flows between pillars allocated by the interpolation weights."
+  },
+  {
+    "source": "fixed-income/curve-pillars",
+    "target": "fixed-income/monotone-convex-interpolation",
+    "label": "interpolated by",
+    "description": "Between pillars the curve is determined purely by the interpolation scheme, and a local scheme such as monotone-convex keeps each pillar's risk confined to nearby buckets."
+  },
+  {
+    "source": "fixed-income/curve-pillars",
+    "target": "risk/key-rate-duration",
+    "label": "defines buckets for",
+    "description": "The pillars of a curve set the tenors at which key rate durations and bucketed DV01 are measured, so changing the pillars changes the risk report itself."
+  },
+  {
     "source": "fixed-income/dai-singleton-classification",
     "target": "fixed-income/affine-term-structure-models",
     "label": "classifies",
@@ -10614,6 +10728,54 @@
     "description": "Short-dated deposits are among the market instruments used to calibrate the near end of OIS and IBOR forward curves in the multi-curve framework."
   },
   {
+    "source": "fixed-income/discount-vs-projection-curve",
+    "target": "fixed-income/basis-curve",
+    "label": "spread measured by",
+    "description": "The basis curve records the gap between projection-curve forwards and OIS forwards at each tenor, which is why a floater discounted on OIS no longer prices at par."
+  },
+  {
+    "source": "fixed-income/discount-vs-projection-curve",
+    "target": "fixed-income/discount-vs-projection-risk",
+    "label": "splits risk into",
+    "description": "Separating discount and projection curves separates a swap's DV01 into sensitivity to OIS rates and sensitivity to the floating index forwards."
+  },
+  {
+    "source": "fixed-income/discount-vs-projection-curve",
+    "target": "fixed-income/dual-curve-bootstrapping",
+    "label": "built by",
+    "description": "Dual-curve bootstrapping is the procedure that turns quoted index swaps and a finished OIS discount curve into the projection curve, one maturity at a time."
+  },
+  {
+    "source": "fixed-income/discount-vs-projection-curve",
+    "target": "fixed-income/multi-curve-framework",
+    "label": "building block of",
+    "description": "The multi-curve framework is assembled from one discount curve shared by all trades plus a separate projection curve for each floating index and tenor."
+  },
+  {
+    "source": "fixed-income/discount-vs-projection-risk",
+    "target": "fixed-income/dv01",
+    "label": "decomposes",
+    "description": "Total parallel DV01 is the sum of projection DV01, about notional \u00d7 annuity \u00d7 1 bp, and discount DV01, which scales with the swap's current PV."
+  },
+  {
+    "source": "fixed-income/discount-vs-projection-risk",
+    "target": "fixed-income/tenor-basis-swap",
+    "label": "hedged with",
+    "description": "Discount risk against an index curve is removed with OIS or basis swaps, which move one curve against the other without changing outright index exposure."
+  },
+  {
+    "source": "fixed-income/discounting-switch-compensation",
+    "target": "financial-maths/sofr-ibor-transition",
+    "label": "part of",
+    "description": "The 2020 EUR and USD clearing-house discounting switches were key milestones of the move from IBOR and legacy overnight rates to risk-free rates."
+  },
+  {
+    "source": "fixed-income/discounting-switch-compensation",
+    "target": "fixed-income/discount-vs-projection-risk",
+    "label": "illustrates",
+    "description": "A discounting switch moves only the discount curve, so only discount risk is affected, and the USD switch needed basis swap allocations to restore members' risk profiles."
+  },
+  {
     "source": "fixed-income/discrete-time-affine-model",
     "target": "fixed-income/acm-model",
     "label": "framework for",
@@ -10632,10 +10794,34 @@
     "description": "The discrete-time VAR affine model is the exact discrete-time counterpart of the continuous-time general affine framework, producing the same exponential-affine bond pricing formula but estimated via matrix recursions instead of ODE solvers."
   },
   {
+    "source": "fixed-income/dual-curve-bootstrapping",
+    "target": "calculus/newton-raphson-method",
+    "label": "solved by",
+    "description": "When discount and projection curves depend on each other, every instrument must reprice at once, and the curve values are found with multidimensional Newton\u2013Raphson."
+  },
+  {
+    "source": "fixed-income/dual-curve-bootstrapping",
+    "target": "fixed-income/curve-build-jacobian",
+    "label": "produces",
+    "description": "A simultaneous Newton\u2013Raphson curve solve produces the Jacobian as a by-product, which desks then reuse to convert risk into hedge trades."
+  },
+  {
+    "source": "fixed-income/dual-curve-bootstrapping",
+    "target": "fixed-income/tenor-basis-swap",
+    "label": "calibrates to",
+    "description": "Tenor basis swaps are quoted against a finished projection curve, so each new index curve is bootstrapped after the curve it is quoted against."
+  },
+  {
     "source": "fixed-income/dv01",
     "target": "banking-regulation/interest-rate-tenor-vertices",
     "label": "mapped to",
     "description": "Under FRTB, every position's DV01 sensitivity must be assigned to the nearest prescribed tenor vertex \u2014 DV01 is the raw sensitivity measure that feeds directly into the FRTB interest rate delta capital calculation."
+  },
+  {
+    "source": "fixed-income/dv01",
+    "target": "fixed-income/carry-and-roll-down",
+    "label": "converts",
+    "description": "Roll-down is the change in par rate between maturities multiplied by DV01, and dividing carry plus roll-down by DV01 gives the break-even rate move."
   },
   {
     "source": "fixed-income/dv01",
@@ -10690,6 +10876,18 @@
     "target": "fixed-income/vasicek-ab-solutions",
     "label": "produces",
     "description": "Applying the exponential-affine ansatz to the Vasicek pricing PDE reduces it to two ODEs whose closed-form solutions are the B(\u03c4) saturation function and the A(\u03c4) convexity adjustment."
+  },
+  {
+    "source": "fixed-income/fed-funds-sofr-basis",
+    "target": "fixed-income/basis-curve",
+    "label": "example of",
+    "description": "The Fed Funds\u2013SOFR spread at each maturity forms a basis curve between two overnight benchmarks, one unsecured and one secured."
+  },
+  {
+    "source": "fixed-income/fed-funds-sofr-basis",
+    "target": "fixed-income/discounting-switch-compensation",
+    "label": "hedged during",
+    "description": "Cash compensation could not neutralise the change from Fed Funds to SOFR discount risk, so clearing houses allocated basis swaps to restore members' risk profiles."
   },
   {
     "source": "fixed-income/feller-condition",
@@ -11028,6 +11226,12 @@
     "description": "Ho-Lee bond option pricing is the limiting case of Hull-White bond option pricing when mean reversion a=0; Hull-White adds a non-zero a to control how fast the conditional bond vol sigma_P decays for long option tenors."
   },
   {
+    "source": "fixed-income/ho-lee-calibration",
+    "target": "fixed-income/yield-curve-calibration",
+    "label": "special case of",
+    "description": "The Ho\u2013Lee drift formula is the zero mean-reversion limit of general yield curve calibration, where the convexity term \u03c3\u00b2(1\u2212e^{\u22122\u03b1t})/(2\u03b1) reduces to \u03c3\u00b2t."
+  },
+  {
     "source": "fixed-income/ho-lee-model",
     "target": "computational-finance/trinomial-tree-short-rate",
     "label": "implemented via",
@@ -11292,6 +11496,18 @@
     "description": "DV01 is obtained by multiplying modified duration by the bond price and by 0.0001 \u2014 modified duration gives the percentage sensitivity whilst DV01 expresses the same risk in cash terms per basis point."
   },
   {
+    "source": "fixed-income/monotone-convex-interpolation",
+    "target": "fixed-income/spline-yield-curve",
+    "label": "alternative to",
+    "description": "Monotone-convex is preferred to cubic splines on many desks because it cannot overshoot into negative forwards and a bumped pillar moves only nearby intervals."
+  },
+  {
+    "source": "fixed-income/monotone-convex-interpolation",
+    "target": "fixed-income/yield-curve-calibration",
+    "label": "smooths input to",
+    "description": "Short-rate calibration depends on the slope of the forward curve, so the continuous forwards from monotone-convex interpolation give a smooth drift \u03b8(t) instead of the spikes produced by piecewise-flat forwards."
+  },
+  {
     "source": "fixed-income/mortgage-backed-securities",
     "target": "fixed-income/convexity",
     "label": "exhibits negative",
@@ -11431,6 +11647,12 @@
   },
   {
     "source": "fixed-income/overnight-index-swap",
+    "target": "fixed-income/fed-funds-sofr-basis",
+    "label": "quoted in",
+    "description": "Fed Funds OIS and SOFR OIS par rates at the same maturity differ by the Fed Funds\u2013SOFR basis, which reflects unsecured versus secured overnight funding."
+  },
+  {
+    "source": "fixed-income/overnight-index-swap",
     "target": "fixed-income/yield-curve",
     "label": "constructs",
     "description": "OIS rates at different tenors form the OIS discount curve, which has replaced the LIBOR curve as the standard for discounting collateralised derivatives and constructing the risk-free term structure."
@@ -11440,6 +11662,18 @@
     "target": "financial-maths/interest-rate-swap",
     "label": "defines rate for",
     "description": "The par swap rate is mathematically identical to the par bond coupon rate \u2014 the fixed leg of an interest rate swap is set to the par rate so the swap has zero value at inception, directly linking the par curve to swap pricing."
+  },
+  {
+    "source": "fixed-income/par-rate-vs-zero-rate-risk",
+    "target": "fixed-income/dv01",
+    "label": "buckets",
+    "description": "Both reports split the same total DV01 across maturities, differing only in whether zero rates or par quotes are bumped."
+  },
+  {
+    "source": "fixed-income/par-rate-vs-zero-rate-risk",
+    "target": "risk/key-rate-duration",
+    "label": "two views of",
+    "description": "Key rate durations can be measured by bumping zero-rate nodes or par quotes, and the choice changes how risk is spread across buckets."
   },
   {
     "source": "fixed-income/prepayment-risk",
@@ -11452,6 +11686,24 @@
     "target": "fixed-income/option-adjusted-spread",
     "label": "removed by",
     "description": "OAS strips the value of the embedded prepayment option from the MBS yield spread, enabling comparison between MBS and other non-callable instruments on a like-for-like basis."
+  },
+  {
+    "source": "fixed-income/price-alignment-interest",
+    "target": "fixed-income/collateral-discounting",
+    "label": "justifies",
+    "description": "Because PAI makes cleared collateral earn the overnight rate, the overnight curve is the funding rate, and hence the discount rate, for cleared swaps."
+  },
+  {
+    "source": "fixed-income/price-alignment-interest",
+    "target": "fixed-income/discounting-switch-compensation",
+    "label": "switched with",
+    "description": "The 2020 clearing-house switches changed the PAI rate and the discounting rate on the same day, since a mismatch would misprice cleared swaps against their own collateral."
+  },
+  {
+    "source": "fixed-income/price-alignment-interest",
+    "target": "fixed-income/settled-vs-collateralised-to-market",
+    "label": "renamed under",
+    "description": "Under settled-to-market, price alignment interest becomes the price alignment amount, a separate cash flow that reproduces the interest collateral would have earned."
   },
   {
     "source": "fixed-income/quantitative-easing",
@@ -11542,6 +11794,30 @@
     "target": "stochastic-processes/girsanov-theorem",
     "label": "derived via",
     "description": "The shift from the physical drift u to the risk-neutral drift u \u2212 \u03bbw is a Girsanov change of measure, transforming the physical Brownian dX^P to the risk-neutral dX^Q = dX^P + \u03bb dt."
+  },
+  {
+    "source": "fixed-income/september-2019-repo-spike",
+    "target": "fixed-income/fed-funds-sofr-basis",
+    "label": "widened",
+    "description": "SOFR rose to 5.25% while EFFR stayed near 2.30%, widening the secured-unsecured overnight basis to nearly 300 bp in one day."
+  },
+  {
+    "source": "fixed-income/september-2019-repo-spike",
+    "target": "fixed-income/quantitative-easing",
+    "label": "prompted",
+    "description": "The Fed responded by buying Treasury bills from October 2019 to rebuild reserves, an expansion of its balance sheet that it said was not monetary easing."
+  },
+  {
+    "source": "fixed-income/settled-vs-collateralised-to-market",
+    "target": "banking-regulation/leverage-ratio",
+    "label": "reduces exposure in",
+    "description": "Settling margin daily removes the trade's mark-to-market value from the balance sheet, cutting gross derivative exposure in the leverage ratio."
+  },
+  {
+    "source": "fixed-income/settled-vs-collateralised-to-market",
+    "target": "banking-regulation/sa-ccr-framework",
+    "label": "changes inputs to",
+    "description": "Settled-to-market trades have their value reset to zero daily, which lowers the replacement cost and changes the margin terms used in SA-CCR exposure."
   },
   {
     "source": "fixed-income/shifted-black-model",
@@ -11680,6 +11956,24 @@
     "target": "fixed-income/nelson-siegel-model",
     "label": "extends",
     "description": "The Svensson model adds a second curvature term to Nelson\u2013Siegel, allowing it to fit yield curves with two local extrema \u2014 a flexibility needed for curves with both a short-end and a mid-curve hump."
+  },
+  {
+    "source": "fixed-income/swap-curve-construction",
+    "target": "fixed-income/curve-pillars",
+    "label": "anchored at",
+    "description": "A swap curve is built by placing a pillar at the maturity of each calibrating deposit, future and swap, and interpolating only between those anchors."
+  },
+  {
+    "source": "fixed-income/swap-curve-construction",
+    "target": "fixed-income/discount-vs-projection-curve",
+    "label": "extended by",
+    "description": "Single-curve bootstrapping becomes dual-curve bootstrapping: the OIS discount curve is built first, then each projection curve is solved so that quoted swaps price to zero given those discount factors."
+  },
+  {
+    "source": "fixed-income/swap-curve-construction",
+    "target": "fixed-income/dual-curve-bootstrapping",
+    "label": "generalised by",
+    "description": "Single-curve bootstrapping solves for one discount factor per swap; dual-curve bootstrapping keeps the OIS discount factors fixed and solves for the index forward instead."
   },
   {
     "source": "fixed-income/swap-curve-construction",
@@ -11869,6 +12163,12 @@
   },
   {
     "source": "fixed-income/yield-curve",
+    "target": "fixed-income/carry-and-roll-down",
+    "label": "shape determines",
+    "description": "An upward-sloping curve gives receive-fixed positions positive roll-down, as a swap ages into a lower par rate on an unchanged curve."
+  },
+  {
+    "source": "fixed-income/yield-curve",
     "target": "linear-algebra/eigenvalues-and-eigenvectors",
     "label": "analysed via",
     "description": "PCA on the covariance matrix of yield curve changes decomposes movements into eigenvectors (level, slope, curvature) \u2014 typically three factors explain over 95% of all variation in interest rates."
@@ -11893,6 +12193,12 @@
   },
   {
     "source": "fixed-income/yield-curve-bootstrapping",
+    "target": "fixed-income/monotone-convex-interpolation",
+    "label": "paired with",
+    "description": "Bootstrapping fixes the discount factors at each pillar, and monotone-convex interpolation fills in the forwards between them without disturbing those repriced values."
+  },
+  {
+    "source": "fixed-income/yield-curve-bootstrapping",
     "target": "fixed-income/yield-curve",
     "label": "produces",
     "description": "Bootstrapping produces the yield curve that is the foundation for pricing all fixed-income instruments \u2014 the resulting discount factors, zero rates, and forward rates drive bond valuations, swap pricing, and derivatives hedging."
@@ -11902,6 +12208,18 @@
     "target": "fixed-income/zero-rate-curve",
     "label": "constructs",
     "description": "Bootstrapping is the standard method for constructing the zero rate curve from market instruments \u2014 it sequentially solves for discount factors that reprice deposits, futures, and swaps."
+  },
+  {
+    "source": "fixed-income/yield-curve-calibration",
+    "target": "fixed-income/hull-white-vol-calibration",
+    "label": "precedes",
+    "description": "Yield curve calibration is the first leg of Hull\u2013White calibration: once \u03b8(t) reproduces bond prices, the volatility parameters are fitted separately to caps or swaptions."
+  },
+  {
+    "source": "fixed-income/yield-curve-calibration",
+    "target": "stochastic-processes/hull-white-model",
+    "label": "pins drift of",
+    "description": "Calibrating Hull\u2013White to today's discount curve fixes its time-dependent drift \u03b8(t) from the slope, level and convexity of the forward curve, leaving only \u03b1 and \u03c3 free."
   },
   {
     "source": "fixed-income/yield-curve-control",
@@ -11956,6 +12274,12 @@
     "target": "fixed-income/yield-curve-bootstrapping",
     "label": "contrasts with",
     "description": "Yield curve fitting selects smooth parametric rates that minimise aggregate pricing errors, whereas bootstrapping solves exactly for the discount factor at each tenor \u2014 the two approaches trade off smoothness against exact instrument repricing."
+  },
+  {
+    "source": "fixed-income/yield-curve-fitting",
+    "target": "fixed-income/yield-curve-calibration",
+    "label": "feeds into",
+    "description": "Calibration needs a smooth, differentiable forward curve f(0,t), so the market curve must first be fitted or interpolated before the drift \u03b8(t) can be solved for exactly."
   },
   {
     "source": "fixed-income/yield-curve-inversion",
@@ -12073,9 +12397,39 @@
   },
   {
     "source": "fixed-income/zero-coupon-bond",
+    "target": "fixed-income/zero-forward-discount-equivalence",
+    "label": "defines",
+    "description": "The zero-coupon bond price is the discount factor P(0,T), the representation from which zero rates and forward rates are both read off by taking logarithms."
+  },
+  {
+    "source": "fixed-income/zero-coupon-bond",
     "target": "fixed-income/zero-rate-curve",
     "label": "defines",
     "description": "The zero-coupon bond's price P(0,T) is the discount factor from which zero rates are derived by inverting the compounding formula, so every point on the zero rate curve corresponds to one ZCB price."
+  },
+  {
+    "source": "fixed-income/zero-forward-discount-equivalence",
+    "target": "fixed-income/forward-rate-curve",
+    "label": "converts to",
+    "description": "Forward rates are the slope of \u2212ln P(0,T) between dates, so the choice of interpolation on discount factors or zero rates directly shapes the forward curve used to project floating coupons."
+  },
+  {
+    "source": "fixed-income/zero-forward-discount-equivalence",
+    "target": "fixed-income/monotone-convex-interpolation",
+    "label": "motivates",
+    "description": "Because interpolating zero rates or discount factors naively produces sawtooth or kinked forwards, the three-way equivalence motivates interpolating the forward curve directly with a scheme that preserves every discount factor."
+  },
+  {
+    "source": "fixed-income/zero-forward-discount-equivalence",
+    "target": "fixed-income/yield-curve-calibration",
+    "label": "feeds into",
+    "description": "Short-rate calibration needs the slope of the forward curve, so the interpolation choice between discount-factor pillars determines whether the calibrated drift \u03b8(t) is smooth or spiky."
+  },
+  {
+    "source": "fixed-income/zero-forward-discount-equivalence",
+    "target": "fixed-income/zero-rate-curve",
+    "label": "converts to",
+    "description": "A zero rate is the average of the forward rates out to its maturity, r(T) = \u2212ln P(0,T)/T, so the zero curve is one of three interchangeable views of the same term structure."
   },
   {
     "source": "fixed-income/zero-rate-curve",
@@ -15964,6 +16318,12 @@
     "target": "machine-learning/reconstruction-error-threshold",
     "label": "compared with",
     "description": "Both isolation forest and the autoencoder reconstruction error threshold produce anomaly scores that must be calibrated to the false-positive/false-negative cost asymmetry of the financial surveillance application."
+  },
+  {
+    "source": "machine-learning/jacobian-matrix",
+    "target": "fixed-income/curve-build-jacobian",
+    "label": "specialised to",
+    "description": "The curve build Jacobian is a Jacobian matrix of instrument quotes with respect to curve nodes, inverted via the chain rule to map node risk onto tradable instruments."
   },
   {
     "source": "machine-learning/jacobian-matrix",
@@ -24484,6 +24844,18 @@
     "target": "financial-maths/collateral-management",
     "label": "component of",
     "description": "Variation margin is the daily settlement component of collateral management \u2014 it ensures that the collateral held against a derivatives position tracks the current mark-to-market value rather than the value at trade inception."
+  },
+  {
+    "source": "risk/variation-margin",
+    "target": "fixed-income/price-alignment-interest",
+    "label": "accrues",
+    "description": "Cumulative variation margin held at a clearing house earns price alignment interest at the overnight rate, paid by the member holding the cash to the member who posted it."
+  },
+  {
+    "source": "risk/variation-margin",
+    "target": "fixed-income/settled-vs-collateralised-to-market",
+    "label": "classified as",
+    "description": "Daily variation margin can be treated legally either as collateral against an open trade or as a final settlement that resets the trade's value to zero."
   },
   {
     "source": "risk/variation-margin",
