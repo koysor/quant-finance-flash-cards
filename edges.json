@@ -6324,6 +6324,18 @@
     "description": "The geometric average Asian option has a closed-form price (Kemna-Vorst) and is highly correlated with the arithmetic average Asian option \u2014 it therefore serves as the canonical control variate for Monte Carlo pricing, substantially reducing variance in both classical simulation and TDBP training paths."
   },
   {
+    "source": "derivatives/autocallable",
+    "target": "derivatives/vega-hedging",
+    "label": "drives",
+    "description": "Issuers are left long volatility from the puts investors sell, and selling vega to hedge it holds down implied volatility on the underlying indices."
+  },
+  {
+    "source": "derivatives/autocallable",
+    "target": "derivatives/worst-of-autocallable",
+    "label": "extended by",
+    "description": "A worst-of autocallable applies the same call and knock-in tests to the worst-performing asset in a basket, raising the coupon and adding correlation risk."
+  },
+  {
     "source": "derivatives/bachelier-model",
     "target": "derivatives/black-scholes-equation",
     "label": "alternative to",
@@ -6379,6 +6391,12 @@
   },
   {
     "source": "derivatives/barrier-option",
+    "target": "derivatives/autocallable",
+    "label": "embedded in",
+    "description": "An autocallable's capital risk is a down-and-in put sold by the investor, and its early redemption is a sequence of digital up-barrier features."
+  },
+  {
+    "source": "derivatives/barrier-option",
     "target": "derivatives/black-scholes-equation",
     "label": "priced via",
     "description": "Under GBM with continuous monitoring, barrier option prices have closed-form expressions derived from the reflection principle \u2014 but discrete monitoring breaks this closed form, requiring numerical methods and making RL pricing on discretely monitored paths practically more accurate than the continuous-monitoring formula."
@@ -6430,6 +6448,12 @@
     "target": "derivatives/snell-envelope",
     "label": "restricts",
     "description": "The Bermudan option price is the Snell envelope restricted to the finite exercise date set T \u2014 rather than taking the supremum over all stopping times, only the exercise dates in T are considered, giving a smaller supremum and therefore a lower price than the corresponding American option."
+  },
+  {
+    "source": "derivatives/binary-option",
+    "target": "derivatives/autocallable",
+    "label": "building block of",
+    "description": "Each autocall observation pays a fixed coupon if the underlying is above the barrier, a digital payoff that makes the note sensitive to the skew at the call level."
   },
   {
     "source": "derivatives/binary-option",
@@ -8772,6 +8796,18 @@
     "description": "The distinction between weak and strong path dependence determines the pricing method: weakly path-dependent options admit augmented PDE solutions on a higher-dimensional grid, while strongly path-dependent options require Monte Carlo simulation over complete price paths."
   },
   {
+    "source": "derivatives/worst-of-autocallable",
+    "target": "volatility/correlation-smile",
+    "label": "sensitive to",
+    "description": "The knock-in event happens in sell-offs, where correlations rise, so worst-of prices depend on how correlation changes with market level."
+  },
+  {
+    "source": "derivatives/worst-of-autocallable",
+    "target": "volatility/dispersion-trading",
+    "label": "hedged with",
+    "description": "Dispersion trades, index volatility against single-stock volatility, are the main tool for managing the correlation exposure left by worst-of products."
+  },
+  {
     "source": "derivatives/xva",
     "target": "financial-maths/central-counterparty",
     "label": "mitigated by clearing at",
@@ -8860,6 +8896,18 @@
     "target": "financial-maths/net-interest-income",
     "label": "optimises",
     "description": "ALM optimises NII by managing the repricing profile of the banking book \u2014 the ALM desk decides how much rate risk to take in pursuit of higher net interest margins while staying within risk limits."
+  },
+  {
+    "source": "financial-maths/avellaneda-stoikov-market-making",
+    "target": "financial-maths/bid-ask-spread",
+    "label": "derives",
+    "description": "Avellaneda\u2013Stoikov derives the optimal spread as compensation for inventory risk plus a mark-up set by how fast fill probability falls with distance from the mid."
+  },
+  {
+    "source": "financial-maths/avellaneda-stoikov-market-making",
+    "target": "financial-maths/optimal-execution",
+    "label": "counterpart to",
+    "description": "Optimal execution liquidates a given position at least cost, while market making controls inventory continuously around zero; both trade off price risk against trading cost."
   },
   {
     "source": "financial-maths/banking-book-interest-rate-hedging",
@@ -9184,6 +9232,24 @@
     "target": "derivatives/triangular-arbitrage",
     "label": "constrains",
     "description": "Cross rates built from two quotes against a common currency must agree with the direct quote, and triangular arbitrage is what enforces it."
+  },
+  {
+    "source": "financial-maths/glosten-milgrom-adverse-selection",
+    "target": "financial-maths/avellaneda-stoikov-market-making",
+    "label": "complements",
+    "description": "Avellaneda\u2013Stoikov sets the spread from inventory risk and Glosten\u2013Milgrom from information risk; practical market-making models combine both."
+  },
+  {
+    "source": "financial-maths/glosten-milgrom-adverse-selection",
+    "target": "financial-maths/bid-ask-spread",
+    "label": "explains",
+    "description": "Glosten\u2013Milgrom shows that a bid-ask spread exists even with no inventory or order costs, as compensation for losses to informed traders."
+  },
+  {
+    "source": "financial-maths/glosten-milgrom-adverse-selection",
+    "target": "financial-maths/price-discovery-markets",
+    "label": "drives",
+    "description": "Each trade reveals part of the informed traders' information, so the market maker's Bayesian quote updates move prices towards the true value."
   },
   {
     "source": "financial-maths/haircut",
@@ -9697,6 +9763,12 @@
   },
   {
     "source": "financial-maths/repo-agreement",
+    "target": "fixed-income/treasury-basis-trade",
+    "label": "funds",
+    "description": "The cash Treasury leg is financed in repo, so the trade's profit depends on rolling repo at a rate below the implied repo rate."
+  },
+  {
+    "source": "financial-maths/repo-agreement",
     "target": "risk/margin-requirements",
     "label": "analogous to",
     "description": "The repo haircut functions like an initial margin requirement \u2014 both protect the lender by requiring the borrower to have skin in the game, and both increase during market stress."
@@ -10164,6 +10236,12 @@
     "description": "Net basis equals the delivery option value after stripping carry; it is the quantity a basis trader earns by being long cash CTD and short futures, as compensation for selling the short's delivery optionality."
   },
   {
+    "source": "fixed-income/bond-futures-basis",
+    "target": "fixed-income/treasury-basis-trade",
+    "label": "traded via",
+    "description": "The Treasury basis trade earns the gap between the implied repo rate in the futures basis and the actual repo rate paid to fund the bond."
+  },
+  {
     "source": "fixed-income/bond-hedging-argument",
     "target": "fixed-income/fixed-income-pricing-pde",
     "label": "derives",
@@ -10362,6 +10440,12 @@
     "description": "The CTD bond's DV01 divided by its conversion factor gives the futures contract's effective DV01, which sets the number of contracts needed to hedge a given interest rate exposure."
   },
   {
+    "source": "fixed-income/cheapest-to-deliver",
+    "target": "fixed-income/treasury-basis-trade",
+    "label": "determines",
+    "description": "The basis trade is set up in the cheapest-to-deliver bond, whose implied repo rate is the highest among the deliverable bonds."
+  },
+  {
     "source": "fixed-income/cir-bond-price-formula",
     "target": "fixed-income/affine-term-structure-models",
     "label": "instance of",
@@ -10504,6 +10588,12 @@
     "target": "fixed-income/cheapest-to-deliver",
     "label": "determines",
     "description": "The conversion factor is the multiplier used to compute invoice prices; the CTD is the bond for which actual market price most exceeds the futures price times CF, making it the rational choice for the short to deliver."
+  },
+  {
+    "source": "fixed-income/conversion-factor",
+    "target": "fixed-income/implied-repo-rate",
+    "label": "input to",
+    "description": "The futures invoice price is the futures price times the conversion factor plus accrued interest, the amount that sets each deliverable bond's implied repo rate."
   },
   {
     "source": "fixed-income/convexity",
@@ -11272,6 +11362,24 @@
     "target": "fixed-income/calibration-degrees-of-freedom",
     "label": "complements",
     "description": "Yield-curve calibration uses the infinite-dimensional function theta(t) to match bond prices; volatility calibration uses the finite pair (alpha, sigma) to match the vol surface \u2014 together they exhaust the free parameters of the Hull-White model."
+  },
+  {
+    "source": "fixed-income/implied-repo-rate",
+    "target": "fixed-income/bond-futures-basis",
+    "label": "links to",
+    "description": "The gap between the CTD's implied repo rate and the market repo rate is the net basis, the value of the futures seller's delivery options."
+  },
+  {
+    "source": "fixed-income/implied-repo-rate",
+    "target": "fixed-income/cheapest-to-deliver",
+    "label": "identifies",
+    "description": "The deliverable bond with the highest implied repo rate is the cheapest to deliver, and the futures price tracks that bond."
+  },
+  {
+    "source": "fixed-income/implied-repo-rate",
+    "target": "fixed-income/treasury-basis-trade",
+    "label": "signals",
+    "description": "When the implied repo rate is above market repo, futures are rich to cash, and the leveraged basis trade earns the difference."
   },
   {
     "source": "fixed-income/inflation-linked-bonds",
@@ -12094,6 +12202,18 @@
     "target": "fixed-income/interest-rate-market-price-of-risk",
     "label": "explains why",
     "description": "The traded vs non-traded distinction explains why \u03bb cannot be eliminated from fixed-income pricing: unlike a traded stock, the short rate cannot hedge itself so its risk premium must be explicitly specified."
+  },
+  {
+    "source": "fixed-income/treasury-basis-trade",
+    "target": "financial-maths/leverage",
+    "label": "depends on",
+    "description": "A basis of a few tens of basis points becomes an attractive return only with leverage of 50 times or more, which makes the trade fragile to margin calls."
+  },
+  {
+    "source": "fixed-income/treasury-basis-trade",
+    "target": "fixed-income/september-2019-repo-spike",
+    "label": "exposed by",
+    "description": "A repo spike raises the funding cost of every leveraged basis position at once, as in September 2019 and again in the March 2020 unwind."
   },
   {
     "source": "fixed-income/two-factor-framework",
@@ -20838,6 +20958,30 @@
     "description": "Factor loadings in the Fama\u2013French model are estimated by regressing excess returns on the three factor time series \u2014 the regression minimises the variance of the residual to find the best-fitting sensitivities."
   },
   {
+    "source": "portfolio-theory/fama-macbeth-regression",
+    "target": "portfolio-theory/capital-asset-pricing-model",
+    "label": "tests",
+    "description": "Regressing each period's returns on estimated market betas tests the CAPM prediction that expected return rises linearly with beta."
+  },
+  {
+    "source": "portfolio-theory/fama-macbeth-regression",
+    "target": "portfolio-theory/fama-french-three-factor-model",
+    "label": "tests",
+    "description": "Fama\u2013MacBeth cross-sectional regressions are the standard way to test whether the market, size and value factors carry significant risk premia."
+  },
+  {
+    "source": "portfolio-theory/fama-macbeth-regression",
+    "target": "portfolio-theory/security-market-line",
+    "label": "estimates slope of",
+    "description": "The average Fama\u2013MacBeth slope on beta is the empirical slope of the security market line, which is historically flatter than CAPM predicts."
+  },
+  {
+    "source": "portfolio-theory/fama-macbeth-regression",
+    "target": "portfolio-theory/shanken-correction",
+    "label": "corrected by",
+    "description": "Fama\u2013MacBeth standard errors ignore the estimation error in first-pass betas, which the Shanken correction adds back so that factor premia are not overstated."
+  },
+  {
     "source": "portfolio-theory/fundamental-law-of-active-management",
     "target": "financial-maths/factor-investing",
     "label": "justifies breadth of",
@@ -21660,6 +21804,12 @@
     "description": "The Security Market Line is the graphical representation of the CAPM equation \u2014 it plots expected return against beta, making the linear risk-return trade-off visually explicit."
   },
   {
+    "source": "portfolio-theory/shanken-correction",
+    "target": "portfolio-theory/sharpe-ratio",
+    "label": "scaled by",
+    "description": "The Shanken variance multiplier is one plus the factor's squared Sharpe ratio, so high-Sharpe and non-traded factors need the largest correction."
+  },
+  {
     "source": "portfolio-theory/sharpe-ratio",
     "target": "financial-maths/return-on-investment",
     "label": "uses",
@@ -22006,6 +22156,12 @@
     "target": "stochastic-processes/brownian-motion",
     "label": "characterises paths of",
     "description": "Almost sure statements are central to Brownian motion theory: paths are almost surely continuous, almost surely nowhere differentiable, and have almost surely infinite variation \u2014 each is a probability-one event, meaning the set of exceptional paths is measure-zero but not logically empty."
+  },
+  {
+    "source": "probability/bayes-theorem",
+    "target": "financial-maths/glosten-milgrom-adverse-selection",
+    "label": "applied in",
+    "description": "Glosten\u2013Milgrom quotes are Bayesian posteriors: the ask is the expected value given a buy, the bid the expected value given a sell."
   },
   {
     "source": "probability/bayes-theorem",
@@ -22366,6 +22522,12 @@
     "target": "probability/probability-density-function",
     "label": "described by",
     "description": "Every continuous random variable is completely characterised by its PDF f_X(x) \u2014 the PDF gives the density from which all probabilities, moments, and quantiles are derived."
+  },
+  {
+    "source": "probability/copulas",
+    "target": "derivatives/worst-of-autocallable",
+    "label": "models",
+    "description": "The probability that the worst asset breaches a barrier depends on the joint distribution of the underlyings, which copulas and correlation matrices describe."
   },
   {
     "source": "probability/copulas",
@@ -23964,6 +24126,30 @@
     "description": "VaR violates the subadditivity axiom of coherence \u2014 merging portfolios can increase VaR, penalising diversification \u2014 which is the central motivation for replacing VaR with coherent alternatives like Expected Shortfall."
   },
   {
+    "source": "risk/component-var",
+    "target": "portfolio-theory/risk-budgeting",
+    "label": "same maths as",
+    "description": "Component VaR and risk budgeting both use the Euler decomposition w_i \u2202R/\u2202w_i; one allocates limits and capital to desks, the other sets portfolio weights."
+  },
+  {
+    "source": "risk/component-var",
+    "target": "portfolio-theory/risk-parity",
+    "label": "special case",
+    "description": "Risk parity is the allocation in which every asset's component risk is equal, the risk contributions that component VaR measures."
+  },
+  {
+    "source": "risk/component-var",
+    "target": "risk/expected-shortfall",
+    "label": "extends to",
+    "description": "Expected shortfall is also homogeneous of degree one, so the same Euler decomposition gives component ES for capital allocation under FRTB."
+  },
+  {
+    "source": "risk/component-var",
+    "target": "risk/incremental-var",
+    "label": "contrasted with",
+    "description": "Component VaR divides the risk already in a book among its positions, while incremental VaR measures the risk a whole new trade would add; marginal VaR links the two for small trades."
+  },
+  {
     "source": "risk/counterparty-credit-risk",
     "target": "financial-maths/central-counterparty",
     "label": "transferred to",
@@ -24292,6 +24478,12 @@
     "target": "statistics/square-root-rule",
     "label": "uses to scale horizon",
     "description": "Historical simulation produces a 1-day VaR estimate; the square-root rule then scales it to longer horizons (e.g. 10-day for Basel regulatory capital) by multiplying by the square root of the number of holding days."
+  },
+  {
+    "source": "risk/incremental-var",
+    "target": "risk/stress-testing",
+    "label": "complemented by",
+    "description": "Incremental VaR checks a trade against a statistical limit, while stress tests check how the trade behaves in extreme scenarios that VaR does not capture."
   },
   {
     "source": "risk/initial-margin",
@@ -24802,6 +24994,18 @@
     "target": "risk/coherent-risk-measure",
     "label": "violates",
     "description": "Value at Risk is NOT a coherent risk measure because it can violate subadditivity \u2014 merging two portfolios can result in a VaR that is greater than the sum of the individual VaRs, discouraging diversification."
+  },
+  {
+    "source": "risk/value-at-risk",
+    "target": "risk/component-var",
+    "label": "decomposed by",
+    "description": "Component VaR splits portfolio VaR into additive contributions by position or desk, using the fact that VaR is homogeneous of degree one."
+  },
+  {
+    "source": "risk/value-at-risk",
+    "target": "risk/incremental-var",
+    "label": "measures change in",
+    "description": "Incremental VaR is the difference between portfolio VaR with and without a new trade, the quantity checked against desk limits before trading."
   },
   {
     "source": "risk/value-at-risk",
@@ -26017,6 +26221,12 @@
   },
   {
     "source": "statistics/factor-models",
+    "target": "portfolio-theory/fama-macbeth-regression",
+    "label": "estimated by",
+    "description": "Fama\u2013MacBeth turns a factor model's betas into estimated risk premia by averaging period-by-period cross-sectional slopes."
+  },
+  {
+    "source": "statistics/factor-models",
     "target": "statistics/principal-component-analysis",
     "label": "estimated via",
     "description": "Statistical factor models use PCA to extract the dominant eigenvectors of the covariance matrix as factors \u2014 the eigenvalues determine how many factors to retain."
@@ -26842,6 +27052,12 @@
     "target": "stochastic-processes/ornstein-uhlenbeck-process",
     "label": "fitted from",
     "description": "The discrete solution of the OU SDE is an AR(1) regression, so the reversion speed and equilibrium level fall straight out of the fitted slope and intercept of a spread regressed on its own lag."
+  },
+  {
+    "source": "statistics/measurement-error",
+    "target": "portfolio-theory/shanken-correction",
+    "label": "motivates",
+    "description": "Betas estimated in the first pass are regressors measured with error, the errors-in-variables problem that biases and understates uncertainty in second-pass premia."
   },
   {
     "source": "statistics/measurement-error",
@@ -28789,6 +29005,12 @@
   },
   {
     "source": "stochastic-processes/hamilton-jacobi-bellman",
+    "target": "financial-maths/avellaneda-stoikov-market-making",
+    "label": "solved via",
+    "description": "The Avellaneda\u2013Stoikov quotes come from solving the market maker's HJB equation for exponential utility over terminal wealth."
+  },
+  {
+    "source": "stochastic-processes/hamilton-jacobi-bellman",
     "target": "stochastic-processes/backward-kolmogorov-equation",
     "label": "generalises",
     "description": "The backward Kolmogorov equation is the HJB equation with no control term \u2014 when the control supremum is removed and the drift and diffusion are fixed, the HJB reduces to the backward Kolmogorov equation, which is why the Black-Scholes PDE (a special case with no control) has this structure."
@@ -29362,6 +29584,12 @@
     "target": "derivatives/merton-jump-diffusion-pricing",
     "label": "jump arrivals in",
     "description": "Merton jump-diffusion uses a Poisson process N(t) with intensity lambda to count the number of sudden stock-price jumps, adding a discontinuous jump component to the continuous GBM diffusion term."
+  },
+  {
+    "source": "stochastic-processes/poisson-process",
+    "target": "financial-maths/avellaneda-stoikov-market-making",
+    "label": "models fills in",
+    "description": "Order fills arrive as a Poisson process whose intensity decays exponentially with the quote's distance from the mid-price."
   },
   {
     "source": "stochastic-processes/poisson-process",
@@ -30196,6 +30424,12 @@
     "target": "volatility/variance-swap",
     "label": "settled by",
     "description": "Variance swaps pay the difference between realised and implied variance, making them the purest instrument for monetising the implied-vs-realised spread without path-dependent Greeks."
+  },
+  {
+    "source": "volatility/local-volatility",
+    "target": "derivatives/autocallable",
+    "label": "used to price",
+    "description": "Autocallables are priced by Monte Carlo under local or stochastic volatility, because the far-out knock-in put depends heavily on the smile."
   },
   {
     "source": "volatility/local-volatility",

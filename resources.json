@@ -5469,6 +5469,28 @@
       }
     ]
   },
+  "derivatives/autocallable": {
+    "websites": [
+      {
+        "title": "Investopedia \u2014 Autocallable Note",
+        "url": "https://www.investopedia.com/terms/a/autocallable-note.asp"
+      },
+      {
+        "title": "Investopedia \u2014 Barrier Option",
+        "url": "https://www.investopedia.com/terms/b/barrieroption.asp"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Khan Academy \u2014 Put options",
+        "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/derivative-securities/put-call-options/v/put-option-basics"
+      }
+    ]
+  },
   "derivatives/bachelier-model": {
     "websites": [
       {
@@ -7383,6 +7405,28 @@
       }
     ]
   },
+  "derivatives/worst-of-autocallable": {
+    "websites": [
+      {
+        "title": "Investopedia \u2014 Autocallable Note",
+        "url": "https://www.investopedia.com/terms/a/autocallable-note.asp"
+      },
+      {
+        "title": "Wikipedia \u2014 Copula (probability theory)",
+        "url": "https://en.wikipedia.org/wiki/Copula_(probability_theory)"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+      }
+    ]
+  },
   "derivatives/xva": {
     "websites": [
       {
@@ -7460,6 +7504,28 @@
       {
         "title": "FDIC \u2014 Interest Rate Risk Management",
         "url": "https://www.fdic.gov/resources/bankers/capital-markets/interest-rate-risk/"
+      }
+    ]
+  },
+  "financial-maths/avellaneda-stoikov-market-making": {
+    "websites": [
+      {
+        "title": "Investopedia \u2014 Market Maker",
+        "url": "https://www.investopedia.com/terms/m/marketmaker.asp"
+      },
+      {
+        "title": "Wikipedia \u2014 Market maker",
+        "url": "https://en.wikipedia.org/wiki/Market_maker"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
       }
     ]
   },
@@ -7722,6 +7788,28 @@
       {
         "title": "What are Base and Quote Currencies?",
         "url": "https://www.youtube.com/watch?v=r5OVPsV-Hqc"
+      }
+    ]
+  },
+  "financial-maths/glosten-milgrom-adverse-selection": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Adverse selection",
+        "url": "https://en.wikipedia.org/wiki/Adverse_selection"
+      },
+      {
+        "title": "Investopedia \u2014 Bid-Ask Spread",
+        "url": "https://www.investopedia.com/terms/b/bid-askspread.asp"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
       }
     ]
   },
@@ -9799,6 +9887,28 @@
       }
     ]
   },
+  "fixed-income/implied-repo-rate": {
+    "websites": [
+      {
+        "title": "Investopedia \u2014 Implied Repo Rate",
+        "url": "https://www.investopedia.com/terms/i/impliedreporate.asp"
+      },
+      {
+        "title": "Investopedia \u2014 Cheapest to Deliver (CTD)",
+        "url": "https://www.investopedia.com/terms/c/cheapest-to-deliver.asp"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+      },
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      }
+    ]
+  },
   "fixed-income/inflation-linked-bonds": {
     "websites": [
       {
@@ -10816,6 +10926,28 @@
       {
         "title": "Wikipedia \u2014 Girsanov theorem",
         "url": "https://en.wikipedia.org/wiki/Girsanov_theorem"
+      }
+    ]
+  },
+  "fixed-income/treasury-basis-trade": {
+    "websites": [
+      {
+        "title": "Investopedia \u2014 Basis Trading",
+        "url": "https://www.investopedia.com/terms/b/basis-trading.asp"
+      },
+      {
+        "title": "Investopedia \u2014 Repurchase Agreement (Repo)",
+        "url": "https://www.investopedia.com/terms/r/repurchaseagreement.asp"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+      },
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       }
     ]
   },
@@ -18581,6 +18713,28 @@
       }
     ]
   },
+  "portfolio-theory/fama-macbeth-regression": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Fama\u2013MacBeth regression",
+        "url": "https://en.wikipedia.org/wiki/Fama%E2%80%93MacBeth_regression"
+      },
+      {
+        "title": "Investopedia \u2014 Fama and French Three Factor Model",
+        "url": "https://www.investopedia.com/terms/f/famaandfrenchthreefactormodel.asp"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
+        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+      }
+    ]
+  },
   "portfolio-theory/fundamental-law-of-active-management": {},
   "portfolio-theory/hansen-jagannathan-bound": {
     "websites": [
@@ -19203,6 +19357,28 @@
       {
         "title": "Corporate Finance Institute \u2014 Security Market Line",
         "url": "https://corporatefinanceinstitute.com/resources/valuation/security-market-line-sml/"
+      }
+    ]
+  },
+  "portfolio-theory/shanken-correction": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Fama\u2013MacBeth regression",
+        "url": "https://en.wikipedia.org/wiki/Fama%E2%80%93MacBeth_regression"
+      },
+      {
+        "title": "Wikipedia \u2014 Errors-in-variables models",
+        "url": "https://en.wikipedia.org/wiki/Errors-in-variables_models"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
+        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
       }
     ]
   },
@@ -21246,6 +21422,28 @@
       }
     ]
   },
+  "risk/component-var": {
+    "websites": [
+      {
+        "title": "Investopedia \u2014 Value at Risk (VaR)",
+        "url": "https://www.investopedia.com/terms/v/var.asp"
+      },
+      {
+        "title": "Wikipedia \u2014 Value at risk",
+        "url": "https://en.wikipedia.org/wiki/Value_at_risk"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
+        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+      }
+    ]
+  },
   "risk/counterparty-credit-risk": {
     "websites": [
       {
@@ -21507,6 +21705,28 @@
       {
         "title": "MIT OpenCourseWare \u2014 Introduction to Probability (RES.6-012)",
         "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/"
+      }
+    ]
+  },
+  "risk/incremental-var": {
+    "websites": [
+      {
+        "title": "Investopedia \u2014 Value at Risk (VaR)",
+        "url": "https://www.investopedia.com/terms/v/var.asp"
+      },
+      {
+        "title": "Wikipedia \u2014 Value at risk",
+        "url": "https://en.wikipedia.org/wiki/Value_at_risk"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
+        "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
+      },
+      {
+        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
       }
     ]
   },
