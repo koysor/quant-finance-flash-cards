@@ -433,7 +433,7 @@ def card_detail(card_id: str) -> ResponseReturnValue:
 
 
 @bp.post("/card/<path:card_id>/remove-link")
-def remove_link(card_id: str) -> Response:
+def remove_link(card_id: str) -> ResponseReturnValue:
     """
     Delete a single outgoing edge from a card.
 

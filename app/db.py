@@ -25,7 +25,7 @@ import json
 import logging
 import os
 import sqlite3
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
@@ -78,7 +78,7 @@ _bulk_conn: sqlite3.Connection | None = None
 
 
 @contextmanager
-def bulk_connection() -> Iterator[sqlite3.Connection]:
+def bulk_connection() -> Generator[sqlite3.Connection]:
     """
     Share one connection and one transaction between all ``db.py`` calls made
     outside a request context (startup card load), then commit and close it.
