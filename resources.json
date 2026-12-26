@@ -3996,8 +3996,8 @@
         "url": "https://en.wikipedia.org/wiki/Mean-field_game_theory"
       },
       {
-        "title": "Mean Field Games and Applications in Economics and Finance \u2013 arXiv",
-        "url": "https://arxiv.org/abs/1903.09395"
+        "title": "Applications of Mean Field Games in Financial Engineering and Economic Theory \u2014 Carmona (arXiv)",
+        "url": "https://arxiv.org/abs/2012.05237"
       }
     ],
     "videos": [
@@ -4928,7 +4928,7 @@
         "url": "https://www.youtube.com/watch?v=2pWv7GOvuf0"
       },
       {
-        "title": "MIT OpenCourseWare \u2014 Reinforcement Learning (6.S890)",
+        "title": "MIT OpenCourseWare \u2014 Dynamic Programming and Stochastic Control (6.231)",
         "url": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/"
       }
     ]
@@ -11478,10 +11478,6 @@
       {
         "title": "MIT OCW 18.06 Linear Algebra (Gilbert Strang)",
         "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
-      },
-      {
-        "title": "StatQuest \u2014 Linear Regression and the OLS Normal Equations",
-        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
       }
     ]
   },
@@ -12086,7 +12082,7 @@
         "url": "https://en.wikipedia.org/wiki/Stochastic_gradient_descent#Mini-batch_gradient_descent"
       },
       {
-        "title": "Practical recommendations for gradient-based training \u2014 LeCun et al.",
+        "title": "Practical recommendations for gradient-based training \u2014 Bengio (arXiv)",
         "url": "https://arxiv.org/abs/1206.5533"
       }
     ],
@@ -12516,8 +12512,8 @@
         "url": "https://en.wikipedia.org/wiki/Markov_decision_process#Extensions_and_generalizations"
       },
       {
-        "title": "Constrained MDPs and Safe Reinforcement Learning \u2013 arXiv",
-        "url": "https://arxiv.org/abs/2012.11990"
+        "title": "Constrained Policy Optimization \u2014 Achiam et al. (arXiv)",
+        "url": "https://arxiv.org/abs/1705.10528"
       }
     ],
     "videos": [
@@ -14190,8 +14186,8 @@
         "url": "https://en.wikipedia.org/wiki/Inverse_reinforcement_learning"
       },
       {
-        "title": "Maximum Entropy Inverse Reinforcement Learning \u2013 arXiv (Ziebart et al.)",
-        "url": "https://arxiv.org/abs/2106.01358"
+        "title": "Maximum Entropy Inverse Reinforcement Learning \u2014 Ziebart et al. (AAAI 2008)",
+        "url": "https://cdn.aaai.org/AAAI/2008/AAAI08-227.pdf"
       }
     ],
     "videos": [
@@ -23419,8 +23415,8 @@
     ],
     "videos": [
       {
-        "title": "StatQuest \u2014 Wilcoxon rank-sum test",
-        "url": "https://www.statstutor.ac.uk/resources/uploaded/mannwhitney.pdf"
+        "title": "Non-parametric tests - Sign test, Wilcoxon signed rank, Mann-Whitney \u2013 zedstatistics",
+        "url": "https://www.youtube.com/watch?v=IcLSKko2tsg"
       }
     ]
   },
@@ -24469,8 +24465,8 @@
     ],
     "videos": [
       {
-        "title": "StatQuest \u2014 Wilcoxon signed-rank test",
-        "url": "https://www.statstutor.ac.uk/resources/uploaded/mannwhitney.pdf"
+        "title": "Non-parametric tests - Sign test, Wilcoxon signed rank, Mann-Whitney \u2013 zedstatistics",
+        "url": "https://www.youtube.com/watch?v=IcLSKko2tsg"
       }
     ]
   },
@@ -25029,7 +25025,7 @@
         "url": "https://en.wikipedia.org/wiki/Hawkes_process"
       },
       {
-        "title": "Point Processes in Finance \u2014 arXiv Survey",
+        "title": "Hawkes Processes \u2014 Laub, Taimre & Pollett (arXiv)",
         "url": "https://arxiv.org/abs/1507.02822"
       }
     ],
