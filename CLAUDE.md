@@ -149,10 +149,9 @@ Each card is a single `.md` file in `cards/<topic>/`. The loader uses regex (not
 
 ## URL Validation Hook
 
-`scripts/validate_urls.py` checks every URL in `resources.json` using async HEAD requests (GET fallback on 405). It runs automatically:
+`scripts/validate_urls.py` checks URLs in `resources.json` using async HEAD requests (GET fallback on 405). `youtube.com` and Investopedia links are not checked, because they block automated requests.
 
-- **Claude Code:** `PreToolUse` hook in `.claude/settings.json` fires on `git commit` when `resources.json` is staged
-- **Git:** pre-commit hook in `.git/hooks/` (not committed — run `bash scripts/install_hooks.sh` after cloning)
+The git pre-commit hook in `.git/hooks/` (not committed — run `bash scripts/install_hooks.sh` after cloning) checks the cards whose entries changed in the staged `resources.json`, and stops the commit if a link is broken.
 
 Run manually: `uv run python scripts/validate_urls.py --force` checks every URL, which takes many minutes; `--card <card-id>` checks one card's in seconds.
 

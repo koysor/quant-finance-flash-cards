@@ -125,7 +125,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for a full explanation of how the layers 
 | Script | Purpose |
 |---|---|
 | `scripts/build_static.py` | Renders the site to `dist/` for production (`--prefix /flashcards --out dist`). Fails on any broken link. Linux or WSL only. CI runs it. |
-| `scripts/validate_urls.py` | Validates every URL in `resources.json` with async HEAD requests. Runs automatically on commit when `resources.json` is staged. Run manually with `uv run python scripts/validate_urls.py --force`, or add `--card <card-id>` to check one card's URLs. |
+| `scripts/validate_urls.py` | Validates every URL in `resources.json` with async HEAD requests. On commit, the git hook checks the cards changed in `resources.json` (`--changed`) and stops the commit on a broken link. Run manually with `uv run python scripts/validate_urls.py --force`, or add `--card <card-id>` to check one card's URLs. |
 | `scripts/update_readme_stats.py` | Recounts cards, topics, and edges, then updates the stats line in `README.md`. Runs automatically on commit when `cards/` or `edges.json` is staged. |
 | `scripts/install_hooks.sh` | Installs the pre-commit hook into `.git/hooks/`. Run once after cloning: `bash scripts/install_hooks.sh`. |
 

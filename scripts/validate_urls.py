@@ -11,6 +11,7 @@ Usage::
     validate_urls.py                    # every URL, if resources.json is staged
     validate_urls.py --force            # every URL
     validate_urls.py --card risk/x      # one card's URLs
+    validate_urls.py --changed          # cards changed in the staged resources.json
 """
 
 import argparse
@@ -59,6 +60,32 @@ def resources_staged() -> bool:
         return True
 
 
+def staged_changes() -> dict:
+    """
+    Cards whose entry in the staged resources.json differs from the last commit.
+
+    Reads the git index rather than the working tree, so it checks exactly what
+    is about to be committed. Deleted cards have no links left to check.
+    """
+
+    def committed(revision: str) -> dict:
+        result = subprocess.run(
+            ["git", "show", f"{revision}:{RESOURCES_PATH.name}"],
+            cwd=RESOURCES_PATH.parent,
+            capture_output=True,
+            encoding="utf-8",
+        )
+        # A missing file (the first commit of it) counts as empty.
+        return json.loads(result.stdout) if result.returncode == 0 else {}
+
+    before = committed("HEAD")
+    return {
+        card: entry
+        for card, entry in committed("").items()
+        if before.get(card) != entry
+    }
+
+
 async def check_url(
     session: aiohttp.ClientSession,
     semaphore: asyncio.Semaphore,
@@ -104,20 +131,7 @@ async def check_url(
     return card_id, category, title, url, ok
 
 
-async def main(card_id: str | None = None) -> int:
-    try:
-        with open(RESOURCES_PATH) as f:
-            resources = json.load(f)
-    except Exception as e:
-        print(f"Error reading resources.json: {e}")
-        return 1
-
-    if card_id is not None:
-        if card_id not in resources:
-            print(f"No resources for card '{card_id}' in resources.json")
-            return 1
-        resources = {card_id: resources[card_id]}
-
+async def main(resources: dict) -> int:
     tasks = []
     semaphore = asyncio.Semaphore(CONCURRENCY)
     headers = {"User-Agent": USER_AGENT}
@@ -160,19 +174,39 @@ def cli(arguments: list[str]) -> int:
         action="store_true",
         help="check even if resources.json is not staged",
     )
-    parser.add_argument(
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument(
         "--card",
         metavar="ID",
         help="check one card's URLs only, e.g. derivatives/margrabe-formula",
     )
+    scope.add_argument(
+        "--changed",
+        action="store_true",
+        help="check only the cards changed in the staged resources.json",
+    )
     options = parser.parse_args(arguments)
 
-    # Naming a card is an explicit request, so it does not depend on git staging.
-    if options.card is None and not options.force and not resources_staged():
-        print("resources.json not staged — skipping URL validation")
-        return 0
+    if options.changed:
+        resources = staged_changes()
+        print(f"Checking the links of {len(resources)} changed card(s)")
+    else:
+        # Naming a card is an explicit request, so it ignores git staging.
+        if options.card is None and not options.force and not resources_staged():
+            print("resources.json not staged — skipping URL validation")
+            return 0
+        try:
+            resources = json.loads(RESOURCES_PATH.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            print(f"Error reading resources.json: {error}")
+            return 1
+        if options.card is not None:
+            if options.card not in resources:
+                print(f"No resources for card '{options.card}' in resources.json")
+                return 1
+            resources = {options.card: resources[options.card]}
 
-    return asyncio.run(main(options.card))
+    return asyncio.run(main(resources))
 
 
 if __name__ == "__main__":

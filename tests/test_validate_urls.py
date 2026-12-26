@@ -1,6 +1,7 @@
 """The URL validator can be limited to one card (no network is used)."""
 
 import json
+import subprocess
 
 import pytest
 
@@ -40,3 +41,30 @@ def test_force_checks_every_card(checked):
 def test_unknown_card_fails(checked):
     assert validate_urls.cli(["--card", "risk/missing"]) == 1
     assert checked == []
+
+
+def test_changed_checks_only_staged_changes(checked):
+    path = validate_urls.RESOURCES_PATH
+
+    def git(*arguments):
+        identity = ["-c", "user.name=t", "-c", "user.email=t@example.com"]
+        subprocess.run(
+            ["git", *identity, *arguments],
+            cwd=path.parent,
+            check=True,
+            capture_output=True,
+        )
+
+    git("init")
+    git("add", path.name)
+    git("commit", "--no-verify", "-m", "first")
+    resources = json.loads(path.read_text(encoding="utf-8"))
+    resources["risk/c"] = {"websites": [{"title": "c", "url": "https://c.test"}]}
+    path.write_text(json.dumps(resources), encoding="utf-8")
+    git("add", path.name)
+    # An unstaged edit is not part of the commit, so it is not checked.
+    resources["risk/a"] = {"websites": [{"title": "a", "url": "https://a.test"}]}
+    path.write_text(json.dumps(resources), encoding="utf-8")
+
+    assert validate_urls.cli(["--changed"]) == 0
+    assert checked == ["https://c.test"]
