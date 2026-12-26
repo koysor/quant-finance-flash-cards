@@ -1,8 +1,8 @@
 """Validate all URLs in resources.json.
 
 Sends async HEAD requests (falling back to GET on 405) to every URL.
-For YouTube URLs, performs a deeper check to detect "Video Unavailable" pages
-which normally return 200 OK.
+YouTube videos and playlists are looked up through YouTube's oEmbed endpoint
+instead, because the page of a removed video still returns 200 OK.
 
 Exits non-zero if any URL is unreachable, which blocks the commit.
 
@@ -30,6 +30,7 @@ CONCURRENCY = 20
 HOST_CONCURRENCY = 4
 MAX_ATTEMPTS = 4
 RETRY_STATUSES = {429, 500, 502, 503, 504}
+YOUTUBE_OEMBED = "https://www.youtube.com/oembed"
 _host_semaphores: dict[str, asyncio.Semaphore] = {}
 
 
@@ -86,6 +87,17 @@ def staged_changes() -> dict:
     }
 
 
+def _is_youtube_item(url: str) -> bool:
+    """True for a YouTube video or playlist, which oEmbed can look up."""
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if host == "youtu.be":
+        return True
+    if host != "youtube.com" and not host.endswith(".youtube.com"):
+        return False
+    return parsed.path in ("/watch", "/playlist")
+
+
 async def check_url(
     session: aiohttp.ClientSession,
     semaphore: asyncio.Semaphore,
@@ -98,26 +110,31 @@ async def check_url(
     title = entry["title"]
 
     # Domains that block automated requests regardless of method — treat as always OK.
-    # youtube.com rate-limits and blocks bot GETs even for live videos.
-    SKIP_DOMAINS = ("www.investopedia.com", "financeunlocked.com", "youtube.com")
+    SKIP_DOMAINS = ("www.investopedia.com", "financeunlocked.com")
     host = (urlparse(url).hostname or "").lower()
     if any(host == d or host.endswith("." + d) for d in SKIP_DOMAINS):
         return card_id, category, title, url, True
 
-    host = (urlparse(url).hostname or "").lower()
+    youtube = _is_youtube_item(url)
     async with semaphore, _host_semaphore(host):
         ok = False
         for attempt in range(MAX_ATTEMPTS):
             retry_after = 0.0
             try:
-                # General URL check
-                async with session.head(url, allow_redirects=True) as resp:
+                request = (
+                    session.get(YOUTUBE_OEMBED, params={"url": url, "format": "json"})
+                    if youtube
+                    else session.head(url, allow_redirects=True)
+                )
+                async with request as resp:
                     status = resp.status
-                    if status == 405:
+                    if status == 405 and not youtube:
                         async with session.get(url, allow_redirects=True) as resp2:
                             status = resp2.status
                             resp = resp2
-                    ok = status < 400
+                    # oEmbed answers 401 for a video that exists but cannot be
+                    # embedded, and 400, 403 or 404 for a missing or private one.
+                    ok = status < 400 or (youtube and status == 401)
                     if status in RETRY_STATUSES:
                         retry_after = float(resp.headers.get("Retry-After", 0) or 0)
             except aiohttp.ClientError, asyncio.TimeoutError:

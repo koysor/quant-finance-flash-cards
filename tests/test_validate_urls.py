@@ -1,7 +1,9 @@
 """The URL validator can be limited to one card (no network is used)."""
 
+import asyncio
 import json
 import subprocess
+from typing import Any
 
 import pytest
 
@@ -68,3 +70,52 @@ def test_changed_checks_only_staged_changes(checked):
 
     assert validate_urls.cli(["--changed"]) == 0
     assert checked == ["https://c.test"]
+
+
+class FakeSession:
+    """Answers every request with one status and records what was asked."""
+
+    def __init__(self, status):
+        self.status, self.headers, self.requests = status, {}, []
+
+    def get(self, url, **options):
+        self.requests.append((url, options.get("params")))
+        return self
+
+    head = get
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *exc):
+        return False
+
+
+def check(url, status):
+    session: Any = FakeSession(status)
+    result = asyncio.run(
+        validate_urls.check_url(
+            session,
+            asyncio.Semaphore(1),
+            "risk/a",
+            "videos",
+            {"title": "t", "url": url},
+        )
+    )
+    return result[4], session.requests
+
+
+@pytest.mark.parametrize(
+    ("status", "ok"), [(200, True), (401, True), (400, False), (404, False)]
+)
+def test_youtube_video_is_looked_up(status, ok):
+    url = "https://www.youtube.com/watch?v=abc"
+    assert check(url, status) == (
+        ok,
+        [(validate_urls.YOUTUBE_OEMBED, {"url": url, "format": "json"})],
+    )
+
+
+def test_other_pages_are_requested_directly():
+    url = "https://example.com/page"
+    assert check(url, 401) == (False, [(url, None)])

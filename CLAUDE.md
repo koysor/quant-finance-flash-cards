@@ -149,7 +149,7 @@ Each card is a single `.md` file in `cards/<topic>/`. The loader uses regex (not
 
 ## URL Validation Hook
 
-`scripts/validate_urls.py` checks URLs in `resources.json` using async HEAD requests (GET fallback on 405). `youtube.com` and Investopedia links are not checked, because they block automated requests.
+`scripts/validate_urls.py` checks URLs in `resources.json` using async HEAD requests (GET fallback on 405). YouTube videos and playlists are looked up through YouTube's oEmbed endpoint, since the page of a removed video still returns 200. Investopedia links are not checked, because it blocks automated requests.
 
 The git pre-commit hook in `.git/hooks/` (not committed — run `bash scripts/install_hooks.sh` after cloning) checks the cards whose entries changed in the staged `resources.json`, and stops the commit if a link is broken.
 
