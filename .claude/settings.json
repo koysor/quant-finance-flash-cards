@@ -2,8 +2,7 @@
   "permissions": {
     "allow": [
       "Bash(uv run python scripts/validate_urls.py --force*)",
-      "Bash(curl -s *)",
-      "Bash(curl -sI *)"
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://127.0.0.1:5000/card/*)"
     ]
   }
 }
