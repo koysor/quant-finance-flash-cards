@@ -81,7 +81,7 @@ This reproduces the committed files byte-for-byte, so the diff shows only the en
 Run the URL validator against only the new card's resources to catch broken links before they enter the repository:
 
 ```bash
-uv run python scripts/validate_urls.py --force
+uv run python scripts/validate_urls.py --force --card <topic-slug>/<concept-slug>
 ```
 
 If any URLs fail validation:

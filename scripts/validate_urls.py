@@ -5,8 +5,15 @@ For YouTube URLs, performs a deeper check to detect "Video Unavailable" pages
 which normally return 200 OK.
 
 Exits non-zero if any URL is unreachable, which blocks the commit.
+
+Usage::
+
+    validate_urls.py                    # every URL, if resources.json is staged
+    validate_urls.py --force            # every URL
+    validate_urls.py --card risk/x      # one card's URLs
 """
 
+import argparse
 import asyncio
 import json
 import subprocess
@@ -97,13 +104,19 @@ async def check_url(
     return card_id, category, title, url, ok
 
 
-async def main() -> int:
+async def main(card_id: str | None = None) -> int:
     try:
         with open(RESOURCES_PATH) as f:
             resources = json.load(f)
     except Exception as e:
         print(f"Error reading resources.json: {e}")
         return 1
+
+    if card_id is not None:
+        if card_id not in resources:
+            print(f"No resources for card '{card_id}' in resources.json")
+            return 1
+        resources = {card_id: resources[card_id]}
 
     tasks = []
     semaphore = asyncio.Semaphore(CONCURRENCY)
@@ -140,10 +153,27 @@ async def main() -> int:
     return 0
 
 
-if __name__ == "__main__":
-    # When run directly (not as a module), check git staging
-    if "--force" not in sys.argv and not resources_staged():
-        print("resources.json not staged — skipping URL validation")
-        sys.exit(0)
+def cli(arguments: list[str]) -> int:
+    parser = argparse.ArgumentParser(description="Check the URLs in resources.json.")
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="check even if resources.json is not staged",
+    )
+    parser.add_argument(
+        "--card",
+        metavar="ID",
+        help="check one card's URLs only, e.g. derivatives/margrabe-formula",
+    )
+    options = parser.parse_args(arguments)
 
-    sys.exit(asyncio.run(main()))
+    # Naming a card is an explicit request, so it does not depend on git staging.
+    if options.card is None and not options.force and not resources_staged():
+        print("resources.json not staged — skipping URL validation")
+        return 0
+
+    return asyncio.run(main(options.card))
+
+
+if __name__ == "__main__":
+    sys.exit(cli(sys.argv[1:]))
