@@ -40,6 +40,8 @@ if [ "$code" != "200" ]; then echo "FAILED ($code)"; tail -30 app.log; fi
 
 Run `uv run pytest`. Tests copy the database and `edges.json` into a temp directory, so they never modify the real ones. Rendering behaviour (URL prefix, static asset hashes, `base.js`, no cookies, read-only connections, dedented templates) is covered by `tests/test_rendering.py`. The static build (URL→file mapping, link check, browser stand-ins, path routes) is covered by `tests/test_static_build.py`, which builds a subset of pages; CI's `static-build` job runs the full build. A malformed card or unknown topic raises `ValueError` at startup.
 
+`uv run python scripts/check_cards.py [path]` checks the mechanical authoring rules (structure, metadata, topic, spelling, maths syntax). `tests/test_cards.py` runs its error checks over every card, so an error blocks the deploy; tag count and section length only warn.
+
 Also verify changes by starting the server and checking:
 1. The card appears on the index page under the correct topic
 2. The card detail page renders correctly, including maths

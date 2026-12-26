@@ -1,10 +1,12 @@
 ---
 name: validate-card
 description: Validate a flash card's structure, metadata, spelling, and finance relevance
-allowed-tools: Read, Grep, Glob
+allowed-tools: Read, Grep, Glob, Bash
 ---
 
-Validate the card at the given path (or all cards if no path given). Check each of these strictly:
+Validate the card at the given path (or all cards if no path given). First run `uv run python scripts/check_cards.py <path>`, which decides items 2 to 4, most of 1 and 5, and warns about tag count and section length. Report its findings as they are, then judge items 6 and 7 yourself and check for bare `$` currency (item 5), which the script does not.
+
+The rules:
 
 1. **Structure** — has exactly these sections in order: `# Title`, `**Topic:**`, `**Tags:**`, `---`, `## Definition`, `## Key Formula`, `## Example`, `## Remember`. Note: `**Level:**` is **not** a recognised metadata field — flag if present.
 2. **Topic** — value matches a key in `TOPIC_COLOURS` in `app/routes.py` exactly (case-sensitive)

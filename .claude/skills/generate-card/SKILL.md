@@ -1,7 +1,7 @@
 ---
 name: generate-card
 description: Generate a new flash card and its edges from a concept name
-allowed-tools: Read, Write, Glob, Edit, Bash, WebFetch, WebSearch
+allowed-tools: Read, Write, Glob, Edit, Bash, WebFetch, WebSearch, Agent
 ---
 
 Generate a flash card for the concept: $ARGUMENTS
@@ -92,7 +92,21 @@ If any URLs fail validation:
 
 Do **not** proceed to the next step until validation passes with zero failures.
 
-## Step 6 — Restart the app
+## Step 6 — Check the card
+
+First run the mechanical checks and fix every error and warning:
+
+```bash
+uv run python scripts/check_cards.py cards/<topic-slug>/<concept-slug>.md
+```
+
+Then have the maths checked by someone who did not write it. Start one subagent with the Agent tool (a fresh agent, not a fork, so it does not inherit your reasoning) and this prompt:
+
+> Review the flash card at `<card path>`. Do not edit any file. First rework its numerical example yourself from the inputs it states, using Python where that helps, and only then compare your result with the card's. Check also that the definition and key formula are correct, with every symbol and assumption right, and that the example uses that formula. Reply `PASS`, or `FAIL` followed by each error, its correction and the calculation that shows it. Report only errors of fact or arithmetic, not style.
+
+On `FAIL`, check each point, fix the ones that are right, re-run the script and send the card to a new subagent. Stop after two rounds: if it still fails, tell the user what is disputed instead of reporting the card as verified. If you cannot start a subagent, say in the summary that the maths was not independently checked.
+
+## Step 7 — Restart the app
 
 Delete `graph.db` and restart the Flask dev server so the new card and edges are loaded.
 
@@ -121,11 +135,11 @@ A genuine `FAILED` means the loader rejected something: a malformed card, a `**T
 
 If the tool you use to background the server terminates it when the call returns, launch it as a background task instead of with `&`, then poll with the same `curl` check.
 
-## Step 7 — Summary
+## Step 8 — Summary
 
 Report what was created: the card path, and a table of new edges (source → target, label, description).
 
-## Step 8 — Suggest related cards
+## Step 9 — Suggest related cards
 
 Suggest 3-5 related concepts that would make good future flash cards. These should be concepts that:
 - Are closely related to the newly created card
