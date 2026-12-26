@@ -110,7 +110,11 @@ async def check_url(
     title = entry["title"]
 
     # Domains that block automated requests regardless of method — treat as always OK.
-    SKIP_DOMAINS = ("www.investopedia.com", "financeunlocked.com")
+    SKIP_DOMAINS = (
+        "www.investopedia.com",
+        "financeunlocked.com",
+        "link.springer.com",
+    )
     host = (urlparse(url).hostname or "").lower()
     if any(host == d or host.endswith("." + d) for d in SKIP_DOMAINS):
         return card_id, category, title, url, True

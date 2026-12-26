@@ -2268,12 +2268,12 @@
     ],
     "videos": [
       {
-        "title": "Khan Academy \u2014 Linear Interpolation",
-        "url": "https://www.youtube.com/watch?v=Mq-1xRYcjTA"
+        "title": "Explained: Linear Interpolation [Math] \u2013 JoshTheEngineer",
+        "url": "https://www.youtube.com/watch?v=Cvc-XalN_kk"
       },
       {
-        "title": "The Organic Chemistry Tutor \u2014 Interpolation",
-        "url": "https://www.youtube.com/watch?v=WBa_QDBMSR4"
+        "title": "Interpolation \u2013 Maths Genie",
+        "url": "https://www.youtube.com/watch?v=ip0XBBBY6A8"
       }
     ]
   },
@@ -2312,8 +2312,8 @@
         "url": "https://www.youtube.com/watch?v=p_di4Zn4wz4"
       },
       {
-        "title": "MIT OpenCourseWare \u2014 Existence and Uniqueness of Solutions",
-        "url": "https://www.youtube.com/watch?v=kf0BzXMWMrI"
+        "title": "Ordinary Differential Equations 9 | Lipschitz Continuity \u2013 The Bright Side of Mathematics",
+        "url": "https://www.youtube.com/watch?v=d1dvGoqyXLM"
       }
     ]
   },
@@ -2632,12 +2632,12 @@
     ],
     "videos": [
       {
-        "title": "Khan Academy \u2014 Piecewise Functions",
-        "url": "https://www.youtube.com/watch?v=mJNNBz-6BbQ"
+        "title": "Graphing Piecewise Functions - Precalculus \u2013 The Organic Chemistry Tutor",
+        "url": "https://www.youtube.com/watch?v=Uzw9tsGq2Pw"
       },
       {
-        "title": "The Organic Chemistry Tutor \u2014 Piecewise Functions",
-        "url": "https://www.youtube.com/watch?v=WXm9-GGQ0eM"
+        "title": "Evaluating Piecewise Functions | PreCalculus \u2013 The Organic Chemistry Tutor",
+        "url": "https://www.youtube.com/watch?v=OYOXMyFKotc"
       }
     ]
   },
@@ -2654,8 +2654,8 @@
     ],
     "videos": [
       {
-        "title": "Khan Academy \u2014 Piecewise Functions",
-        "url": "https://www.youtube.com/watch?v=mJNNBz-6BbQ"
+        "title": "Piecewise Linear Functions \u2013 Michael Fulkerson",
+        "url": "https://www.youtube.com/watch?v=5NPRd9pzCVQ"
       },
       {
         "title": "3Blue1Brown \u2014 But what is a Neural Network?",
@@ -3190,12 +3190,12 @@
     ],
     "videos": [
       {
-        "title": "NumberphileVersion \u2014 Splines and interpolation basics",
-        "url": "https://www.youtube.com/watch?v=CSVBGKe2ors"
+        "title": "Akima Interpolation in Python | Weighted Slopes Explained with Example \u2013 AGEOFDATA",
+        "url": "https://www.youtube.com/watch?v=7Z2Nf8zb0bs"
       },
       {
-        "title": "MIT OpenCourseWare \u2014 Interpolation",
-        "url": "https://www.youtube.com/watch?v=nyKvedCUYNc"
+        "title": "Akima Spline interpolation in Microsoft Excel with Data Curve Fit Creator Add-in \u2013 SRS1Software",
+        "url": "https://www.youtube.com/watch?v=lnlNDWd299c"
       }
     ]
   },
@@ -3271,16 +3271,6 @@
         "title": "Wikipedia \u2014 Local volatility",
         "url": "https://en.wikipedia.org/wiki/Local_volatility"
       }
-    ],
-    "videos": [
-      {
-        "title": "QuantPy \u2014 Local volatility and Dupire's equation",
-        "url": "https://www.youtube.com/watch?v=nMNhAoNyLgg"
-      },
-      {
-        "title": "Baruch MFE / Volatility Trading lecture \u2014 Dupire local volatility",
-        "url": "https://www.youtube.com/watch?v=g1t5Wp8notk"
-      }
     ]
   },
   "computational-finance/approximate-entropy": {
@@ -3318,12 +3308,12 @@
     ],
     "videos": [
       {
-        "title": "Average True Range (ATR) \u2014 Corporate Finance Institute",
-        "url": "https://www.youtube.com/watch?v=RNjfQbMLv3Q"
+        "title": "Master The ATR Indicator (Most Useful Indicator On The PLANET!) \u2013 The Trading Channel (The Trading Channel)",
+        "url": "https://www.youtube.com/watch?v=FsrKOqRlXMo"
       },
       {
-        "title": "ATR Indicator Explained \u2014 Trading 212",
-        "url": "https://www.youtube.com/watch?v=r0P2jCVvFNQ"
+        "title": "Top 3 Strategies to Profit From the ATR Indicator (Prop Trader Secrets) \u2013 SMB Capital",
+        "url": "https://www.youtube.com/watch?v=LA-ppgrPdC8"
       }
     ]
   },
@@ -3348,12 +3338,12 @@
     ],
     "videos": [
       {
-        "title": "Bollinger Bands Explained \u2014 Investopedia",
-        "url": "https://www.youtube.com/watch?v=5Jll1JeNVGY"
+        "title": "Bollinger Bands: Beginner Guide \u2013 Trading 212",
+        "url": "https://www.youtube.com/watch?v=13oogPJwWAM"
       },
       {
-        "title": "Bollinger Bands \u2014 Trading 212",
-        "url": "https://www.youtube.com/watch?v=bOl4sVaKpL0"
+        "title": "How to Use Bollinger Bands\u00ae \u2013 Charles Schwab",
+        "url": "https://www.youtube.com/watch?v=j5l5nfvP6Dg"
       }
     ]
   },
@@ -3454,8 +3444,8 @@
         "url": "https://www.youtube.com/watch?v=fSytzGwwBVw"
       },
       {
-        "title": "ritvikmath \u2014 Time Series Cross Validation",
-        "url": "https://www.youtube.com/watch?v=wSYSI0Q6xT0"
+        "title": "Combinatorial Purged Cross-Validation Explained \u2013 Quantoisseur",
+        "url": "https://www.youtube.com/watch?v=hDQssGntmFA"
       }
     ]
   },
@@ -3702,8 +3692,8 @@
         "url": "https://www.youtube.com/watch?v=fSytzGwwBVw"
       },
       {
-        "title": "ritvikmath \u2014 Time Series Cross Validation",
-        "url": "https://www.youtube.com/watch?v=wSYSI0Q6xT0"
+        "title": "Financial Cross-Validation (Purging, Embargoing & CPCV) \u2013 One Minute Finance",
+        "url": "https://www.youtube.com/watch?v=OnKFv1yhqhM"
       }
     ]
   },
@@ -3754,8 +3744,8 @@
     ],
     "videos": [
       {
-        "title": "Baruch MFE / Volatility Trading lecture \u2014 Dupire local volatility",
-        "url": "https://www.youtube.com/watch?v=g1t5Wp8notk"
+        "title": "PDE | Finite differences: introduction \u2013 commutant",
+        "url": "https://www.youtube.com/watch?v=g3Xw1r7QGOE"
       },
       {
         "title": "MIT OpenCourseWare \u2014 Numerical Methods for PDEs",
@@ -3772,8 +3762,8 @@
     ],
     "videos": [
       {
-        "title": "QuantPy \u2014 Delta hedging in Python",
-        "url": "https://www.youtube.com/watch?v=8XKMKAgUUEs"
+        "title": "John Hull and Zissis Poulos -- Hedging Using Deep Reinforcement Learning \u2013 Virtual Derivatives",
+        "url": "https://www.youtube.com/watch?v=0TMvq5NLJQA"
       },
       {
         "title": "Khan Academy \u2014 Regression and sum of squared errors",
@@ -3906,8 +3896,8 @@
     ],
     "videos": [
       {
-        "title": "StatQuest \u2014 Loss Functions \u2014 A Friendly Introduction",
-        "url": "https://www.youtube.com/watch?v=YqcpSRDTiOg"
+        "title": "Risk and loss functions - Model Building and Validation \u2013 Udacity",
+        "url": "https://www.youtube.com/watch?v=n6ZarN3qLxI"
       },
       {
         "title": "MIT OpenCourseWare \u2014 Introduction to Machine Learning (6.036)",
@@ -3950,12 +3940,12 @@
     ],
     "videos": [
       {
-        "title": "MACD Indicator Explained \u2014 Investopedia",
-        "url": "https://www.youtube.com/watch?v=fzqOCxKPmzY"
+        "title": "MACD INDICATOR EXPLAINED (Trade with the trend) \u2013 Financial Wisdom",
+        "url": "https://www.youtube.com/watch?v=W78Xg_pnJ1A"
       },
       {
-        "title": "MACD \u2014 Trading 212",
-        "url": "https://www.youtube.com/watch?v=9vOhm_Kbx_0"
+        "title": "What is MACD (Moving Average Convergence Divergence)? \u2013 Stevetrades",
+        "url": "https://www.youtube.com/watch?v=czpRj6hP1-8"
       }
     ]
   },
@@ -4012,12 +4002,12 @@
     ],
     "videos": [
       {
-        "title": "Introduction to Mean Field Games | Fields Institute Lectures",
-        "url": "https://www.youtube.com/watch?v=hrRwcVdXEFo"
+        "title": "An Introduction to mean field game theory 1/2 \u2013 Institute for Mathematical Sciences",
+        "url": "https://www.youtube.com/watch?v=8Ru25un4lTA"
       },
       {
-        "title": "Mean Field Games in Finance | Imperial College London",
-        "url": "https://www.youtube.com/watch?v=5r8MxFpABYc"
+        "title": "Analytical Aspect of Mean Field Games by Prof Wilfrid Gangbo \u2013 African Institute for Mathematical Sciences-AIMS",
+        "url": "https://www.youtube.com/watch?v=YcswBK03cLI"
       }
     ]
   },
@@ -4342,8 +4332,8 @@
         "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/stock-and-bonds/stock-basics-tutorial/v/how-to-read-stock-charts"
       },
       {
-        "title": "Understanding OHLCV Data \u2014 Corporate Finance Institute",
-        "url": "https://www.youtube.com/watch?v=3Lex7LUNqBE"
+        "title": "What Is OHLCV Data? Candlesticks & Bar Construction Explained \u2013 The Fintech Builder",
+        "url": "https://www.youtube.com/watch?v=hl2td7wlCWA"
       }
     ]
   },
@@ -4360,12 +4350,12 @@
     ],
     "videos": [
       {
-        "title": "On Balance Volume (OBV) \u2014 Investopedia",
-        "url": "https://www.youtube.com/watch?v=rITgjt7iCCU"
+        "title": "On Balance Volume: What It Is and How to Use It \u2013 UKspreadbetting",
+        "url": "https://www.youtube.com/watch?v=UfJ1HpzLmdk"
       },
       {
-        "title": "OBV Indicator Explained \u2014 Trading 212",
-        "url": "https://www.youtube.com/watch?v=7I5dkfVpQRE"
+        "title": "The BEST Volume Indicator for Trading! \u2013 TopDogTrading",
+        "url": "https://www.youtube.com/watch?v=H8lWgZmLPU0"
       }
     ]
   },
@@ -4422,8 +4412,8 @@
     ],
     "videos": [
       {
-        "title": "QuantPy \u2014 Local volatility and Dupire's equation",
-        "url": "https://www.youtube.com/watch?v=nMNhAoNyLgg"
+        "title": "The Stock Rose, but the Call Lost 24%: Implied Volatility in Python \u2013 hander quant",
+        "url": "https://www.youtube.com/watch?v=jNADWiSNLJc"
       },
       {
         "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance",
@@ -4544,8 +4534,8 @@
     ],
     "videos": [
       {
-        "title": "Two Minute Papers \u2014 Massively Parallel Deep Reinforcement Learning",
-        "url": "https://www.youtube.com/watch?v=CX2EAdmakjQ"
+        "title": "Parallel Monte Carlo Simulation for Financial Risk Analysis | C++ & OpenMP | ARTI 503 Group 2 \u2013 Layan Almesfer",
+        "url": "https://www.youtube.com/watch?v=T2FJmUAvfl0"
       },
       {
         "title": "Yannic Kilcher \u2014 Fast Reinforcement Learning with Vectorised Environments",
@@ -4566,12 +4556,12 @@
     ],
     "videos": [
       {
-        "title": "Partially Observable MDPs | Stanford CS221 AI",
-        "url": "https://www.youtube.com/watch?v=a8Fjxrg_8xQ"
+        "title": "POMDP Partially Observable Markov Decision Process \u2013 Jos\u00e9 Vidal (Jos\u00e9 M Vidal)",
+        "url": "https://www.youtube.com/watch?v=-q61H11Lm0s"
       },
       {
-        "title": "POMDPs and Belief States | UC Berkeley CS188",
-        "url": "https://www.youtube.com/watch?v=r3vDv-6LZbc"
+        "title": "POMDPs: Partially Observable Markov Decision Processes | Decision Making Under Uncertainty POMDPs.jl \u2013 The Julia Programming Language",
+        "url": "https://www.youtube.com/watch?v=KDFzObtE6cs"
       }
     ]
   },
@@ -4588,12 +4578,8 @@
     ],
     "videos": [
       {
-        "title": "MIT OpenCourseWare \u2014 Interpolation",
-        "url": "https://www.youtube.com/watch?v=nyKvedCUYNc"
-      },
-      {
-        "title": "NumberphileVersion \u2014 Splines and interpolation basics",
-        "url": "https://www.youtube.com/watch?v=CSVBGKe2ors"
+        "title": "Interpolation, Part 2: Splines and PCHIP | NumericBench Sketches \u2013 Numericbench",
+        "url": "https://www.youtube.com/watch?v=aldU-4Qrq0k"
       }
     ]
   },
@@ -4632,12 +4618,12 @@
     ],
     "videos": [
       {
-        "title": "Model Monitoring in Machine Learning \u2014 Weights & Biases",
-        "url": "https://www.youtube.com/watch?v=hGCFBuqBmfA"
+        "title": "Population Stability Index in Credit Scoring \u2013 Prof. Phd. Manoel Gadi",
+        "url": "https://www.youtube.com/watch?v=r4W90z2LyyA"
       },
       {
-        "title": "Credit Risk Modelling with Python \u2014 codebasics",
-        "url": "https://www.youtube.com/watch?v=MJs93B-Drco"
+        "title": "Credit Risk Model Stability: PSI, CSI, KS & AUC Explained | 47 \u2013 Analytics With Rajat",
+        "url": "https://www.youtube.com/watch?v=J_GRzq1ssvk"
       }
     ]
   },
@@ -4710,8 +4696,8 @@
         "url": "https://www.youtube.com/watch?v=fSytzGwwBVw"
       },
       {
-        "title": "ritvikmath \u2014 Time Series Cross Validation",
-        "url": "https://www.youtube.com/watch?v=wSYSI0Q6xT0"
+        "title": "Cross-Validation in Finance and Backtesting \u2013 Hudson & Thames",
+        "url": "https://www.youtube.com/watch?v=kyjmHHoMc80"
       }
     ]
   },
@@ -4820,8 +4806,8 @@
         "url": "https://www.youtube.com/watch?v=7ESK5SaP-bc"
       },
       {
-        "title": "Quasi-Random Numbers and Low Discrepancy Sequences \u2014 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=OVGwMVmSeqY"
+        "title": "Lecture 12 : Quasi Monte Carlo Methods | Monte Carlo Simulation Course \u2013 IONISED",
+        "url": "https://www.youtube.com/watch?v=0kuSVy31IMI"
       }
     ]
   },
@@ -4960,12 +4946,12 @@
     ],
     "videos": [
       {
-        "title": "RSI Indicator Explained \u2014 Investopedia",
-        "url": "https://www.youtube.com/watch?v=QeXWCGKMx68"
+        "title": "How to Use the Relative Strength Index (RSI) \u2013 Charles Schwab",
+        "url": "https://www.youtube.com/watch?v=hbcCykbX14U"
       },
       {
-        "title": "RSI for Beginners \u2014 Trading 212",
-        "url": "https://www.youtube.com/watch?v=jMqxNSuvgMU"
+        "title": "Beginner Guide to the RSI Indicator \u2013 Trading 212",
+        "url": "https://www.youtube.com/watch?v=rgVdgR1y1Dg"
       }
     ]
   },
@@ -5132,10 +5118,6 @@
     ],
     "videos": [
       {
-        "title": "David Silver \u2014 Reinforcement Learning Lecture 4 (Model-Free Prediction)",
-        "url": "https://www.youtube.com/watch?v=PnHCvstC_fU"
-      },
-      {
         "title": "3Blue1Brown \u2014 Gradient Descent, how neural networks learn",
         "url": "https://www.youtube.com/watch?v=IHZwWFHWa-w"
       }
@@ -5154,8 +5136,8 @@
     ],
     "videos": [
       {
-        "title": "Technical Indicators Explained \u2014 Investopedia",
-        "url": "https://www.youtube.com/watch?v=08WdyDEHPy4"
+        "title": "Top 5 Technical Indicators All Beginner Traders Should Use (Getting Started With Charts) \u2013 ClayTrader",
+        "url": "https://www.youtube.com/watch?v=P7qikc4439g"
       },
       {
         "title": "Machine Learning for Trading \u2014 Udacity",
@@ -5286,12 +5268,12 @@
     ],
     "videos": [
       {
-        "title": "Finite Difference Methods for Option Pricing \u2014 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=oJKspGU3EQA"
+        "title": "Finite Difference Method: Solving the unsolvable in Option Pricing \u2013 Practical stats",
+        "url": "https://www.youtube.com/watch?v=HS2Enp0tNKc"
       },
       {
-        "title": "Binomial Trees vs Black-Scholes \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=LhHFubFHSYA"
+        "title": "Black Scholes Model INTUITIVELY Explained for Option Traders \u2013 Volatility Vibes",
+        "url": "https://www.youtube.com/watch?v=ir6oZ3N2hXY"
       }
     ]
   },
@@ -5312,8 +5294,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Bionic Turtle \u2014 Interest Rate Trees (Hull-White)",
-        "url": "https://www.youtube.com/watch?v=eRqKxLWuHQQ"
+        "title": "Hull-White Trinomial Tree Explained: Pricing a Callable Bond Step by Step \u2013 Amit Sharma | FRTB & Regulatory Risk",
+        "url": "https://www.youtube.com/watch?v=0uOyBtBJWC4"
       }
     ]
   },
@@ -5396,12 +5378,12 @@
     ],
     "videos": [
       {
-        "title": "Structured Products and Accumulators \u2013 HKEX Education",
-        "url": "https://www.youtube.com/watch?v=Dj0mMzJQ4qk"
+        "title": "Structured Products - The Accumulator \u2013 Vantage Capital ADGM Academy",
+        "url": "https://www.youtube.com/watch?v=qUn41SbGlpo"
       },
       {
-        "title": "Exotic Derivatives: Barrier Options and Accumulators",
-        "url": "https://www.youtube.com/watch?v=eNef1FBjpaA"
+        "title": "Accumulator (Structured Product): Equity and Currency Accumulators \u2013 StructuredProducts",
+        "url": "https://www.youtube.com/watch?v=0loc64TQ0r4"
       }
     ]
   },
@@ -5438,12 +5420,12 @@
     ],
     "videos": [
       {
-        "title": "Arrow-Debreu Securities \u2014 MIT OpenCourseWare (15.401)",
-        "url": "https://www.youtube.com/watch?v=wZWt4FAMHVY"
+        "title": "4a.1 States & Complete Markets \u2013 UChicago Online",
+        "url": "https://www.youtube.com/watch?v=BRPkSh8ET6A"
       },
       {
-        "title": "State Prices and Risk-Neutral Pricing \u2014 Yale Financial Theory",
-        "url": "https://www.youtube.com/watch?v=Q54bAA5cn5c"
+        "title": "Option Pricing in Binomial Model - Arrow-Debreu Securities \u2013 QuantEye",
+        "url": "https://www.youtube.com/watch?v=i8g2-qDRjSs"
       }
     ]
   },
@@ -5542,12 +5524,12 @@
     ],
     "videos": [
       {
-        "title": "Bear Put Spread Explained \u2014 projectfinance",
-        "url": "https://www.youtube.com/watch?v=vPE1oEJx0ZU"
+        "title": "Bear Put Spread: Strategy & Profits \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=9bFCu-AAKyg"
       },
       {
-        "title": "Vertical Spread Strategies \u2014 tastylive",
-        "url": "https://www.youtube.com/watch?v=FyuIU9MhOiA"
+        "title": "Bear Put Spread Options Strategy (TUTORIAL + TRADE EXAMPLES) \u2013 projectoption",
+        "url": "https://www.youtube.com/watch?v=-IIRUXrOhD8"
       }
     ]
   },
@@ -5632,10 +5614,6 @@
     ],
     "videos": [
       {
-        "title": "Khan Academy \u2014 Put-call parity",
-        "url": "https://www.youtube.com/watch?v=E1AaOKtwYyQ"
-      },
-      {
         "title": "Khan Academy \u2014 Linear regression review",
         "url": "https://www.youtube.com/watch?v=GhrxgbQnEEU"
       }
@@ -5654,8 +5632,8 @@
     ],
     "videos": [
       {
-        "title": "QuantPy \u2014 Local volatility and Dupire's equation",
-        "url": "https://www.youtube.com/watch?v=nMNhAoNyLgg"
+        "title": "Breeden-Litzenberger Formula | From Option Prices to Risk-Neutral Probability \u2013 Quant Next",
+        "url": "https://www.youtube.com/watch?v=joZ9xxif7iw"
       },
       {
         "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance",
@@ -5676,12 +5654,12 @@
     ],
     "videos": [
       {
-        "title": "Bull Call Spread Explained \u2014 projectfinance",
-        "url": "https://www.youtube.com/watch?v=JXgLyxdMUgE"
+        "title": "Bull Call Spread Explained: Options Trading Strategies \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=QFSyjhqITRA"
       },
       {
-        "title": "Vertical Spreads Options Strategy \u2014 tastylive",
-        "url": "https://www.youtube.com/watch?v=FyuIU9MhOiA"
+        "title": "Bull Call Spread Tutorial & Trade Examples \u2013 projectoption",
+        "url": "https://www.youtube.com/watch?v=GnVOPn8QjB0"
       }
     ]
   },
@@ -5698,12 +5676,12 @@
     ],
     "videos": [
       {
-        "title": "Butterfly Spread Explained \u2014 projectfinance",
-        "url": "https://www.youtube.com/watch?v=OkTRxaJbBFM"
+        "title": "Option Trading Strategy: Butterfly Spreads Explained \u2013 MHFIN",
+        "url": "https://www.youtube.com/watch?v=IoiUt9C_I7U"
       },
       {
-        "title": "Butterfly Options Strategy \u2014 Options Trading IQ",
-        "url": "https://www.youtube.com/watch?v=BhyNxb5QHGQ"
+        "title": "Option Strategy - Butterfly Spread \u2013 Ronald Moy, Ph.D., CFA, CFP",
+        "url": "https://www.youtube.com/watch?v=5D7BTe9HGlw"
       }
     ]
   },
@@ -5720,12 +5698,12 @@
     ],
     "videos": [
       {
-        "title": "Calendar Spread Options Strategy \u2014 projectfinance",
-        "url": "https://www.youtube.com/watch?v=S6tPmW49BVIY"
+        "title": "Calendar Spreads Explained - Advanced Options Trading Strategy \u2013 Jake Broe",
+        "url": "https://www.youtube.com/watch?v=o6tHCsW_Plw"
       },
       {
-        "title": "Trading Calendar Spreads \u2014 tastylive",
-        "url": "https://www.youtube.com/watch?v=BpPU0O0CLMI"
+        "title": "What are Calendar Spread Strategies? | Options Trading Concepts \u2013 tastylive",
+        "url": "https://www.youtube.com/watch?v=BgP72h9V52I"
       }
     ]
   },
@@ -5742,12 +5720,12 @@
     ],
     "videos": [
       {
-        "title": "Fast Fourier Transform for Option Pricing \u2013 Quant Finance",
-        "url": "https://www.youtube.com/watch?v=D5dZcITcpks"
+        "title": "Heston Stochastic Volatility Model and Fast Fourier Transforms \u2013 Roman Paolucci",
+        "url": "https://www.youtube.com/watch?v=2-oAlnZV6hA"
       },
       {
-        "title": "Characteristic Functions in Finance \u2013 Mathematical Finance",
-        "url": "https://www.youtube.com/watch?v=r6sGWTCkiFY"
+        "title": "Fourier Inversion Option Pricing | One Framework, Three Models (Black-Scholes, Heston, Log-Gamma) \u2013 University of Maryland Smith School of Business",
+        "url": "https://www.youtube.com/watch?v=3oVv1UQ6Nzc"
       }
     ]
   },
@@ -5776,12 +5754,12 @@
     ],
     "videos": [
       {
-        "title": "CDS Index Explained \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=7D4OQBR1d28"
+        "title": "Credit Default Swaps (CDS) Explained | And the Formulas Driving Them \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=60pfiFOQb-k"
       },
       {
-        "title": "Credit Default Swap Index (CDX) \u2014 Investopedia Academy",
-        "url": "https://www.youtube.com/watch?v=ZqXnXyV9VsI"
+        "title": "Index Credit Default Swaps Explained | FRM Part 2 | Credit Risk \u2013 finRGB",
+        "url": "https://www.youtube.com/watch?v=p7EuHx0X7J4"
       }
     ]
   },
@@ -5828,12 +5806,12 @@
     ],
     "videos": [
       {
-        "title": "Collar Option Strategy Explained \u2014 projectfinance",
-        "url": "https://www.youtube.com/watch?v=8Bv7d7mLVrQ"
+        "title": "Collars Explained | Option Trading Strategies \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=OYSCLEfVW64"
       },
       {
-        "title": "Options Collar Strategy \u2014 Options Alpha",
-        "url": "https://www.youtube.com/watch?v=Aqz2lQYy8y0"
+        "title": "The Collar Strategy \u2013 The Options Industry Council (OIC)",
+        "url": "https://www.youtube.com/watch?v=EBIbdTZ3Btw"
       }
     ]
   },
@@ -5896,12 +5874,12 @@
     ],
     "videos": [
       {
-        "title": "Convenience Yield and Commodity Futures \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=cRuwp0V4AaM"
+        "title": "Convenience Yield \u2013 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=Pj3R8KFLTjo"
       },
       {
-        "title": "Contango and Backwardation Explained \u2014 CME Group",
-        "url": "https://www.youtube.com/watch?v=5gBh2ePJaJI"
+        "title": "Cost of Carry: convenience yield (FRM T3-16) \u2013 Bionic Turtle",
+        "url": "https://www.youtube.com/watch?v=C-ActfirRE0"
       }
     ]
   },
@@ -6040,12 +6018,12 @@
     ],
     "videos": [
       {
-        "title": "Black-Scholes with Dividends \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=rBxBUUr8I3s"
+        "title": "Black-Scholes Model for Pricing the Put Option considering Dividends \u2013 Interactive Quant",
+        "url": "https://www.youtube.com/watch?v=CLjeh_L0bTM"
       },
       {
-        "title": "Option Pricing with Discrete Dividends \u2014 QuantPy",
-        "url": "https://www.youtube.com/watch?v=vNq4FGTdFTs"
+        "title": "AFM Topic Explainer : Black-Scholes Options Pricing (BSOP) Model \u2013 ACCA Student Study Resources",
+        "url": "https://www.youtube.com/watch?v=OqhvlYH_ftc"
       }
     ]
   },
@@ -6226,8 +6204,8 @@
         "url": "https://www.youtube.com/watch?v=TnS8kI_KuJc"
       },
       {
-        "title": "Binomial Option Pricing (American Options) - Khan Academy",
-        "url": "https://www.youtube.com/watch?v=IFzFLHBHbj0"
+        "title": "Fin Math L10: The American Put \u2013 The Logic of Risk",
+        "url": "https://www.youtube.com/watch?v=D6LhwTHtKxA"
       }
     ]
   },
@@ -6272,12 +6250,12 @@
     ],
     "videos": [
       {
-        "title": "FX Option Pricing with Garman-Kohlhagen \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=epW6hABiZVE"
+        "title": "Pricing Currency Options Using Garman Kohlhagen Model (Modified Black Scholes Merton Model) (FD 08) \u2013 The Mountain Path",
+        "url": "https://www.youtube.com/watch?v=pbMfHeW287E"
       },
       {
-        "title": "Currency Options Explained \u2014 Khan Academy",
-        "url": "https://www.youtube.com/watch?v=7W_OBgMBGBA"
+        "title": "MBACalculator.com-Garman and Kohlhagen (1983) option pricing formula \u2013 mbacalculator",
+        "url": "https://www.youtube.com/watch?v=R7YatbTf9S0"
       }
     ]
   },
@@ -6340,12 +6318,12 @@
     ],
     "videos": [
       {
-        "title": "Iron Condor Explained \u2014 projectfinance",
-        "url": "https://www.youtube.com/watch?v=7KdN6FMdMqI"
+        "title": "Iron Condor Options Trading Strategy - Best Explanation \u2013 Sky View Trading",
+        "url": "https://www.youtube.com/watch?v=Eg8IyTPoaQY"
       },
       {
-        "title": "Iron Condor Strategy Guide \u2014 tastylive",
-        "url": "https://www.youtube.com/watch?v=T_3jGXe7RiE"
+        "title": "Iron Condor Options Strategy (The Complete Guide) \u2013 projectoption",
+        "url": "https://www.youtube.com/watch?v=4gJw1G51Uls"
       }
     ]
   },
@@ -6499,16 +6477,6 @@
         "title": "Investopedia \u2014 Delta Hedging",
         "url": "https://www.investopedia.com/terms/d/deltahedging.asp"
       }
-    ],
-    "videos": [
-      {
-        "title": "QuantPy \u2014 Delta hedging in Python",
-        "url": "https://www.youtube.com/watch?v=8XKMKAgUUEs"
-      },
-      {
-        "title": "PatrickBoyleOnFinance \u2014 Options Greeks explained",
-        "url": "https://www.youtube.com/watch?v=1eT1CGN1Sxs"
-      }
     ]
   },
   "derivatives/no-arbitrage-principle": {
@@ -6592,8 +6560,8 @@
     ],
     "videos": [
       {
-        "title": "Khan Academy \u2014 Convex Functions and Jensen's Inequality",
-        "url": "https://www.youtube.com/watch?v=ZFsXpkNrBjk"
+        "title": "Convexity: The Most Important Concept in Finance \u2013 Convexity Lab",
+        "url": "https://www.youtube.com/watch?v=Bwd0NtQnUwg"
       },
       {
         "title": "3Blue1Brown \u2014 But what is a Neural Network?",
@@ -6697,16 +6665,6 @@
         "title": "Exotic Options \u2013 Corporate Finance Institute",
         "url": "https://corporatefinanceinstitute.com/resources/derivatives/exotic-options/"
       }
-    ],
-    "videos": [
-      {
-        "title": "HJB Equation and Optimal Control \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=rHpPqHMYfbE"
-      },
-      {
-        "title": "Stochastic Optimal Control in Finance \u2013 Quantitative Finance Lectures",
-        "url": "https://www.youtube.com/watch?v=pFMCc8rYoKA"
-      }
     ]
   },
   "derivatives/path-dependence": {
@@ -6744,12 +6702,12 @@
     ],
     "videos": [
       {
-        "title": "Quantpie \u2014 Pricing Asian Options",
-        "url": "https://www.youtube.com/watch?v=G1EHd0Oe-1s"
+        "title": "Terminal vs Path-Dependent Value Explained Using Collars | The Options Trench \u2013 Outlier Trading",
+        "url": "https://www.youtube.com/watch?v=GBaUTHfOa7w"
       },
       {
-        "title": "Patrick Boyle \u2014 Exotic Options Explained",
-        "url": "https://www.youtube.com/watch?v=VHpuRPGnTQQ"
+        "title": "Path-Dependent Asian Options - A Monte Carlo Analysis \u2013 Thomas Peter Clausen",
+        "url": "https://www.youtube.com/watch?v=L65N8QUreaA"
       }
     ]
   },
@@ -6814,12 +6772,8 @@
     ],
     "videos": [
       {
-        "title": "Quanto Options and FX Derivatives \u2013 Financial Mathematics",
-        "url": "https://www.youtube.com/watch?v=5d3P9Vh7Jdo"
-      },
-      {
-        "title": "Risk-Neutral Pricing and Measure Changes \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=mPIHBTzKPgc"
+        "title": "Quanto Options Correlation Risk (FRM Part 2, Book 1, Market Risk) \u2013 finRGB",
+        "url": "https://www.youtube.com/watch?v=3Uo3hoLkfcA"
       }
     ]
   },
@@ -6888,12 +6842,12 @@
     ],
     "videos": [
       {
-        "title": "Risk Reversal Options Strategy \u2014 projectfinance",
-        "url": "https://www.youtube.com/watch?v=bnFR7dVhLiI"
+        "title": "The Short Risk Reversal Options Strategy \u2013 SMB Capital",
+        "url": "https://www.youtube.com/watch?v=avvWq9V95AQ"
       },
       {
-        "title": "FX Volatility Surface and Risk Reversals \u2014 QuantLib",
-        "url": "https://www.youtube.com/watch?v=NcM0-GNRwso"
+        "title": "How To Use FX Risk Reversals In Your Analysis \u2013 Financial Source",
+        "url": "https://www.youtube.com/watch?v=cigkn6qB4EI"
       }
     ]
   },
@@ -6922,16 +6876,6 @@
       {
         "title": "Exotic Options Overview \u2013 Corporate Finance Institute",
         "url": "https://corporatefinanceinstitute.com/resources/derivatives/exotic-options/"
-      }
-    ],
-    "videos": [
-      {
-        "title": "Exotic Options Explained \u2013 Quantpie",
-        "url": "https://www.youtube.com/watch?v=VHRQmB3HYAI"
-      },
-      {
-        "title": "Path-Dependent Options \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=TzPPRgCMdAw"
       }
     ]
   },
@@ -7086,12 +7030,12 @@
     ],
     "videos": [
       {
-        "title": "Options Straddle Strategy Explained \u2014 projectfinance",
-        "url": "https://www.youtube.com/watch?v=YDJsQUphcMY"
+        "title": "Straddle Option Strategy Explained: From Theory to Practice \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=A-KFn6xDzls"
       },
       {
-        "title": "Straddle vs Strangle Options Strategies \u2014 tastylive",
-        "url": "https://www.youtube.com/watch?v=YxsU9bRMRhc"
+        "title": "Long straddle | Finance & Capital Markets | Khan Academy \u2013 Khan Academy",
+        "url": "https://www.youtube.com/watch?v=2HIRaOQDRho"
       }
     ]
   },
@@ -7108,12 +7052,12 @@
     ],
     "videos": [
       {
-        "title": "Long Strangle Options Strategy \u2014 projectfinance",
-        "url": "https://www.youtube.com/watch?v=uAQHlf0aEts"
+        "title": "Our Favorite Options Trading Strategy - The Strangle \u2013 Sky View Trading",
+        "url": "https://www.youtube.com/watch?v=MMYZeJHT_e0"
       },
       {
-        "title": "Straddle vs Strangle \u2014 Options Trading Concepts",
-        "url": "https://www.youtube.com/watch?v=nJNTNfCi_po"
+        "title": "What is a Short Strangle & How do I Trade it? \u2013 tastylive",
+        "url": "https://www.youtube.com/watch?v=dNv1UYRawB8"
       }
     ]
   },
@@ -7274,12 +7218,12 @@
     ],
     "videos": [
       {
-        "title": "Total Return Swap Explained \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=3nSG7cSxg0c"
+        "title": "Total Return Swaps (TRS) | IronHawk \u2013 IronHawk Research",
+        "url": "https://www.youtube.com/watch?v=s_tXN41BCt0"
       },
       {
-        "title": "Archegos Collapse and Total Return Swaps \u2014 CNBC",
-        "url": "https://www.youtube.com/watch?v=EbBU8ZXXE3M"
+        "title": "5b. Total Return Swap | Types of Swaps | Introduction to Swaps \u2013 FinToon",
+        "url": "https://www.youtube.com/watch?v=wA7CDnxJMYE"
       }
     ]
   },
@@ -7444,8 +7388,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+        "title": "Phoenix Autocall Explained Simply. And Why It's Europe's . \u2013 6AM",
+        "url": "https://www.youtube.com/watch?v=vhyjwlDRj8M"
       }
     ]
   },
@@ -7494,8 +7438,8 @@
         "url": "https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data/mean-median-basics/v/mean-median-and-mode"
       },
       {
-        "title": "Why Leverage ETFs Are Not Long Term Investments \u2013 Plain Bagel",
-        "url": "https://www.youtube.com/watch?v=wMnMPbPIFp4"
+        "title": "Arithmetic vs. Geometric Return \u2013 Edspira",
+        "url": "https://www.youtube.com/watch?v=e-C_QwBl3-8"
       }
     ]
   },
@@ -7546,8 +7490,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+        "title": "The Avellaneda-Stoikov Market Making Model: A Complete Derivation \u2013 Algorithmic Trading & Quant Finance",
+        "url": "https://www.youtube.com/watch?v=GOeeAQXuk-Q"
       }
     ]
   },
@@ -7654,8 +7598,8 @@
         "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/stock-and-bonds/bonds-tutorial/v/introduction-to-bonds"
       },
       {
-        "title": "Patrick Boyle \u2014 Fixed Income and Bond Markets Explained",
-        "url": "https://www.youtube.com/watch?v=Uq8tRrCFN_M"
+        "title": "Day Count Conventions for Bonds, Bills, and Money Market Instruments (Hull, Interest Rate Futures) \u2013 Kirby R. Cundiff, Ph.D., CFA, CFP\u00ae",
+        "url": "https://www.youtube.com/watch?v=YuJdnI1-_F4"
       }
     ]
   },
@@ -7740,12 +7684,12 @@
     ],
     "videos": [
       {
-        "title": "Khan Academy \u2014 Nominal and Real Interest Rates",
-        "url": "https://www.youtube.com/watch?v=kGMFVAzU7Fo"
+        "title": "What Is the Fisher Effect? \u2013 Marginal Revolution University",
+        "url": "https://www.youtube.com/watch?v=unEUz90JP8A"
       },
       {
-        "title": "Khan Academy \u2014 Inflation and Purchasing Power",
-        "url": "https://www.youtube.com/watch?v=5EJL6IWV_8w"
+        "title": "Macro 4.2 - Nominal v. Real Interest Rates - Everything you need to know about the Fisher Formula. \u2013 ReviewEcon",
+        "url": "https://www.youtube.com/watch?v=KfPGfP97NBA"
       }
     ]
   },
@@ -7804,8 +7748,8 @@
     ],
     "videos": [
       {
-        "title": "How Forex Currency Pairs Work: Base and Quote Currencies Explained",
-        "url": "https://www.youtube.com/watch?v=gVfD1Et8O80"
+        "title": "FX Markets Explained\u2503Quoting Conventions, Forward Curves & Interest Rate Parity \u2013 Macro Hive University",
+        "url": "https://www.youtube.com/watch?v=0MSYlbEsLgY"
       },
       {
         "title": "What are Base and Quote Currencies?",
@@ -7830,8 +7774,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+        "title": "Adverse Selection in Market Making: The Glosten-Milgrom Model \u2013 Algorithmic Trading & Quant Finance",
+        "url": "https://www.youtube.com/watch?v=F0OS-Die8zo"
       }
     ]
   },
@@ -8086,8 +8030,8 @@
         "url": "https://www.ig.com/en/trading-strategies/what-is-price-discovery-and-how-does-it-work--190605"
       },
       {
-        "title": "Price Discovery Explained \u2013 Investopedia Video",
-        "url": "https://www.youtube.com/watch?v=5_syjW4-FWM"
+        "title": "What Is Price Discovery? | EdgeShorts: Futures, Fast & Simple \u2013 EdgeClear",
+        "url": "https://www.youtube.com/watch?v=G4aFu86mOxA"
       }
     ]
   },
@@ -8314,8 +8258,8 @@
     ],
     "videos": [
       {
-        "title": "MIT OpenCourseWare \u2014 Fixed Income Lecture: Term Structure Models",
-        "url": "https://www.youtube.com/watch?v=rAlFcRuGCOc"
+        "title": "What Is the Term Premium? \u2013 SIMSUE",
+        "url": "https://www.youtube.com/watch?v=KYqfVUVi0aA"
       },
       {
         "title": "Khan Academy \u2014 Bond Prices and Interest Rates",
@@ -8335,10 +8279,6 @@
       }
     ],
     "videos": [
-      {
-        "title": "MIT OpenCourseWare \u2014 Econometrics: Identification",
-        "url": "https://www.youtube.com/watch?v=7OFlGHpAULc"
-      },
       {
         "title": "Khan Academy \u2014 Introduction to Statistical Models",
         "url": "https://www.khanacademy.org/math/statistics-probability/random-variables-stats-library/random-variables-discrete/v/random-variables"
@@ -8402,12 +8342,12 @@
     ],
     "videos": [
       {
-        "title": "Asset-Backed Securities Explained \u2014 Khan Academy",
-        "url": "https://www.youtube.com/watch?v=KiAMCzHWC2o"
+        "title": "What are Asset Backed Securities? \u2013 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=NFAOCYEj_hw"
       },
       {
-        "title": "ABS Securitisation \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=QarxYiJ7yWY"
+        "title": "Asset Backed Security ABS Instrument and Market Features (2025 CFA\u00ae Level I Exam \u2013 FI \u2013 LM 18) \u2013 AnalystPrep",
+        "url": "https://www.youtube.com/watch?v=F45AkirUi68"
       }
     ]
   },
@@ -8428,8 +8368,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Bionic Turtle \u2014 Normal (Bachelier) vs Lognormal (Black) Models",
-        "url": "https://www.youtube.com/watch?v=VBv3as8NRFE"
+        "title": "Rates Options: Black-76 and Bachelier | Options from Zero: Black-Scholes, step by step (Ep 21) \u2013 RatesWithBip",
+        "url": "https://www.youtube.com/watch?v=_dMezscM5-o"
       }
     ]
   },
@@ -8446,12 +8386,12 @@
     ],
     "videos": [
       {
-        "title": "Binomial Interest Rate Trees \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=LN0k3t7vZHw"
+        "title": "CFA Level 2 | Fixed Income: Backward Induction Valuation Methodology - Option Free Bond \u2013 Fabian Moa, CFA, FRM, CTP, FMVA",
+        "url": "https://www.youtube.com/watch?v=DhAVQ3hIXlQ"
       },
       {
-        "title": "Callable Bonds Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+        "title": "What Is a Binomial Interest Rate Tree? Backward Induction Step by Step \u2013 Finance Ratios",
+        "url": "https://www.youtube.com/watch?v=yjeCuG_HE0s"
       }
     ]
   },
@@ -8494,8 +8434,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Swaptions Explained \u2013 Options Trading Concepts",
-        "url": "https://www.youtube.com/watch?v=2V3u8Vy1Ywc"
+        "title": "Swaptions \u2013 Financial Analyst",
+        "url": "https://www.youtube.com/watch?v=6Zj02g3LtJ4"
       }
     ]
   },
@@ -8538,8 +8478,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Short Rate Models Overview \u2013 QuantLib and Python",
-        "url": "https://www.youtube.com/watch?v=XxRWEOBkYKQ"
+        "title": "Building Trinomial Tree for Black Karasinski Model in Python \u2013 Statistics and Risk Modeling",
+        "url": "https://www.youtube.com/watch?v=obHb1pKlvNQ"
       }
     ]
   },
@@ -8622,8 +8562,8 @@
     ],
     "videos": [
       {
-        "title": "Khan Academy \u2014 Introduction to Bond Pricing",
-        "url": "https://www.youtube.com/watch?v=kgn52XD4Xj0"
+        "title": "How to Calculate the Price of a Bond (No Financial Calculator Needed!) \u2013 Professor Capko",
+        "url": "https://www.youtube.com/watch?v=ddg8S9ZjQ_4"
       },
       {
         "title": "MIT OpenCourseWare \u2014 Fixed Income Securities",
@@ -8648,8 +8588,8 @@
         "url": "https://www.youtube.com/watch?v=mCbogjEWifM"
       },
       {
-        "title": "Bond Pricing and Yield \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=EmTVkbq4GPk"
+        "title": "Why Bond Yields Are a Key Economic Barometer | WSJ \u2013 The Wall Street Journal",
+        "url": "https://www.youtube.com/watch?v=7x8vIvwYzFg"
       }
     ]
   },
@@ -8684,16 +8624,6 @@
       {
         "title": "Two-Factor Short-Rate Models \u2014 Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Short-rate_model#Two-factor_short-rate_models"
-      }
-    ],
-    "videos": [
-      {
-        "title": "Two-Factor Short-Rate Models \u2014 QuantLib",
-        "url": "https://www.youtube.com/watch?v=NcM0-GNRwso"
-      },
-      {
-        "title": "Interest Rate Models Survey \u2014 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=7w3ild0CJfM"
       }
     ]
   },
@@ -8810,12 +8740,12 @@
     ],
     "videos": [
       {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+        "title": "Riding the Yield Curve and Rolling Down the Yield Curve Explained \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=Zkn42lfhzNI"
       },
       {
-        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
-        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+        "title": "Fixed income: Carry roll down (FRM T4-31) \u2013 Bionic Turtle",
+        "url": "https://www.youtube.com/watch?v=5szm9W_CH4k"
       }
     ]
   },
@@ -8880,8 +8810,8 @@
         "url": "https://www.youtube.com/watch?v=TuTmC8aOQJE"
       },
       {
-        "title": "Khan Academy \u2014 Introduction to Bond Pricing",
-        "url": "https://www.youtube.com/watch?v=kgn52XD4Xj0"
+        "title": "Vasicek Model Vs Cox Ingersoll Ross (CIR) Model (FRM Part 2, Book 1, Market Risk) \u2013 finRGB",
+        "url": "https://www.youtube.com/watch?v=ax8LU50hdT4"
       }
     ]
   },
@@ -8902,8 +8832,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Fixed Income Markets and Instruments \u2013 CFA Institute",
-        "url": "https://www.youtube.com/watch?v=U5WWFBrPKhI"
+        "title": "Convexity Adjustment (Eurodollar Futures) (FRM Part 1, Book 3, Financial Markets and Products) \u2013 finRGB",
+        "url": "https://www.youtube.com/watch?v=VobYGWSLf0E"
       }
     ]
   },
@@ -8922,10 +8852,6 @@
       {
         "title": "Interest Rate Models \u2013 MIT OpenCourseWare 18.S096",
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
-      },
-      {
-        "title": "Fixed Income Derivatives \u2013 CFA Institute YouTube",
-        "url": "https://www.youtube.com/watch?v=I8pMVVBkJEk"
       }
     ]
   },
@@ -8942,12 +8868,12 @@
     ],
     "videos": [
       {
-        "title": "Collateral and OIS Discounting Explained \u2013 QuantPie",
-        "url": "https://www.youtube.com/watch?v=5p6_U4uH5ao"
+        "title": "Collateral Discounting \u2013 Foreign Exchange Maverick Thinkers",
+        "url": "https://www.youtube.com/watch?v=LI_SAfm9_1Q"
       },
       {
-        "title": "Derivative Valuation with Collateral \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=GpZpUCJY19k"
+        "title": "Valuation of Collateral Discounting (Single Currency) \u2013 Foreign Exchange Maverick Thinkers",
+        "url": "https://www.youtube.com/watch?v=6UM5eHUKKPI"
       }
     ]
   },
@@ -8964,12 +8890,12 @@
     ],
     "videos": [
       {
-        "title": "CMO Explained \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=bM4mcQ3dKRc"
+        "title": "Finance: What is Collateralized Mortgage Obligation (CMO)? \u2013 Shmoop",
+        "url": "https://www.youtube.com/watch?v=nAlpYxOyBuU"
       },
       {
-        "title": "Mortgage Securities and CMOs \u2014 Khan Academy",
-        "url": "https://www.youtube.com/watch?v=KiAMCzHWC2o"
+        "title": "Collateralized Mortgage Obligations and Collateralized Debt Obligations \u2013 Edspira",
+        "url": "https://www.youtube.com/watch?v=u0tSjKo1BYM"
       }
     ]
   },
@@ -8985,10 +8911,6 @@
       }
     ],
     "videos": [
-      {
-        "title": "MIT OpenCourseWare \u2014 Interest Rate Models",
-        "url": "https://www.youtube.com/watch?v=rAlFcRuGCOc"
-      },
       {
         "title": "Khan Academy \u2014 Introduction to Bond Yields",
         "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/stock-and-bonds/bonds-tutorial/v/introduction-to-the-yield-curve"
@@ -9086,12 +9008,12 @@
     ],
     "videos": [
       {
-        "title": "Introduction to Bond Valuation \u2013 Khan Academy",
-        "url": "https://www.youtube.com/watch?v=EmTVkbq4GPk"
+        "title": "FRM: Treasury STRIPS \u2013 Bionic Turtle",
+        "url": "https://www.youtube.com/watch?v=pvTCTl86rrg"
       },
       {
-        "title": "Bond Pricing and Duration \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=GpZpUCJY19k"
+        "title": "Investopedia Video: Zero-Coupon Bond \u2013 Investopedia",
+        "url": "https://www.youtube.com/watch?v=Cu-VFm4Hbns"
       }
     ]
   },
@@ -9130,12 +9052,12 @@
     ],
     "videos": [
       {
-        "title": "Khan Academy \u2014 Bonds and Bond Yields",
-        "url": "https://www.youtube.com/watch?v=mJNNBz-6BbQ"
+        "title": "Credit Spread: Why Do Some Bonds Pay More? | Credit Spreads Explained | Beyond Yield \u2013 Episode 6 \u2013 Altifi by Northern Arc",
+        "url": "https://www.youtube.com/watch?v=z8sB_SnxkpQ"
       },
       {
-        "title": "MIT OpenCourseWare \u2014 Credit Risk",
-        "url": "https://www.youtube.com/watch?v=A5W8MMSRPXM"
+        "title": "Z-Spread and G-Spread Explained: Fixed Income In Excel \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=HntTZ6MC_xk"
       }
     ]
   },
@@ -9152,12 +9074,12 @@
     ],
     "videos": [
       {
-        "title": "Cross Currency Swaps \u2013 Khan Academy Finance",
-        "url": "https://www.youtube.com/watch?v=4kJ3guE1Igs"
+        "title": "What are Currency Swaps? \u2013 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=FyZ78Q2DeSE"
       },
       {
-        "title": "FX Swaps and Cross-Currency Swaps \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=7VHVCLbdZ3o"
+        "title": "Cross Currency Swaps Explained \u2013 Financial Edge Training",
+        "url": "https://www.youtube.com/watch?v=JcLqYSvApNg"
       }
     ]
   },
@@ -9200,8 +9122,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+        "title": "Yield Curve Bootstrapping Explained (Derivatives Foundations - Lesson 10) \u2013 Derivatives & Risk Education",
+        "url": "https://www.youtube.com/watch?v=tLJaRegYDQE"
       }
     ]
   },
@@ -9214,16 +9136,6 @@
       {
         "title": "Short-Rate Model Classification \u2014 Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Short-rate_model"
-      }
-    ],
-    "videos": [
-      {
-        "title": "Affine Term Structure Models \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=gbZEFVGAi7E"
-      },
-      {
-        "title": "Multi-Factor Interest Rate Models \u2014 QuantLib",
-        "url": "https://www.youtube.com/watch?v=NcM0-GNRwso"
       }
     ]
   },
@@ -9262,12 +9174,8 @@
     ],
     "videos": [
       {
-        "title": "Money Market Instruments Explained \u2013 Khan Academy",
-        "url": "https://www.youtube.com/watch?v=7VHVCLbdZ3o"
-      },
-      {
-        "title": "Treasury Bills and Money Markets \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=3eElJJxOxJk"
+        "title": "Everything You Need To Know About T-Bills (Treasury Bills for Beginners in 2025) \u2013 Money Monk",
+        "url": "https://www.youtube.com/watch?v=6TY4jLFM4oM"
       }
     ]
   },
@@ -9288,8 +9196,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
-        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+        "title": "Yield Curve Bootstrapping Explained (Derivatives Foundations - Lesson 10) \u2013 Derivatives & Risk Education",
+        "url": "https://www.youtube.com/watch?v=tLJaRegYDQE"
       }
     ]
   },
@@ -9310,8 +9218,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+        "title": "Yield Curve and Multi-Curves (Lecture 6/14, part 1/3) | Financial Engineering Course \u2013 Computations in Finance",
+        "url": "https://www.youtube.com/watch?v=zEQ_I1XWcBU"
       }
     ]
   },
@@ -9332,8 +9240,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+        "title": "SOFR - 1. LIBOR Transition \u2013 BlockX",
+        "url": "https://www.youtube.com/watch?v=Em0cWRq-38A"
       }
     ]
   },
@@ -9350,8 +9258,8 @@
     ],
     "videos": [
       {
-        "title": "MIT OpenCourseWare \u2014 Time Series Econometrics",
-        "url": "https://www.youtube.com/watch?v=WmkBvEtbbHc"
+        "title": "6.8 Discrete-Time Vasicek \u2013 UChicago Online",
+        "url": "https://www.youtube.com/watch?v=OpN4SEFQBBA"
       },
       {
         "title": "StatQuest \u2014 Linear Regression",
@@ -9376,8 +9284,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
-        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+        "title": "OIS Discounting - Curve Bootstrapping - Part 1: The Theory \u2013 ORE Academy",
+        "url": "https://www.youtube.com/watch?v=PfdJoGXEYTo"
       }
     ]
   },
@@ -9416,12 +9324,12 @@
     ],
     "videos": [
       {
-        "title": "Introduction to the Yield Curve \u2014 Khan Academy",
-        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+        "title": "The Spot Curve and Forward Curve Explained In 5 Minutes \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=8_8g3Zw3Lg0"
       },
       {
-        "title": "Fixed Income: Yield Curves \u2014 CFA Institute",
-        "url": "https://www.youtube.com/watch?v=TlFJZCa2gBs"
+        "title": "Understanding the Yield Curve \u2013 Charles Schwab",
+        "url": "https://www.youtube.com/watch?v=MS0tY72K6-E"
       }
     ]
   },
@@ -9464,8 +9372,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+        "title": "Everything You Need to Know About SOFR \u2013 CME Group",
+        "url": "https://www.youtube.com/watch?v=-YY9ZeM0PpE"
       }
     ]
   },
@@ -9482,12 +9390,8 @@
     ],
     "videos": [
       {
-        "title": "CIR Model and the Feller Condition \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=Bz1L2IpCuM4"
-      },
-      {
-        "title": "Square-Root Diffusion and Boundary Behaviour \u2014 QuantLib",
-        "url": "https://www.youtube.com/watch?v=NcM0-GNRwso"
+        "title": "The Cox Ingersoll Ross Model | Stochastic Processes in Finance \u2013 Quant Next",
+        "url": "https://www.youtube.com/watch?v=yiYFcxPxnlU"
       }
     ]
   },
@@ -9526,12 +9430,12 @@
     ],
     "videos": [
       {
-        "title": "Floating Rate Bonds Explained \u2013 Khan Academy",
-        "url": "https://www.youtube.com/watch?v=lQKT5SHxDOo"
+        "title": "CFA Level I Fixed Income - Floating Rate Notes \u2013 PrepNuggets",
+        "url": "https://www.youtube.com/watch?v=ZuNeqQ5F7pA"
       },
       {
-        "title": "SOFR FRNs and LIBOR Transition \u2013 ARRC Webinars",
-        "url": "https://www.youtube.com/watch?v=3eElJJxOxJk"
+        "title": "How to find the Value (and Duration) of a Floating Rate Note? \u2013 finRGB",
+        "url": "https://www.youtube.com/watch?v=ZlRDnX8zOQk"
       }
     ]
   },
@@ -9544,16 +9448,6 @@
       {
         "title": "Two-Factor Short-Rate Models \u2014 CFI",
         "url": "https://corporatefinanceinstitute.com/resources/fixed-income/short-rate-model/"
-      }
-    ],
-    "videos": [
-      {
-        "title": "CIR Model and Square-Root Processes \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=Bz1L2IpCuM4"
-      },
-      {
-        "title": "Stochastic Interest Rate Models Overview \u2014 QuantLib",
-        "url": "https://www.youtube.com/watch?v=NcM0-GNRwso"
       }
     ]
   },
@@ -9592,12 +9486,12 @@
     ],
     "videos": [
       {
-        "title": "Forward Rate Agreements Explained \u2013 QuantPie",
-        "url": "https://www.youtube.com/watch?v=PwlWLMRv3j4"
+        "title": "Forward Rate Agreements Explained | How to Calculate an FRAs Value \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=XMJ6eThiUlw"
       },
       {
-        "title": "Interest Rate Derivatives \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=3eElJJxOxJk"
+        "title": "CFA Level I Derivatives - Forward Rate Agreement \u2013 PrepNuggets",
+        "url": "https://www.youtube.com/watch?v=NoeRhPc9ccY"
       }
     ]
   },
@@ -9614,12 +9508,12 @@
     ],
     "videos": [
       {
-        "title": "Khan Academy \u2014 Introduction to Bond Pricing",
-        "url": "https://www.youtube.com/watch?v=kgn52XD4Xj0"
+        "title": "How to Calculate Spot Rates and Forward Rates in Bonds \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=aOw7_pEHVZM"
       },
       {
-        "title": "MIT OpenCourseWare \u2014 Term Structure of Interest Rates",
-        "url": "https://www.youtube.com/watch?v=A5W8MMSRPXM"
+        "title": "CFA Level 1 Fixed Income (Reading 55 - Lecture 1): Spot Rates & Par Yield Curve Explained \u2013 RBei Classes - CFA / FRM / SCR Coaching",
+        "url": "https://www.youtube.com/watch?v=huzZLZR8FhI"
       }
     ]
   },
@@ -9655,16 +9549,6 @@
         "title": "G2++ Model Overview \u2014 Investopedia",
         "url": "https://www.investopedia.com/terms/h/hullwhite-model.asp"
       }
-    ],
-    "videos": [
-      {
-        "title": "Hull-White Two-Factor Model \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=7w3ild0CJfM"
-      },
-      {
-        "title": "G2++ Swaption Pricing \u2014 QuantLib Python",
-        "url": "https://www.youtube.com/watch?v=NcM0-GNRwso"
-      }
     ]
   },
   "fixed-income/general-affine-model": {
@@ -9680,12 +9564,12 @@
     ],
     "videos": [
       {
-        "title": "Affine Term Structure Models \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=UY4xvDr7Uus"
+        "title": "Computational Finance: Lecture 6/14 (Affine Jump Diffusion Processes) \u2013 Computations in Finance",
+        "url": "https://www.youtube.com/watch?v=OJCBjGUyg2U"
       },
       {
-        "title": "Duffie-Kan Affine Models \u2013 Finance Lectures",
-        "url": "https://www.youtube.com/watch?v=6Lkn9HVYuik"
+        "title": "Affine term structure model (2) \u2013 Hyoung-Goo Kang",
+        "url": "https://www.youtube.com/watch?v=Zww47bckLAo"
       }
     ]
   },
@@ -9724,12 +9608,12 @@
     ],
     "videos": [
       {
-        "title": "Affine Term Structure Models \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=gbZEFVGAi7E"
+        "title": "Affine term structure model (2) \u2013 Hyoung-Goo Kang",
+        "url": "https://www.youtube.com/watch?v=Zww47bckLAo"
       },
       {
-        "title": "Two-Factor Interest Rate Models \u2014 QuantLib",
-        "url": "https://www.youtube.com/watch?v=NcM0-GNRwso"
+        "title": "Integrating Factors, Riccati and Runge-Kutta | Stochastic Calculus, Step by Step (Lesson 32) \u2013 RatesWithBip",
+        "url": "https://www.youtube.com/watch?v=r7xjR8oYwfY"
       }
     ]
   },
@@ -9746,8 +9630,8 @@
     ],
     "videos": [
       {
-        "title": "MIT OpenCourseWare \u2014 Credit Risk",
-        "url": "https://www.youtube.com/watch?v=A5W8MMSRPXM"
+        "title": "Bootstrapping Spot Rates From the Par Curve \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=jK27dYEu4F0"
       },
       {
         "title": "Khan Academy \u2014 Exponential Decay (Hazard Rate Intuition)",
@@ -9768,12 +9652,8 @@
     ],
     "videos": [
       {
-        "title": "HJM Interest Rate Models \u2014 QuantPie",
-        "url": "https://www.youtube.com/watch?v=VHRQmB3HYAI"
-      },
-      {
-        "title": "Term Structure Models \u2014 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=TzPPRgCMdAw"
+        "title": "HJM Framework - Interest Rate Term Structure Models \u2013 quantpie",
+        "url": "https://www.youtube.com/watch?v=yws-_55aYIU"
       }
     ]
   },
@@ -9790,12 +9670,12 @@
     ],
     "videos": [
       {
-        "title": "HJM Interest Rate Models \u2013 QuantPie",
-        "url": "https://www.youtube.com/watch?v=VHRQmB3HYAI"
+        "title": "HJM Framework (Lecture 3/14, part 2/2) | Financial Engineering Course \u2013 Computations in Finance",
+        "url": "https://www.youtube.com/watch?v=BIZdwUDbnDo"
       },
       {
-        "title": "Term Structure Models \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=TzPPRgCMdAw"
+        "title": "HJM Framework (Lecture 3/14, part 1/2) | Financial Engineering Course \u2013 Computations in Finance",
+        "url": "https://www.youtube.com/watch?v=iMHukRSzJqM"
       }
     ]
   },
@@ -9878,12 +9758,12 @@
     ],
     "videos": [
       {
-        "title": "Hull-White Model \u2013 Calibration and Bond Options",
-        "url": "https://www.youtube.com/watch?v=hJsVz6xZ_v4"
+        "title": "The Hull-White model \u2013 NiklasOPF",
+        "url": "https://www.youtube.com/watch?v=_6-Lw9wKanU"
       },
       {
-        "title": "Interest Rate Derivatives Pricing \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=mPIHBTzKPgc"
+        "title": "Bond Pricing with Hull White Model in Python \u2013 Statistics and Risk Modeling",
+        "url": "https://www.youtube.com/watch?v=mCr0HoGUoXc"
       }
     ]
   },
@@ -9922,10 +9802,6 @@
     ],
     "videos": [
       {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
-      },
-      {
         "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       }
@@ -9944,12 +9820,12 @@
     ],
     "videos": [
       {
-        "title": "TIPS Explained \u2014 Khan Academy",
-        "url": "https://www.youtube.com/watch?v=IJnE0TFiL14"
+        "title": "Inflation-Linked Bonds: Protect Your Portfolio from Rising Prices \u2013 PensionCraft",
+        "url": "https://www.youtube.com/watch?v=BtPRLVURk1I"
       },
       {
-        "title": "How TIPS Work \u2014 Morningstar",
-        "url": "https://www.youtube.com/watch?v=8pSM0-4WF_Y"
+        "title": "What are TIPS - Treasury Inflation Protected Securities \u2013 Learn to Invest - Investors Grow",
+        "url": "https://www.youtube.com/watch?v=6DXbZa-lfr8"
       }
     ]
   },
@@ -9970,8 +9846,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "FRA vs Futures \u2013 CFA-level concepts",
-        "url": "https://www.youtube.com/watch?v=SJZ9PbgVmzI"
+        "title": "Differences Between Futures and Forward Contracts \u2013 CME Group",
+        "url": "https://www.youtube.com/watch?v=3bPRN_GhHiY"
       }
     ]
   },
@@ -10032,12 +9908,12 @@
     ],
     "videos": [
       {
-        "title": "Binomial Interest Rate Trees \u2014 Finance Explained",
-        "url": "https://www.youtube.com/watch?v=G5VKsMwR0Uo"
+        "title": "Binomial Interest Rate Trees Explained | CFA & FRM \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=FMxqlZu1fww"
       },
       {
-        "title": "Interest Rate Tree Explained \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=LN0k3t7vZHw"
+        "title": "What Is a Binomial Interest Rate Tree? Backward Induction Step by Step \u2013 Finance Ratios",
+        "url": "https://www.youtube.com/watch?v=yjeCuG_HE0s"
       }
     ]
   },
@@ -10161,16 +10037,6 @@
         "title": "CIR Model \u2014 Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Cox%E2%80%93Ingersoll%E2%80%93Ross_model"
       }
-    ],
-    "videos": [
-      {
-        "title": "Cox-Ingersoll-Ross Model \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=Bz1L2IpCuM4"
-      },
-      {
-        "title": "Multi-Factor Interest Rate Models \u2014 QuantLib",
-        "url": "https://www.youtube.com/watch?v=NcM0-GNRwso"
-      }
     ]
   },
   "fixed-income/monotone-convex-interpolation": {
@@ -10188,10 +10054,6 @@
       {
         "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
-      },
-      {
-        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
-        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
       }
     ]
   },
@@ -10208,12 +10070,12 @@
     ],
     "videos": [
       {
-        "title": "Mortgage-Backed Securities Explained \u2014 Khan Academy",
-        "url": "https://www.youtube.com/watch?v=KiAMCzHWC2o"
+        "title": "Mortgage-backed securities I | Finance & Capital Markets | Khan Academy \u2013 Khan Academy",
+        "url": "https://www.youtube.com/watch?v=oosYQHq2hwE"
       },
       {
-        "title": "How MBS Work \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=_TLRbZd8OLE"
+        "title": "Mortgage-backed securities II | Finance & Capital Markets | Khan Academy \u2013 Khan Academy",
+        "url": "https://www.youtube.com/watch?v=eYBlfxGIk28"
       }
     ]
   },
@@ -10230,12 +10092,12 @@
     ],
     "videos": [
       {
-        "title": "Multi-Curve Interest Rate Framework \u2013 QuantPie",
-        "url": "https://www.youtube.com/watch?v=5p6_U4uH5ao"
+        "title": "Yield Curve and Multi-Curves (Lecture 6/14, part 1/3) | Financial Engineering Course \u2013 Computations in Finance",
+        "url": "https://www.youtube.com/watch?v=zEQ_I1XWcBU"
       },
       {
-        "title": "OIS Discounting and Multi-Curve Pricing \u2013 MIT Finance Lectures",
-        "url": "https://www.youtube.com/watch?v=PwlWLMRv3j4"
+        "title": "Cross Currency Valuation and Hedging in the Multiple Curve Framework \u2013 Alessandro Gnoatto",
+        "url": "https://www.youtube.com/watch?v=IohsdChsU8A"
       }
     ]
   },
@@ -10254,10 +10116,6 @@
       {
         "title": "MIT OpenCourseWare \u2014 Interest Rate Models",
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
-      },
-      {
-        "title": "quantpie \u2014 HJM Framework and Forward Rate Dynamics",
-        "url": "https://www.youtube.com/watch?v=9aBz3Mk3Wqs"
       }
     ]
   },
@@ -10274,12 +10132,12 @@
     ],
     "videos": [
       {
-        "title": "Introduction to the Yield Curve \u2014 Khan Academy",
-        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+        "title": "Nelson-Siegel model explained: Modelling yield curves (Excel) \u2013 NEDL",
+        "url": "https://www.youtube.com/watch?v=f9DQaVmFq6Y"
       },
       {
-        "title": "Yield Curve Models \u2014 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=6-nC-S9iCmw"
+        "title": "Generating a Yield Curve with the Nelson-Siegel-Svensson Method, Excel Library, Video 00020 \u2013 MithrilMoney",
+        "url": "https://www.youtube.com/watch?v=uQnA9j_FvAg"
       }
     ]
   },
@@ -10372,10 +10230,6 @@
       {
         "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
-      },
-      {
-        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
-        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
       }
     ]
   },
@@ -10392,12 +10246,12 @@
     ],
     "videos": [
       {
-        "title": "MBS Prepayment Risk Explained \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=bM4mcQ3dKRc"
+        "title": "CFA Level I Fixed Income - Agency RMBS and Prepayment Risks \u2013 PrepNuggets",
+        "url": "https://www.youtube.com/watch?v=r6dHxV2MMEE"
       },
       {
-        "title": "Option-Adjusted Spread (OAS) for MBS \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=QarxYiJ7yWY"
+        "title": "Securitization: Mortgage-Backed Securities and the Prepayment Risk Problem | CFA Level I \u2013 In Depth CFA",
+        "url": "https://www.youtube.com/watch?v=GmRiAmVYQ6g"
       }
     ]
   },
@@ -10418,8 +10272,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+        "title": "Collateral and Discounting | SOFR, FX & cross-currency with QuantLib (Ep 7) \u2013 RatesWithBip",
+        "url": "https://www.youtube.com/watch?v=_Pd7-MQUK9U"
       }
     ]
   },
@@ -10460,10 +10314,6 @@
       {
         "title": "Structured Products \u2013 Interest Rate Derivatives Overview (MIT OCW)",
         "url": "https://www.youtube.com/watch?v=TnS8kI_KuJc"
-      },
-      {
-        "title": "Interest Rate Caps and Floors Explained \u2013 QuantLib Python",
-        "url": "https://www.youtube.com/watch?v=5_syjW4-FWM"
       }
     ]
   },
@@ -10480,12 +10330,12 @@
     ],
     "videos": [
       {
-        "title": "Khan Academy \u2014 Nominal and Real Interest Rates",
-        "url": "https://www.youtube.com/watch?v=kGMFVAzU7Fo"
+        "title": "Nominal interest, real interest, and inflation calculations | AP Macroeconomics | Khan Academy \u2013 Khan Academy",
+        "url": "https://www.youtube.com/watch?v=mFI58RRCDbs"
       },
       {
-        "title": "Khan Academy \u2014 Inflation and Purchasing Power",
-        "url": "https://www.youtube.com/watch?v=5EJL6IWV_8w"
+        "title": "5-year TIPS auction today: what a 2.7% real yield means, hours after the\u2026 | Bonds Plainly Podcast \u2013 Bonds Plainly",
+        "url": "https://www.youtube.com/watch?v=4a8WV6yYDmc"
       }
     ]
   },
@@ -10502,12 +10352,12 @@
     ],
     "videos": [
       {
-        "title": "Expectations Hypothesis and Term Premium \u2014 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=c5SU0oHLLhQ"
+        "title": "Risk-neutral probabilities (FRM T5-07) \u2013 Bionic Turtle",
+        "url": "https://www.youtube.com/watch?v=suWD01DQqhE"
       },
       {
-        "title": "Introduction to the Yield Curve \u2014 Khan Academy",
-        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+        "title": "Risk-Neutral Probabilities for Dummies \u2013 Dummy R",
+        "url": "https://www.youtube.com/watch?v=fZa75q5Fkkk"
       }
     ]
   },
@@ -10550,8 +10400,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+        "title": "2019 Repo Rate Crisis: When Wall Street\u2019s Plumbing Broke - Explained \u2013 Infranomics",
+        "url": "https://www.youtube.com/watch?v=mzgk4LcyEGU"
       }
     ]
   },
@@ -10570,10 +10420,6 @@
       {
         "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
-      },
-      {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
       }
     ]
   },
@@ -10592,10 +10438,6 @@
       {
         "title": "Interest Rate Models \u2013 MIT OpenCourseWare 18.S096",
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
-      },
-      {
-        "title": "Options Pricing with Negative Rates \u2013 Risk Management",
-        "url": "https://www.youtube.com/watch?v=g4IZOFgST2M"
       }
     ]
   },
@@ -10744,12 +10586,12 @@
     ],
     "videos": [
       {
-        "title": "Cubic Splines \u2014 MIT OpenCourseWare (18.085)",
-        "url": "https://www.youtube.com/watch?v=bnXAF9-tqXk"
+        "title": "Regression splines \u2013 Mikko R\u00f6nkk\u00f6",
+        "url": "https://www.youtube.com/watch?v=EKDsH1uQing"
       },
       {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+        "title": "Yield Curve Bootstrapping Explained (Derivatives Foundations - Lesson 10) \u2013 Derivatives & Risk Education",
+        "url": "https://www.youtube.com/watch?v=tLJaRegYDQE"
       }
     ]
   },
@@ -10836,8 +10678,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Measure Theory for Finance \u2013 Quantitative Finance",
-        "url": "https://www.youtube.com/watch?v=GDhMKnBiOBk"
+        "title": "Filtrations and Measures (Lecture 2/14, part 3/3) | Financial Engineering Course \u2013 Computations in Finance",
+        "url": "https://www.youtube.com/watch?v=Xta1_F49noA"
       }
     ]
   },
@@ -10964,8 +10806,8 @@
     ],
     "videos": [
       {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+        "title": "4-9-25 What is the Basis Trade? \u2013 The Real Investment Show",
+        "url": "https://www.youtube.com/watch?v=KH2jmQEnoCI"
       },
       {
         "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
@@ -11074,12 +10916,12 @@
     ],
     "videos": [
       {
-        "title": "Weighted Least Squares \u2014 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=4TGpFVnH4Ls"
+        "title": "What is Least Squares? \u2013 AlphaOpt",
+        "url": "https://www.youtube.com/watch?v=S0ptaAXNxBU"
       },
       {
-        "title": "Generalised Least Squares \u2014 NPTEL Statistics",
-        "url": "https://www.youtube.com/watch?v=5s_kBBN1MrA"
+        "title": "Heteroscedasticity: White Test, Goldfeld-Quandt & Robust Standard Errors | Lecture 8 (Unit 4) \u2013 Research without stress",
+        "url": "https://www.youtube.com/watch?v=e6O-Hs_O6X0"
       }
     ]
   },
@@ -11095,10 +10937,6 @@
       }
     ],
     "videos": [
-      {
-        "title": "MIT OpenCourseWare \u2014 Stochastic Calculus for Finance",
-        "url": "https://www.youtube.com/watch?v=rAlFcRuGCOc"
-      },
       {
         "title": "Khan Academy \u2014 Covariance and Correlation",
         "url": "https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data/variance-standard-deviation-population/v/variance-of-a-population"
@@ -11138,8 +10976,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+        "title": "TER Modeling and Calibrating Yield Curves \u2013 Youssef Elayadi",
+        "url": "https://www.youtube.com/watch?v=6nrkau0nxYQ"
       }
     ]
   },
@@ -11178,12 +11016,12 @@
     ],
     "videos": [
       {
-        "title": "Yield Curve Extrapolation and the UFR \u2014 Ortec Finance",
-        "url": "https://www.youtube.com/watch?v=5Z3Q2e1h6Zk"
+        "title": "What Is Bootstrapping the Yield Curve? How It Works Step by Step \u2013 Finance Ratios",
+        "url": "https://www.youtube.com/watch?v=FX31KG6-BVU"
       },
       {
-        "title": "Solvency II and the Risk-Free Rate \u2014 CFA Institute",
-        "url": "https://www.youtube.com/watch?v=3Qj2cSHjXkE"
+        "title": "Linear Interpolation of Yield Curves \u2013 Formula & Excel (FORECAST.LINEAR) Fixed Income Sec. Analysis \u2013 The Mountain Path",
+        "url": "https://www.youtube.com/watch?v=KMRFLCxHuaQ"
       }
     ]
   },
@@ -11200,12 +11038,12 @@
     ],
     "videos": [
       {
-        "title": "Introduction to the Yield Curve \u2014 Khan Academy",
-        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+        "title": "AdvFinMod Topic 12 Section 2 Empirical Yield Curve Fitting \u2013 Lou Gattis",
+        "url": "https://www.youtube.com/watch?v=MaZIj7W6U6o"
       },
       {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+        "title": "Nelson-Siegel Yield Curve Model Explained in 2 Minutes \u2013 MetricGate",
+        "url": "https://www.youtube.com/watch?v=sI6C-7sIqZw"
       }
     ]
   },
@@ -11270,8 +11108,8 @@
         "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/bonds-tutorial/v/introduction-to-the-yield-curve"
       },
       {
-        "title": "Patrick Boyle \u2014 Yield Curve Inversion Explained",
-        "url": "https://www.youtube.com/watch?v=AKjnYf2e-oI"
+        "title": "The yield curve | Stocks and bonds | Finance & Capital Markets | Khan Academy \u2013 Khan Academy",
+        "url": "https://www.youtube.com/watch?v=SwB9Fq5VRZY"
       }
     ]
   },
@@ -11310,12 +11148,12 @@
     ],
     "videos": [
       {
-        "title": "Khan Academy \u2014 Yield Curve Primer",
-        "url": "https://www.youtube.com/watch?v=4wNpMIHSBqI"
+        "title": "3 Theories Explaining the Shape of the Yield Curve \u2013 Edspira",
+        "url": "https://www.youtube.com/watch?v=SNehgIhigek"
       },
       {
-        "title": "MIT OpenCourseWare \u2014 Term Structure of Interest Rates",
-        "url": "https://www.youtube.com/watch?v=A5W8MMSRPXM"
+        "title": "The Yield Curve Explained In 5 Minutes: Fed Policy vs Market Forces \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=GClgaVZMDnk"
       }
     ]
   },
@@ -11332,12 +11170,12 @@
     ],
     "videos": [
       {
-        "title": "Zero Coupon Bonds Explained \u2013 Khan Academy",
-        "url": "https://www.youtube.com/watch?v=lQKT5SHxDOo"
+        "title": "Zero Coupon Bonds \u2013 Zions TV",
+        "url": "https://www.youtube.com/watch?v=_f_eCQLNFQ0"
       },
       {
-        "title": "Bond Valuation \u2013 Discount Factors \u2013 MIT OpenCourseWare Finance",
-        "url": "https://www.youtube.com/watch?v=GpZpUCJY19k"
+        "title": "Investopedia Video: Zero-Coupon Bond \u2013 Investopedia",
+        "url": "https://www.youtube.com/watch?v=Cu-VFm4Hbns"
       }
     ]
   },
@@ -11376,8 +11214,8 @@
     ],
     "videos": [
       {
-        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
-        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+        "title": "How to Calculate Spot Rates, Forward Rates, and Discount Factors \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=ZOBeh-utLTE"
       },
       {
         "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
@@ -11950,8 +11788,8 @@
         "url": "https://www.youtube.com/watch?v=OcIx_TBu90Q"
       },
       {
-        "title": "Nicholas Renotte \u2014 A2C from scratch in Python",
-        "url": "https://www.youtube.com/watch?v=OHiNbJ1r_E0"
+        "title": "Actor-Critic RL Explained: A2C, A3C, and GAE Made Simple \u2013 Engineering Insider",
+        "url": "https://www.youtube.com/watch?v=nKsbvbau0OI"
       }
     ]
   },
@@ -11972,8 +11810,8 @@
         "url": "https://www.youtube.com/watch?v=OcIx_TBu90Q"
       },
       {
-        "title": "sentdex \u2014 A3C Reinforcement Learning Tutorial",
-        "url": "https://www.youtube.com/watch?v=OApBib5oqhs"
+        "title": "A3C Reinforcement Learning Explained \u2013 The Next Level AI Training! \u2013 Super Data Science",
+        "url": "https://www.youtube.com/watch?v=KNE9vaRgofE"
       }
     ]
   },
@@ -12210,8 +12048,8 @@
     ],
     "videos": [
       {
-        "title": "Bag of Words \u2014 Computerphile",
-        "url": "https://www.youtube.com/watch?v=XXu7Z0rC2T4"
+        "title": "Bag of Words : Natural Language Processing \u2013 ritvikmath",
+        "url": "https://www.youtube.com/watch?v=irzVuSO8o4g"
       },
       {
         "title": "Naive Bayes, Clearly Explained \u2014 StatQuest",
@@ -12320,8 +12158,8 @@
         "url": "https://www.youtube.com/watch?v=M-NTkxfd7-8"
       },
       {
-        "title": "Gaussian Processes \u2014 3Blue1Brown (interactive)",
-        "url": "https://www.youtube.com/watch?v=TjkzS0d3bWM"
+        "title": "Bayesian Optimization \u2013 DataMListic",
+        "url": "https://www.youtube.com/watch?v=Kq6_kzlwSUQ"
       }
     ]
   },
@@ -12364,8 +12202,8 @@
         "url": "https://www.youtube.com/watch?v=WjFdD7PDGw0"
       },
       {
-        "title": "Behaviour Cloning Explained | Reinforcement Learning Tutorial",
-        "url": "https://www.youtube.com/watch?v=6nMhTMR94SE"
+        "title": "Imitation Learning Explained: Data, Model Training, Behavior Cloning & Diffusion Policies \u2013 From Bits to Motion | Robotics",
+        "url": "https://www.youtube.com/watch?v=bK4-qs2AUnI"
       }
     ]
   },
@@ -12662,12 +12500,12 @@
     ],
     "videos": [
       {
-        "title": "Conservative Q-Learning (CQL) Explained | Offline RL Tutorial",
-        "url": "https://www.youtube.com/watch?v=oBf4YMRB39E"
+        "title": "CQL - Conservative Q-Learning and Offline Reinforcement Learning \u2013 AI Enthusiast ",
+        "url": "https://www.youtube.com/watch?v=1b1cBWw3jX8"
       },
       {
-        "title": "Offline RL and CQL | Sergey Levine CS285 UC Berkeley",
-        "url": "https://www.youtube.com/watch?v=k08N5a0gqK4"
+        "title": "Don't trust unseen actions: Conservative Q-Learning (CQL) explained \u2013 paper2video",
+        "url": "https://www.youtube.com/watch?v=CnK0ysMOCmM"
       }
     ]
   },
@@ -12684,12 +12522,12 @@
     ],
     "videos": [
       {
-        "title": "Safe Reinforcement Learning and Constrained MDPs | DeepMind x UCL",
-        "url": "https://www.youtube.com/watch?v=bRfGMZHBFoc"
+        "title": "Markov Decision Process (MDP) - 5 Minutes with Cyrill \u2013 Cyrill Stachniss",
+        "url": "https://www.youtube.com/watch?v=4Fqt2Nk2lhY"
       },
       {
-        "title": "Constrained Policy Optimisation | Sergey Levine UC Berkeley CS285",
-        "url": "https://www.youtube.com/watch?v=i0bachTbKMk"
+        "title": "Markov Decision Processes - Computerphile \u2013 Computerphile",
+        "url": "https://www.youtube.com/watch?v=2iF9PRriA7w"
       }
     ]
   },
@@ -12710,8 +12548,8 @@
         "url": "https://www.youtube.com/watch?v=xI0HHN5XKDo"
       },
       {
-        "title": "Word Embeddings, Bias in ML, Why You Should Know About Them \u2014 MIT 6.S191",
-        "url": "https://www.youtube.com/watch?v=E8Ln4S3Bifs"
+        "title": "Word Embedding and Word2Vec, Clearly Explained!!! \u2013 StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=viZrOnJclY0"
       }
     ]
   },
@@ -13078,8 +12916,8 @@
     ],
     "videos": [
       {
-        "title": "Deep Q-Learning | Reinforcement Learning Series | DeepMind x UCL",
-        "url": "https://www.youtube.com/watch?v=B9PKH5V3rHo"
+        "title": "Deep Q-Networks Explained! \u2013 CodeEmporium",
+        "url": "https://www.youtube.com/watch?v=x83WmvbRa2I"
       },
       {
         "title": "DQN: Deep Q-Network Explained | StatQuest with Josh Starmer",
@@ -13144,8 +12982,8 @@
     ],
     "videos": [
       {
-        "title": "Distribution Shift in Machine Learning \u2014 Andrej Karpathy Lecture",
-        "url": "https://www.youtube.com/watch?v=ue81oWSdHSU"
+        "title": "Data Distribution Shifts in ML: How to Monitor & Adapt Your Models for Real-World Changes \u2013 Shanoj",
+        "url": "https://www.youtube.com/watch?v=c9bXfQnxcVk"
       },
       {
         "title": "Covariate Shift and Domain Adaptation \u2014 MIT 6.S191",
@@ -13170,8 +13008,8 @@
         "url": "https://www.youtube.com/watch?v=ba_l8IKoMvU"
       },
       {
-        "title": "Distributional Reinforcement Learning Overview | ML with Phil",
-        "url": "https://www.youtube.com/watch?v=Yr8TVSPvFPs"
+        "title": "CS885 Module 5: Distributional RL \u2013 Pascal Poupart",
+        "url": "https://www.youtube.com/watch?v=r-Yk6-jagDU"
       }
     ]
   },
@@ -13228,12 +13066,12 @@
     ],
     "videos": [
       {
-        "title": "Double DQN: Fixing Overestimation Bias | Deep RL Tutorial",
-        "url": "https://www.youtube.com/watch?v=NpesJTSjLdA"
+        "title": "Double DQN \u2013 CIS 522 - Deep Learning",
+        "url": "https://www.youtube.com/watch?v=Lb5ADHnRQV8"
       },
       {
-        "title": "Double Q-Learning Explained | Reinforcement Learning Series",
-        "url": "https://www.youtube.com/watch?v=Ma2pEaRYGx8"
+        "title": "Double DQN (DDQN) Explained & Implemented | DQN PyTorch Beginners Tutorial \u2013 Johnny Code",
+        "url": "https://www.youtube.com/watch?v=FKOQTdcKkN4"
       }
     ]
   },
@@ -13520,8 +13358,8 @@
         "url": "https://www.youtube.com/watch?v=UoPei5o4fps"
       },
       {
-        "title": "Two Minute Papers \u2014 Human-level control through deep reinforcement learning",
-        "url": "https://www.youtube.com/watch?v=iqXKQf2BOSE"
+        "title": "Replay Memory Explained - Experience for Deep Q-Network Training \u2013 deeplizard",
+        "url": "https://www.youtube.com/watch?v=Bcuj2fTH4_4"
       }
     ]
   },
@@ -13640,12 +13478,12 @@
     ],
     "videos": [
       {
-        "title": "What is a Feature Store? \u2014 Tecton",
-        "url": "https://www.youtube.com/watch?v=sxOTR6BLJKQ"
+        "title": "What is a Feature Store for Machine Learning? \u2013 Hopsworks",
+        "url": "https://www.youtube.com/watch?v=DESBDukN9gw"
       },
       {
-        "title": "Feature Stores Explained \u2014 Stanford MLSys Seminar",
-        "url": "https://www.youtube.com/watch?v=wlRn4PnKR0k"
+        "title": "Feature Store for Machine Learning: The Beginner's Guide (+Feast) \u2013 Alexander Sergeenko",
+        "url": "https://www.youtube.com/watch?v=0InBN_a4cQQ"
       }
     ]
   },
@@ -13684,8 +13522,8 @@
     ],
     "videos": [
       {
-        "title": "Federated Learning \u2014 MIT Deep Learning",
-        "url": "https://www.youtube.com/watch?v=mohbnFRuMK0"
+        "title": "Training AI Models with Federated Learning \u2013 IBM Technology",
+        "url": "https://www.youtube.com/watch?v=zqv1eELa7fs"
       },
       {
         "title": "Privacy-Preserving Machine Learning \u2014 TensorFlow",
@@ -13784,12 +13622,12 @@
     ],
     "videos": [
       {
-        "title": "Fitted Value Iteration and Batch RL | CS285 UC Berkeley Offline RL",
-        "url": "https://www.youtube.com/watch?v=i0bachTbKMk"
+        "title": "Policy and Value Iteration \u2013 CIS 522 - Deep Learning",
+        "url": "https://www.youtube.com/watch?v=l87rgLg90HI"
       },
       {
-        "title": "Longstaff-Schwartz as Fitted Value Iteration | QuantLib and Python",
-        "url": "https://www.youtube.com/watch?v=i2NVJQqzKrM"
+        "title": "Model Based Reinforcement Learning: Policy Iteration, Value Iteration, and Dynamic Programming \u2013 Steve Brunton",
+        "url": "https://www.youtube.com/watch?v=sJIFUTITfBc"
       }
     ]
   },
@@ -13830,10 +13668,6 @@
       {
         "title": "Feature Selection \u2014 StatQuest with Josh Starmer",
         "url": "https://www.youtube.com/watch?v=0GrciaGYzV0"
-      },
-      {
-        "title": "Recursive Feature Elimination \u2014 Krish Naik",
-        "url": "https://www.youtube.com/watch?v=o6bCp9IYn1I"
       }
     ]
   },
@@ -13916,8 +13750,8 @@
         "url": "https://www.youtube.com/watch?v=MEt6rrxH8W4"
       },
       {
-        "title": "Stanford CS234 \u2014 Policy Gradient Methods (covers GAE)",
-        "url": "https://www.youtube.com/watch?v=8LEuyxCNXyU"
+        "title": "14. Generalized Advantage Estimation GAE in Reinforcement Learning \u2013 Muhammad Zaki Ahmad",
+        "url": "https://www.youtube.com/watch?v=Um9f1abvu9U"
       }
     ]
   },
@@ -14124,8 +13958,8 @@
     ],
     "videos": [
       {
-        "title": "Grid Search and Cross Validation \u2014 StatQuest with Josh Starmer",
-        "url": "https://www.youtube.com/watch?v=GZzdVShHh9o"
+        "title": "GridSearchCV | Hyperparameter Tuning | Machine Learning with Scikit-Learn Python \u2013 Normalized Nerd",
+        "url": "https://www.youtube.com/watch?v=TvB_3jVIHhg"
       },
       {
         "title": "Hyperparameter Tuning with GridSearchCV \u2014 Python Engineer",
@@ -14422,8 +14256,8 @@
         "url": "https://www.youtube.com/watch?v=_0D5lXDjNpw"
       },
       {
-        "title": "Intro to JAX: Accelerating Machine Learning Research \u2014 Google DeepMind",
-        "url": "https://www.youtube.com/watch?v=0mVmRHMaOke"
+        "title": "What is JAX? \u2013 Google Research",
+        "url": "https://www.youtube.com/watch?v=uySOfXq-II0"
       }
     ]
   },
@@ -14528,12 +14362,12 @@
     ],
     "videos": [
       {
-        "title": "Knowledge Distillation Explained \u2014 Yannic Kilcher",
-        "url": "https://www.youtube.com/watch?v=IIqVFe-6jW0"
+        "title": "Knowledge Distillation - Explained \u2013 DataMListic",
+        "url": "https://www.youtube.com/watch?v=Pwo1bLDB-jA"
       },
       {
-        "title": "Model Compression \u2014 Stanford CS224N NLP",
-        "url": "https://www.youtube.com/watch?v=2uiF6RZTMhQ"
+        "title": "Knowledge Distillation in Neural Networks - Explained! \u2013 CodeEmporium",
+        "url": "https://www.youtube.com/watch?v=BUCSTKQOzcM"
       }
     ]
   },
@@ -15078,8 +14912,8 @@
     ],
     "videos": [
       {
-        "title": "MLOps Course \u2014 Made With ML",
-        "url": "https://www.youtube.com/watch?v=9omSUsTHbMQ"
+        "title": "What is MLOps? \u2013 IBM Technology",
+        "url": "https://www.youtube.com/watch?v=OejCJL2EC3k"
       },
       {
         "title": "Machine Learning Engineering for Production (MLOps) \u2014 DeepLearning.AI",
@@ -15162,12 +14996,8 @@
     ],
     "videos": [
       {
-        "title": "MLflow Model Registry Tutorial \u2014 MLflow",
-        "url": "https://www.youtube.com/watch?v=0NrN7bMBq5U"
-      },
-      {
-        "title": "ML Model Deployment Best Practices \u2014 Weights & Biases",
-        "url": "https://www.youtube.com/watch?v=96oHKr3DWbo"
+        "title": "MLflow Model Registry: A Complete Guide to Managing ML Models | @CodeKamikaze | MlOps (7) \u2013 Code Kamikaze",
+        "url": "https://www.youtube.com/watch?v=cUxRj3Jc0lQ"
       }
     ]
   },
@@ -15460,12 +15290,12 @@
     ],
     "videos": [
       {
-        "title": "Batch RL and Neural Fitted Q-Iteration | CS285 UC Berkeley",
-        "url": "https://www.youtube.com/watch?v=i0bachTbKMk"
+        "title": "Neural Fitted Q Iteration \u2013 AI Focus",
+        "url": "https://www.youtube.com/watch?v=ln1N_yXz-Uo"
       },
       {
-        "title": "Offline Reinforcement Learning: From Algorithms to Applications",
-        "url": "https://www.youtube.com/watch?v=k08N5a0gqK4"
+        "title": "Fitted Q Iteration \u2013 AI Focus",
+        "url": "https://www.youtube.com/watch?v=Gzke1mi9Fzk"
       }
     ]
   },
@@ -15608,8 +15438,8 @@
         "url": "https://www.youtube.com/watch?v=5nYqK-HaoKY"
       },
       {
-        "title": "Hyperparameter Tuning with Optuna \u2014 Abhishek Thakur",
-        "url": "https://www.youtube.com/watch?v=wnYqXkTBLjI"
+        "title": "Optuna - Hyperparameter Optimization Framework \u2013 fab",
+        "url": "https://www.youtube.com/watch?v=nWm1OeqH004"
       }
     ]
   },
@@ -15710,12 +15540,12 @@
     ],
     "videos": [
       {
-        "title": "StatQuest \u2014 Calibrating Machine Learning Models",
-        "url": "https://www.youtube.com/watch?v=4q2PiZMmNe4"
+        "title": "Probability Calibration : Data Science Concepts \u2013 ritvikmath",
+        "url": "https://www.youtube.com/watch?v=AunotauS5yI"
       },
       {
-        "title": "Towards Data Science \u2014 Calibrating Machine Learning Models",
-        "url": "https://www.youtube.com/watch?v=JdE0cYxjKKs"
+        "title": "A Guide to Model Calibration | Calibration Plots | Brier Score | Platt Scaling | Isotonic Regression \u2013 DataTrek",
+        "url": "https://www.youtube.com/watch?v=rG2EfFOXyg0"
       }
     ]
   },
@@ -16064,8 +15894,8 @@
     ],
     "videos": [
       {
-        "title": "Hyperparameter Tuning with RandomizedSearchCV \u2014 StatQuest with Josh Starmer",
-        "url": "https://www.youtube.com/watch?v=jVf1yBbPxCU"
+        "title": "Hyperparameter Tuning Random Forest using GridSearchCV and RandomizedSearchCV | Code Example \u2013 CampusX",
+        "url": "https://www.youtube.com/watch?v=4Im0CT43QxY"
       },
       {
         "title": "Random Search vs Grid Search \u2014 Normalized Nerd",
@@ -16240,8 +16070,8 @@
     ],
     "videos": [
       {
-        "title": "Residual Networks (ResNets) \u2014 Andrew Ng (DeepLearning.AI)",
-        "url": "https://www.youtube.com/watch?v=K0uoBKBQ1gA"
+        "title": "Residual Networks and Skip Connections (DL 15) \u2013 Professor Bryce",
+        "url": "https://www.youtube.com/watch?v=Q1JCrG1bJ-A"
       },
       {
         "title": "Skip Connections Explained \u2014 Andrej Karpathy",
@@ -16283,10 +16113,6 @@
       }
     ],
     "videos": [
-      {
-        "title": "DeepMind \u2014 Reward Shaping in Deep Reinforcement Learning",
-        "url": "https://www.youtube.com/watch?v=0lt9LyltTcc"
-      },
       {
         "title": "Pieter Abbeel \u2014 Deep RL Boot Camp: Policy Gradients and Actor-Critic",
         "url": "https://www.youtube.com/watch?v=S_gwYj1Q-44"
@@ -16464,8 +16290,8 @@
         "url": "https://www.youtube.com/watch?v=mUueSPmcOBc"
       },
       {
-        "title": "XGBoost for Imbalanced Classification \u2014 Machine Learning Mastery",
-        "url": "https://www.youtube.com/watch?v=oMHMSZbKTlY"
+        "title": "Class Weights for Handling Imbalanced Datasets \u2013 Bhavesh Bhatt",
+        "url": "https://www.youtube.com/watch?v=Kp31wfHpG2c"
       }
     ]
   },
@@ -16614,8 +16440,8 @@
         "url": "https://www.youtube.com/watch?v=u--UVvH-LIQ"
       },
       {
-        "title": "FinBERT: Financial Sentiment Analysis \u2014 Towards Data Science",
-        "url": "https://www.youtube.com/watch?v=O8NiXfVazv4"
+        "title": "What is Sentiment Analysis? \u2013 IBM Technology",
+        "url": "https://www.youtube.com/watch?v=5HQCNAsSO-s"
       }
     ]
   },
@@ -16650,8 +16476,8 @@
     ],
     "videos": [
       {
-        "title": "SMOTE for Imbalanced Datasets \u2014 StatQuest with Josh Starmer",
-        "url": "https://www.youtube.com/watch?v=FheTDyCwRdE"
+        "title": "SMOTE (Synthetic Minority Oversampling Technique) for Handling Imbalanced Datasets \u2013 Bhavesh Bhatt",
+        "url": "https://www.youtube.com/watch?v=U3X98xZ4_no"
       },
       {
         "title": "Handling Imbalanced Datasets \u2014 codebasics",
@@ -16974,8 +16800,8 @@
         "url": "https://www.youtube.com/watch?v=PnHCvfgC_ZA"
       },
       {
-        "title": "Stochastic Approximation and Convergence | Stanford EE364B",
-        "url": "https://www.youtube.com/watch?v=W9yWv1dTpME"
+        "title": "Foundation of Q-learning | Temporal Difference Learning explained! \u2013 CodeEmporium",
+        "url": "https://www.youtube.com/watch?v=uJX_72MnKg8"
       }
     ]
   },
@@ -16992,8 +16818,8 @@
     ],
     "videos": [
       {
-        "title": "David Silver \u2014 Reinforcement Learning Lecture 4 (Model-Free Prediction)",
-        "url": "https://www.youtube.com/watch?v=PnHCvstC_fU"
+        "title": "Temporal Difference Learning (including Q-Learning) | Reinforcement Learning Part 4 \u2013 Mutual Information",
+        "url": "https://www.youtube.com/watch?v=AJiG3ykOxmY"
       },
       {
         "title": "MIT OpenCourseWare \u2014 Mathematics with Applications in Finance (18.S096)",
@@ -17500,8 +17326,8 @@
         "url": "https://www.youtube.com/watch?v=EeqhOSvNX-A"
       },
       {
-        "title": "Experiment Tracking with Weights & Biases \u2014 freeCodeCamp",
-        "url": "https://www.youtube.com/watch?v=BQjsE_Ek9gQ"
+        "title": "Weights & Biases MADE EASY [2/11] \u2013 Andrew Jones",
+        "url": "https://www.youtube.com/watch?v=SJ-hWwBF3zU"
       }
     ]
   },
@@ -17522,8 +17348,8 @@
         "url": "https://www.youtube.com/watch?v=viZrOnJclY0"
       },
       {
-        "title": "Word Embeddings \u2014 MIT 6.S191 Deep Learning",
-        "url": "https://www.youtube.com/watch?v=E8Ln4S3Bifs"
+        "title": "What are Word Embeddings? \u2013 IBM Technology",
+        "url": "https://www.youtube.com/watch?v=wgfSDrqYMJ4"
       }
     ]
   },
@@ -17652,8 +17478,8 @@
     ],
     "videos": [
       {
-        "title": "Value at Risk Explained \u2014 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=9MXIbTf_DWs"
+        "title": "Definition of Supremum and Infimum of a Set | Real Analysis \u2013 Wrath of Math",
+        "url": "https://www.youtube.com/watch?v=QRGIhqz9vh4"
       },
       {
         "title": "Measure Theory and Probability \u2014 MIT OpenCourseWare",
@@ -17710,8 +17536,8 @@
         "url": "https://www.youtube.com/watch?v=LbBcuZukCAw"
       },
       {
-        "title": "Hessian Matrix and Second Derivative Test \u2014 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=8CUm_N3IxEI"
+        "title": "Gradients, Hessians, and All Those Derivative Tests \u2013 OptWhiz",
+        "url": "https://www.youtube.com/watch?v=7JEWlfFoJJQ"
       }
     ]
   },
@@ -18180,8 +18006,8 @@
         "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/interest-tutorial/compound-interest-tutorial/v/introduction-to-compound-interest"
       },
       {
-        "title": "The Plain Bagel \u2014 How To Calculate Investment Returns (The Right Way)",
-        "url": "https://www.youtube.com/watch?v=0sPqkWEpboo"
+        "title": "Log Returns in Finance: Continuous Compounding and Euler's Number (e) Explained \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=ftXX4nZJ4pk"
       }
     ]
   },
@@ -18198,12 +18024,12 @@
     ],
     "videos": [
       {
-        "title": "Patrick Boyle \u2014 The Sharpe Ratio Explained",
-        "url": "https://www.youtube.com/watch?v=LoiCFNMzMks"
+        "title": "Sharpe Ratio Explained Visually: Formula, Annualization & Estimation Uncertainty \u2013 after-hours alpha",
+        "url": "https://www.youtube.com/watch?v=0MOc9YTx1Qo"
       },
       {
-        "title": "QuantPy \u2014 Sharpe Ratio in Python",
-        "url": "https://www.youtube.com/watch?v=GVq4VJWPaME"
+        "title": "Investment Performance Evaluation in Excel: Sharpe Ratio, Treynor Ratio & Jensen's Alpha \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=Tix_SiQX2zM"
       }
     ]
   },
@@ -18302,8 +18128,8 @@
         "url": "https://ocw.mit.edu/courses/15-433-investments-spring-2003/"
       },
       {
-        "title": "Patrick Boyle \u2014 Asset Allocation Strategies",
-        "url": "https://www.youtube.com/watch?v=7pHvGVr9aIc"
+        "title": "How to Rebalance Your Portfolio in Practice (Constant Mix) \u2013 Alipio Dias",
+        "url": "https://www.youtube.com/watch?v=ndLpp43W444"
       }
     ]
   },
@@ -18320,12 +18146,12 @@
     ],
     "videos": [
       {
-        "title": "Consumption Based Asset Pricing \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=Bq-kvr_sYGI"
+        "title": "The Consumption-Based Capital Asset Pricing Model \u2013 Jonathan Ramani",
+        "url": "https://www.youtube.com/watch?v=8mLLwvDIfg4"
       },
       {
-        "title": "Stochastic Discount Factor and Asset Pricing \u2013 Yale (John Cochrane)",
-        "url": "https://www.youtube.com/watch?v=6Lkn9HVYuik"
+        "title": "The Consumption based Capital Asset Pricing Model \u2013 Morphic Labs",
+        "url": "https://www.youtube.com/watch?v=nUu4SuZSvrE"
       }
     ]
   },
@@ -18400,10 +18226,6 @@
       {
         "title": "MIT OpenCourseWare \u2014 Portfolio Theory (correlation and diversification)",
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
-      },
-      {
-        "title": "Patrick Boyle \u2014 Correlation in Financial Markets",
-        "url": "https://www.youtube.com/watch?v=xkPYSm8RMJA"
       }
     ]
   },
@@ -18420,12 +18242,12 @@
     ],
     "videos": [
       {
-        "title": "Patrick Boyle \u2014 Managed Futures and Trend Following",
-        "url": "https://www.youtube.com/watch?v=xr9oSRLFLws"
+        "title": "Crisis Alpha: How Managed Futures Profit When the Market Crashes \u2013 One Minute Finance",
+        "url": "https://www.youtube.com/watch?v=Tl2EouD_Drc"
       },
       {
-        "title": "Man AHL \u2014 How Trend Following Works",
-        "url": "https://www.youtube.com/watch?v=uT5CXHD2PG8"
+        "title": "Crisis Alpha: What Does It Really Mean? | ft. Katy Kaminski | Top Traders Unplugged 134 \u2013 Top Traders Unplugged",
+        "url": "https://www.youtube.com/watch?v=jY6qh2mCQG0"
       }
     ]
   },
@@ -18444,10 +18266,6 @@
       {
         "title": "StatQuest \u2014 Z-scores and standardization",
         "url": "https://www.youtube.com/watch?v=2tuBREK_mgE"
-      },
-      {
-        "title": "Patrick Boyle \u2014 Factor Investing Explained",
-        "url": "https://www.youtube.com/watch?v=jd3jEQV3wfQ"
       }
     ]
   },
@@ -18472,12 +18290,12 @@
     ],
     "videos": [
       {
-        "title": "Risk Aversion and Utility Functions \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=oqDjSCWQUxA"
+        "title": "Utility and Risk Preferences Part 1 - Utility Function \u2013 Ronald Moy, Ph.D., CFA, CFP",
+        "url": "https://www.youtube.com/watch?v=tCreeXzCNRc"
       },
       {
-        "title": "Expected Utility Theory \u2013 EDHEC Risk Institute",
-        "url": "https://www.youtube.com/watch?v=Kh4mC4cXqEA"
+        "title": "Expected Utility and Risk Preferences \u2013 Katherine Silz-Carson",
+        "url": "https://www.youtube.com/watch?v=xjJBepUMkfE"
       }
     ]
   },
@@ -18594,8 +18412,8 @@
         "url": "https://ocw.mit.edu/courses/15-433-investments-spring-2003/"
       },
       {
-        "title": "CFA Institute \u2014 Asset Allocation Overview",
-        "url": "https://www.youtube.com/watch?v=3BKwZJ7S5OA"
+        "title": "Dynamic Asset Allocation Funds or Balanced Advantage Funds | EXPLAINED | DSP Mutual Fund \u2013 DSP Mutual Fund",
+        "url": "https://www.youtube.com/watch?v=a2wqCZG1ocw"
       }
     ]
   },
@@ -18633,16 +18451,6 @@
         "title": "Recursive Utility \u2013 Investopedia",
         "url": "https://www.investopedia.com/terms/r/recursive-preference.asp"
       }
-    ],
-    "videos": [
-      {
-        "title": "Recursive Utility and Asset Pricing \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=o_cpCXGCfpA"
-      },
-      {
-        "title": "Long Run Risk Model \u2013 Finance Lectures",
-        "url": "https://www.youtube.com/watch?v=3IVpBG7HZWU"
-      }
     ]
   },
   "portfolio-theory/equity-premium-puzzle": {
@@ -18658,12 +18466,12 @@
     ],
     "videos": [
       {
-        "title": "Equity Premium Puzzle \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=dGMdyYZDUsE"
+        "title": "A Finance Mystery No One Can Solve - The Equity Premium Puzzle \u2013 Margins",
+        "url": "https://www.youtube.com/watch?v=YDDAKWtMeD0"
       },
       {
-        "title": "The Equity Risk Premium \u2013 Damodaran Online",
-        "url": "https://www.youtube.com/watch?v=WT0UFpH0gHk"
+        "title": "4.1 Equity Premium Puzzles \u2013 UChicago Online",
+        "url": "https://www.youtube.com/watch?v=enTfuJ56XSs"
       }
     ]
   },
@@ -18752,8 +18560,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
-        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+        "title": "Fama-MacBeth Regressions for Quant Finance \u2013 Roman Paolucci",
+        "url": "https://www.youtube.com/watch?v=vSnGJDhhj5s"
       }
     ]
   },
@@ -18903,12 +18711,12 @@
     ],
     "videos": [
       {
-        "title": "Patrick Boyle \u2014 Why Markets Have Regimes",
-        "url": "https://www.youtube.com/watch?v=PPcpnEb_GEk"
+        "title": "Market Regimes: The Conditions Every Trading Strategy Depends On \u2013 System R AI",
+        "url": "https://www.youtube.com/watch?v=aZkkRi3cy0A"
       },
       {
-        "title": "Quantopian \u2014 Introduction to Market Regimes",
-        "url": "https://www.youtube.com/watch?v=Cj59Q0yZQNw"
+        "title": "Market Regimes: Understanding The 3 Pillars of Market Change | In The Money by Zerodha \u2013 In The Money by Zerodha",
+        "url": "https://www.youtube.com/watch?v=lV5j3-adPKk"
       }
     ]
   },
@@ -19020,16 +18828,6 @@
         "title": "Wikipedia \u2014 Momentum investing",
         "url": "https://en.wikipedia.org/wiki/Momentum_investing"
       }
-    ],
-    "videos": [
-      {
-        "title": "Patrick Boyle \u2014 Momentum Investing Explained",
-        "url": "https://www.youtube.com/watch?v=MbUGmwZ7_AM"
-      },
-      {
-        "title": "AQR Capital \u2014 A Century of Evidence on Trend-Following Investing",
-        "url": "https://www.youtube.com/watch?v=2yTqsJyBVvI"
-      }
     ]
   },
   "portfolio-theory/momentum-strategy": {
@@ -19139,12 +18937,12 @@
     ],
     "videos": [
       {
-        "title": "Patrick Boyle \u2014 Trading Costs and Market Impact",
-        "url": "https://www.youtube.com/watch?v=VHpuRPGnTQQ"
+        "title": "Efficient Frontier and Portfolio Optimization Explained | The Ultimate Guide \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=pwyR9uAM0iU"
       },
       {
-        "title": "Quantopian \u2014 Transaction Costs in Backtesting",
-        "url": "https://www.youtube.com/watch?v=gDCg4dqpHos"
+        "title": "Modern Portfolio Theory and the Efficient Frontier Explained \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=h_BJ7sf1lks"
       }
     ]
   },
@@ -19165,8 +18963,8 @@
         "url": "https://ocw.mit.edu/courses/15-433-investments-spring-2003/"
       },
       {
-        "title": "Patrick Boyle \u2014 Black Monday 1987 and Portfolio Insurance",
-        "url": "https://www.youtube.com/watch?v=zF6IHtp0-gQ"
+        "title": "What are Structured Products? (Part 2) CPPI Constant Proportion Portfolio Insurance \u2013 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=plpF1PMMO9E"
       }
     ]
   },
@@ -19304,16 +19102,6 @@
         "title": "Wikipedia \u2014 Market sentiment",
         "url": "https://en.wikipedia.org/wiki/Market_sentiment"
       }
-    ],
-    "videos": [
-      {
-        "title": "Patrick Boyle \u2014 Risk On Risk Off Explained",
-        "url": "https://www.youtube.com/watch?v=UJr3GMCLdXA"
-      },
-      {
-        "title": "Real Vision Finance \u2014 Understanding Risk-On Risk-Off",
-        "url": "https://www.youtube.com/watch?v=QKCE44Y-x9E"
-      }
     ]
   },
   "portfolio-theory/risk-parity": {
@@ -19349,12 +19137,12 @@
     ],
     "videos": [
       {
-        "title": "PyFolio \u2014 Tear Sheet and Rolling Sharpe",
-        "url": "https://www.youtube.com/watch?v=G0sLj3_LWEk"
+        "title": "The Sharpe Ratio Explained (by a quant trader) \u2013 Wall Street Quants",
+        "url": "https://www.youtube.com/watch?v=9HD6xo2iO1g"
       },
       {
-        "title": "Patrick Boyle \u2014 The Sharpe Ratio Explained",
-        "url": "https://www.youtube.com/watch?v=LoiCFNMzMks"
+        "title": "Stop Using the Sharpe Ratio Until You Watch This \u2013 Roman Paolucci",
+        "url": "https://www.youtube.com/watch?v=NJ5PNfIQHrE"
       }
     ]
   },
@@ -19397,10 +19185,6 @@
       {
         "title": "MIT OpenCourseWare \u2014 Topics in Mathematics with Applications in Finance (18.S096)",
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
-      },
-      {
-        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
-        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
       }
     ]
   },
@@ -19531,8 +19315,8 @@
         "url": "https://ocw.mit.edu/courses/15-433-investments-spring-2003/"
       },
       {
-        "title": "Patrick Boyle \u2014 Asset Allocation Strategies Explained",
-        "url": "https://www.youtube.com/watch?v=7pHvGVr9aIc"
+        "title": "CFA\u00ae Level I Portfolio Management - Portfolio Construction: Strategic vs Tactical Asset Allocation \u2013 PrepNuggets",
+        "url": "https://www.youtube.com/watch?v=wKSe1Rr-xW0"
       }
     ]
   },
@@ -19575,8 +19359,8 @@
         "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/interest-tutorial/present-value/v/time-value-of-money"
       },
       {
-        "title": "Patrick Boyle \u2014 Fund Performance Measurement Explained",
-        "url": "https://www.youtube.com/watch?v=bR4oQpBxmSk"
+        "title": "How To Understand Investment Returns (MWR vs TWR??) \u2013 Wealthfront",
+        "url": "https://www.youtube.com/watch?v=TXoWg7ADz6Y"
       }
     ]
   },
@@ -19715,8 +19499,8 @@
         "url": "https://www.youtube.com/watch?v=_FuuYSM7yOo"
       },
       {
-        "title": "Ben Felix \u2014 The Expected Return of Leveraged ETFs (covers variance drag)",
-        "url": "https://www.youtube.com/watch?v=nCV5gRFW4Ic"
+        "title": "How to Derive Volatility Drag \u2013 Roman Paolucci",
+        "url": "https://www.youtube.com/watch?v=Soea_7rzkR8"
       }
     ]
   },
@@ -19849,12 +19633,12 @@
     ],
     "videos": [
       {
-        "title": "Multivariate Normal Distribution \u2013 StatQuest with Josh Starmer",
-        "url": "https://www.youtube.com/watch?v=azNpqgUyB5A"
+        "title": "Bivariate normal distribution definition \u2013 Lawrence Leemis",
+        "url": "https://www.youtube.com/watch?v=2xHeg6n89tU"
       },
       {
-        "title": "Joint Normal Distributions \u2013 MIT OpenCourseWare 18.650",
-        "url": "https://www.youtube.com/watch?v=J6mQm6oBpeI"
+        "title": "Multivariate Normal (Gaussian) Distribution Explained \u2013 DataMListic",
+        "url": "https://www.youtube.com/watch?v=UVvuwv-ne1I"
       }
     ]
   },
@@ -20467,8 +20251,8 @@
         "url": "https://www.youtube.com/watch?v=C3p2wI4RAi8"
       },
       {
-        "title": "Variance Reduction Methods for Monte Carlo Simulation \u2014 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=2Stk-oFB2RQ"
+        "title": "Importance sampling explained in 4 minutes \u2013 StatLect official YouTube channel",
+        "url": "https://www.youtube.com/watch?v=7A2jXWmnUFw"
       }
     ]
   },
@@ -20528,10 +20312,6 @@
       }
     ],
     "videos": [
-      {
-        "title": "The Wald / Inverse Gaussian Distribution \u2013 StatQuest",
-        "url": "https://www.youtube.com/watch?v=ebewBnFtOMU"
-      },
       {
         "title": "Brownian Motion and Hitting Times \u2013 MIT OCW 18.S096",
         "url": "https://www.youtube.com/watch?v=TnS8kI_KuJc"
@@ -20695,8 +20475,8 @@
         "url": "https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/"
       },
       {
-        "title": "YouTube \u2014 Maximum Entropy and the Exponential Family",
-        "url": "https://www.youtube.com/watch?v=2t18QrMvVBs"
+        "title": "The Principle of Maximum Entropy \u2013 Mutual Information",
+        "url": "https://www.youtube.com/watch?v=2gTrsLVnp9c"
       }
     ]
   },
@@ -21279,8 +21059,8 @@
         "url": "https://www.youtube.com/watch?v=pr-u4LCFYEY"
       },
       {
-        "title": "The Lognormal Distribution \u2013 StatQuest with Josh Starmer",
-        "url": "https://www.youtube.com/watch?v=ebewBnFtOMU"
+        "title": "10 Truncated Lognormal Distribution \u2013 David Advocate",
+        "url": "https://www.youtube.com/watch?v=75kWFvWYmU0"
       }
     ]
   },
@@ -21405,8 +21185,8 @@
     ],
     "videos": [
       {
-        "title": "How CDOs Work \u2014 Khan Academy",
-        "url": "https://www.youtube.com/watch?v=Qte6DFfV7JM"
+        "title": "What are Collateralized Debt Obligations (CDOs)? (2008 Financial Crisis Explained) \u2013 Concerning Reality",
+        "url": "https://www.youtube.com/watch?v=KQ8DyTlDISA"
       },
       {
         "title": "CDO Tranching and the Financial Crisis \u2014 Marketplace",
@@ -21427,12 +21207,12 @@
     ],
     "videos": [
       {
-        "title": "CLO Explained \u2014 Intuition Know How",
-        "url": "https://www.youtube.com/watch?v=nHJGOm_blIk"
+        "title": "Collateralized Loan Obligations (CLOs) \u2013 Mink Learning with Steve Balaban, CFA",
+        "url": "https://www.youtube.com/watch?v=2zA57U9HYzQ"
       },
       {
-        "title": "How CLOs Work \u2014 Bloomberg Quicktake",
-        "url": "https://www.youtube.com/watch?v=IWoDAB7uDr4"
+        "title": "CLOs Explained in 5 Minutes \u2013 Flat Rock Global",
+        "url": "https://www.youtube.com/watch?v=0cHrreiNBw4"
       }
     ]
   },
@@ -21461,8 +21241,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Khan Academy \u2014 Introduction to the Yield Curve",
-        "url": "https://www.youtube.com/watch?v=mq9U0oSBU4I"
+        "title": "Marginal Incremental and Component VaR (Solved Example)(FRM Part 2, Book 5, Investment & Risk Mgmt) \u2013 finRGB",
+        "url": "https://www.youtube.com/watch?v=LINSvqIOAMU"
       }
     ]
   },
@@ -21521,8 +21301,8 @@
     ],
     "videos": [
       {
-        "title": "Credit Risk Models \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=QEjlb73gGBE"
+        "title": "Markov chains and the credit rating migration matrix. An Excel Example an imortant credit risk tool. \u2013 Stachanov Holding B.V.",
+        "url": "https://www.youtube.com/watch?v=sAqhzUBlYY4"
       },
       {
         "title": "Markov Chains Explained \u2013 StatQuest",
@@ -21543,12 +21323,12 @@
     ],
     "videos": [
       {
-        "title": "MIT OpenCourseWare \u2014 Credit Risk",
-        "url": "https://www.youtube.com/watch?v=A5W8MMSRPXM"
+        "title": "Probability of Default (PD) Explained | Credit Risk Modeling \u2013 Quant Next",
+        "url": "https://www.youtube.com/watch?v=JmkhPbjtiX8"
       },
       {
-        "title": "Khan Academy \u2014 Introduction to Bond Pricing",
-        "url": "https://www.youtube.com/watch?v=kgn52XD4Xj0"
+        "title": "Probability of Default (PD) and Loss Given Default (LGD) Explained \u2013 Ryan O'Connell, CFA, FRM",
+        "url": "https://www.youtube.com/watch?v=otZ2C2KjdVM"
       }
     ]
   },
@@ -21699,12 +21479,12 @@
     ],
     "videos": [
       {
-        "title": "The Formula That Killed Wall Street \u2013 Gaussian Copula Explained",
-        "url": "https://www.youtube.com/watch?v=nl5JoGQgFaU"
+        "title": "Financial Correlation Modeling \u2013 Bottom-Up Approaches (FRM Part 2 2025 \u2013 Book 1 \u2013 Chapter 9) \u2013 AnalystPrep",
+        "url": "https://www.youtube.com/watch?v=scy5O2k-xtI"
       },
       {
-        "title": "Copulas in Finance \u2013 StatQuest with Josh Starmer",
-        "url": "https://www.youtube.com/watch?v=azNpqgUyB5A"
+        "title": "Copulas Explained Simply \u2013 SimplyFRM",
+        "url": "https://www.youtube.com/watch?v=WR7d1SVw9Ww"
       }
     ]
   },
@@ -21747,8 +21527,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"
       },
       {
-        "title": "Yield Curve, Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=yph8TRldVBs"
+        "title": "Marginal Incremental and Component VaR (Solved Example)(FRM Part 2, Book 5, Investment & Risk Mgmt) \u2013 finRGB",
+        "url": "https://www.youtube.com/watch?v=LINSvqIOAMU"
       }
     ]
   },
@@ -22037,12 +21817,12 @@
     ],
     "videos": [
       {
-        "title": "RAROC Explained \u2014 FinanceKid",
-        "url": "https://www.youtube.com/watch?v=kOVp5k7n03I"
+        "title": "FRM: Risk-adjusted return on capital (RAROC) \u2013 Bionic Turtle",
+        "url": "https://www.youtube.com/watch?v=JUF-UScpEqs"
       },
       {
-        "title": "Economic Capital and RAROC \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=wJz8MHrGMpY"
+        "title": "Risk Adjusted Return on Capital (RAROC): risk-based performance management in banking under Basel \u2013 Stachanov Holding B.V.",
+        "url": "https://www.youtube.com/watch?v=452LURZqBwY"
       }
     ]
   },
@@ -22145,12 +21925,12 @@
     ],
     "videos": [
       {
-        "title": "Synthetic CDO Explained \u2014 Khan Academy",
-        "url": "https://www.youtube.com/watch?v=Qte6DFfV7JM"
+        "title": "FRM: Synthetic collateralized debt obligation (synthetic CDO) \u2013 Bionic Turtle",
+        "url": "https://www.youtube.com/watch?v=0Q7ji-vPlP4"
       },
       {
-        "title": "The Big Short and Synthetic CDOs \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=AizinxaGGGQ"
+        "title": "What is a CDO? | Collateralized Debt Obligation | Credit Derivatives \u2013 Patrick Boyle",
+        "url": "https://www.youtube.com/watch?v=KjjQt8hsHAw"
       }
     ]
   },
@@ -22269,12 +22049,12 @@
     ],
     "videos": [
       {
-        "title": "Repo Market Explained \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=zS8sFhIR-FI"
+        "title": "General Collateral Repo Explained: How Short-Term Financing Uses High-Quality Securities \u2013 InsightfulValue Official",
+        "url": "https://www.youtube.com/watch?v=3tpifn_mU2c"
       },
       {
-        "title": "Specialness in the Repo Market \u2014 New York Fed",
-        "url": "https://www.youtube.com/watch?v=VJMHgVhRPhE"
+        "title": "Repo Specialness Explained: Special Repo Rates, Negative Yields, Plumbing of Treasury Squeezes \u2013 One Minute Finance",
+        "url": "https://www.youtube.com/watch?v=CQ0OOQnr4cQ"
       }
     ]
   },
@@ -22291,12 +22071,12 @@
     ],
     "videos": [
       {
-        "title": "Short Selling and Borrow Costs Explained \u2014 Patrick Boyle",
-        "url": "https://www.youtube.com/watch?v=0KqFJbxXEtw"
+        "title": "What is Securities lending? \u2013 BNP Paribas - Securities Services",
+        "url": "https://www.youtube.com/watch?v=OrVZmePSmBY"
       },
       {
-        "title": "GameStop Short Squeeze and Hard to Borrow \u2014 Bloomberg",
-        "url": "https://www.youtube.com/watch?v=2s6Ch2HJmIM"
+        "title": "Securities Lending Fundamentals 2021: What is it, why does it exist? \u2013 Roy Zimmerhansl",
+        "url": "https://www.youtube.com/watch?v=ZonphCi28Zs"
       }
     ]
   },
@@ -22661,8 +22441,8 @@
         "url": "https://www.youtube.com/watch?v=v1uUgTcInQk"
       },
       {
-        "title": "ritvikmath \u2014 Beta Regression",
-        "url": "https://www.youtube.com/watch?v=LrIBBm2VTXQ"
+        "title": "When Should We Use Beta Regression? \u2013 Park's Transformative Teaching & Learning Center",
+        "url": "https://www.youtube.com/watch?v=oR5W1r4cKmA"
       }
     ]
   },
@@ -22891,8 +22671,8 @@
         "url": "https://www.youtube.com/watch?v=fSytzGwwBVw"
       },
       {
-        "title": "StatQuest \u2014 Hyperparameters and the Bias/Variance Tradeoff",
-        "url": "https://www.youtube.com/watch?v=VusKAosxxyk"
+        "title": "What is the Coefficient Of Variation?? (+ examples!) \u2013 zedstatistics",
+        "url": "https://www.youtube.com/watch?v=9dwLKGoaeEs"
       }
     ]
   },
@@ -22941,8 +22721,8 @@
         "url": "https://www.youtube.com/watch?v=i3AkTO9HLXo"
       },
       {
-        "title": "ritvikmath \u2014 Effective Sample Size",
-        "url": "https://www.youtube.com/watch?v=s4GdnzaFKU0"
+        "title": "Sample Size and Effective Sample Size, Clearly Explained!!! \u2013 StatQuest with Josh Starmer",
+        "url": "https://www.youtube.com/watch?v=67zCIqdeXpo"
       }
     ]
   },
@@ -22995,8 +22775,8 @@
     ],
     "videos": [
       {
-        "title": "StatQuest \u2014 Exponential Smoothing",
-        "url": "https://www.youtube.com/watch?v=vLIfQYW_tT8"
+        "title": "Forecasting: How to Perform Exponential Smoothing \u2013 Zach's Math Zone",
+        "url": "https://www.youtube.com/watch?v=BphvGj70-Y4"
       },
       {
         "title": "MIT OpenCourseWare \u2014 Time Series Analysis (14.384)",
@@ -23137,8 +22917,8 @@
         "url": "https://www.youtube.com/watch?v=nk2CQITm_eo"
       },
       {
-        "title": "Khan Academy \u2014 Assumptions for Regression Inference",
-        "url": "https://www.youtube.com/watch?v=WwrNVFCZ7xQ"
+        "title": "Gauss-Markov assumptions part 1 \u2013 Ben Lambert",
+        "url": "https://www.youtube.com/watch?v=NjTpHS5xLP8"
       }
     ]
   },
@@ -23251,8 +23031,8 @@
     ],
     "videos": [
       {
-        "title": "PyMC Labs \u2014 Introduction to Hamiltonian Monte Carlo",
-        "url": "https://www.youtube.com/watch?v=qLBnHMOKGv0"
+        "title": "The intuition behind the Hamiltonian Monte Carlo algorithm \u2013 Ben Lambert",
+        "url": "https://www.youtube.com/watch?v=a-wydhEuAm0"
       },
       {
         "title": "Statistical Rethinking \u2014 HMC and NUTS",
@@ -23875,8 +23655,8 @@
     ],
     "videos": [
       {
-        "title": "StatQuest \u2014 Non-parametric Tests",
-        "url": "https://www.youtube.com/watch?v=vdCCuEF_mVY"
+        "title": "Parametric and Nonparametric Tests \u2013 numiqo",
+        "url": "https://www.youtube.com/watch?v=ftnOBcXtBEQ"
       }
     ]
   },
@@ -24143,8 +23923,8 @@
         "url": "https://www.youtube.com/watch?v=fevMOp5TDQs"
       },
       {
-        "title": "Patrick Boyle \u2014 Statistical Significance in Trading",
-        "url": "https://www.youtube.com/watch?v=FNstXNsWFPY"
+        "title": "Probabilistic Sharpe ratio: Probability of skill (Excel) \u2013 NEDL",
+        "url": "https://www.youtube.com/watch?v=yKPNjru2Ry4"
       }
     ]
   },
@@ -24195,8 +23975,8 @@
         "url": "https://www.khanacademy.org/test-prep/mcat/social-sciences-practice/social-science/v/availability-heuristic"
       },
       {
-        "title": "CFA Institute \u2014 Behavioural Finance and Investor Biases",
-        "url": "https://www.youtube.com/watch?v=O4KDSyFhQzM"
+        "title": "What is Recency Bias? \u2013 Morningstar Europe",
+        "url": "https://www.youtube.com/watch?v=GCiNKDFuMAE"
       }
     ]
   },
@@ -24213,8 +23993,8 @@
     ],
     "videos": [
       {
-        "title": "Steve Brunton \u2014 Recursive Least Squares",
-        "url": "https://www.youtube.com/watch?v=Kv0ndQ1KtCk"
+        "title": "Derivation of Recursive Least Squares Method from Scratch - Introduction to Kalman Filter \u2013 Aleksandar Haber PhD",
+        "url": "https://www.youtube.com/watch?v=Q1H2kckjdQ0"
       },
       {
         "title": "Steve Brunton \u2014 Kalman Filter",
@@ -24483,8 +24263,8 @@
     ],
     "videos": [
       {
-        "title": "Khan Academy \u2014 Squared error of regression line",
-        "url": "https://www.youtube.com/watch?v=YOyeslmp8Uo"
+        "title": "Introduction to REGRESSION! | SSE, SSR, SST | R-squared | Errors (\u03b5 vs. e) \u2013 zedstatistics",
+        "url": "https://www.youtube.com/watch?v=aq8VU5KLmkY"
       },
       {
         "title": "StatQuest \u2014 R-squared explained",
@@ -24729,12 +24509,12 @@
     ],
     "videos": [
       {
-        "title": "Bates Stochastic Volatility Jump Model \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=gbZEFVGAi7E"
+        "title": "Computational Finance: Lecture 6/14 (Affine Jump Diffusion Processes) \u2013 Computations in Finance",
+        "url": "https://www.youtube.com/watch?v=OJCBjGUyg2U"
       },
       {
-        "title": "Affine Jump-Diffusion and Characteristic Functions \u2014 QuantLib",
-        "url": "https://www.youtube.com/watch?v=NcM0-GNRwso"
+        "title": "Merton jump diffusion model explained: Poisson jumps \u2013 NEDL",
+        "url": "https://www.youtube.com/watch?v=qwMlDaIIIAo"
       }
     ]
   },
@@ -24751,12 +24531,8 @@
     ],
     "videos": [
       {
-        "title": "Affine Processes in Finance \u2014 QuantLib",
-        "url": "https://www.youtube.com/watch?v=NcM0-GNRwso"
-      },
-      {
-        "title": "Heston Model and Characteristic Functions \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=gbZEFVGAi7E"
+        "title": "Computational Finance: Lecture 6/14 (Affine Jump Diffusion Processes) \u2013 Computations in Finance",
+        "url": "https://www.youtube.com/watch?v=OJCBjGUyg2U"
       }
     ]
   },
@@ -24785,12 +24561,12 @@
     ],
     "videos": [
       {
-        "title": "Heston Model and Extensions \u2013 Quantitative Finance YouTube",
-        "url": "https://www.youtube.com/watch?v=t5pVNkZNsFE"
+        "title": "What is the Bates model, and how can it be used for pricing? \u2013 Computations in Finance",
+        "url": "https://www.youtube.com/watch?v=0FK241v6uVE"
       },
       {
-        "title": "Stochastic Volatility Models \u2013 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=mPIHBTzKPgc"
+        "title": "Bates Model | Hypercall Docs \u2013 Hypercall",
+        "url": "https://www.youtube.com/watch?v=Ceps1PoE93w"
       }
     ]
   },
@@ -24807,12 +24583,12 @@
     ],
     "videos": [
       {
-        "title": "Branching Processes \u2013 Galton Watson Trees | Harvard Statistics",
-        "url": "https://www.youtube.com/watch?v=Rp47X3fEv0k"
+        "title": "Branching Process - Galton-Watson Process | Stochastic Modeling \u2013 Tuition Point ",
+        "url": "https://www.youtube.com/watch?v=anEBaTEb2EE"
       },
       {
-        "title": "Random Walks, Branching Processes, and Extinction | MIT 6.041SC",
-        "url": "https://www.youtube.com/watch?v=r6Z9XCW6Iy4"
+        "title": "Derivation of Galton-Watson Process \u2013 Eric Eager",
+        "url": "https://www.youtube.com/watch?v=E6gdPuaoYlc"
       }
     ]
   },
@@ -24859,12 +24635,12 @@
     ],
     "videos": [
       {
-        "title": "Collective Risk Model and Compound Distributions | Actuarial Exam Tutorial",
-        "url": "https://www.youtube.com/watch?v=nNE7HE_1mXY"
+        "title": "[MATH 5639 Actuarial Loss Models] Lecture 22: Ch3 Collective Risk Model \u2013 Bin Z",
+        "url": "https://www.youtube.com/watch?v=0FEMftfRn40"
       },
       {
-        "title": "Aggregate Losses: Compound Poisson Model | Actuarial Science",
-        "url": "https://www.youtube.com/watch?v=5rLEFkZjdnI"
+        "title": "SOA Exam FAM: The Collective Risk Model, Mean and Variance of Aggregate Losses (Lesson 25) \u2013 Chalkboard Actuary",
+        "url": "https://www.youtube.com/watch?v=jCgoSApYMPM"
       }
     ]
   },
@@ -24913,10 +24689,6 @@
       {
         "title": "Poisson Processes and Credit Risk \u2014 MIT OpenCourseWare",
         "url": "https://www.youtube.com/watch?v=3z-M6sbGIZ0"
-      },
-      {
-        "title": "Credit Default Swaps and Intensity Models \u2014 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=OVGwMVmSeqY"
       }
     ]
   },
@@ -24933,8 +24705,8 @@
     ],
     "videos": [
       {
-        "title": "Compound Poisson Process and Ruin Theory \u2014 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=2Stk-oFB2RQ"
+        "title": "Introduction to Ruin Theory \u2013 MJ the Fellow Actuary",
+        "url": "https://www.youtube.com/watch?v=QZsYldxmuqQ"
       },
       {
         "title": "Introduction to Insurance Mathematics \u2014 YouTube",
@@ -25013,8 +24785,8 @@
         "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/pages/lecture-notes/"
       },
       {
-        "title": "Exponential Martingales and Change of Measure \u2014 Quantitative Finance Lectures",
-        "url": "https://www.youtube.com/watch?v=MmcgT6-gcN8"
+        "title": "Stochastic Exponential Process \u2013 Tufail Khan",
+        "url": "https://www.youtube.com/watch?v=Ul6uqVswbHY"
       }
     ]
   },
@@ -25107,8 +24879,8 @@
     ],
     "videos": [
       {
-        "title": "Ergodicity and the Ergodic Theorem \u2014 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=lh-NG5VZe5I"
+        "title": "What is ergodicity? - Alex Adamou \u2013 Ergodicity TV",
+        "url": "https://www.youtube.com/watch?v=VCb2AMN87cg"
       },
       {
         "title": "Stationary Distributions and Ergodicity \u2014 MIT 18.650 Statistics",
@@ -25149,8 +24921,8 @@
         "url": "https://www.youtube.com/watch?v=TnS8kI_KuJc"
       },
       {
-        "title": "Inverse Gaussian Distribution \u2013 StatQuest",
-        "url": "https://www.youtube.com/watch?v=ebewBnFtOMU"
+        "title": "First Passage Time Distribution for Brownian Motion \u2013 Aditya Mahadevan",
+        "url": "https://www.youtube.com/watch?v=wDNaywU6JhE"
       }
     ]
   },
@@ -25263,12 +25035,12 @@
     ],
     "videos": [
       {
-        "title": "Hawkes Processes \u2014 ritvikmath",
-        "url": "https://www.youtube.com/watch?v=pZMQTmjVPKA"
+        "title": "Hawkes Processes for Quant Finance \u2013 Roman Paolucci",
+        "url": "https://www.youtube.com/watch?v=BotPHbWFRUA"
       },
       {
-        "title": "Self-Exciting Point Processes \u2014 YouTube",
-        "url": "https://www.youtube.com/watch?v=DBiF5MnHoV4"
+        "title": "Self-Exciting Behavior and Detecting the End of Price Trends | Algorithmic Trading Strategy \u2013 neurotrader",
+        "url": "https://www.youtube.com/watch?v=wdsiZBIhAFw"
       }
     ]
   },
@@ -25307,12 +25079,8 @@
     ],
     "videos": [
       {
-        "title": "Credit Risk Models: Structural and Reduced Form | MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=BbCX3VaGT8c"
-      },
-      {
-        "title": "CDS Pricing and Intensity Models | FinancialRiskTV",
-        "url": "https://www.youtube.com/watch?v=N2DYZz_ABQM"
+        "title": "Reduced Form and Intensity based Models \u2013 Pradnya Ambatipudi",
+        "url": "https://www.youtube.com/watch?v=4laQc5TpZgU"
       }
     ]
   },
@@ -25481,8 +25249,8 @@
     ],
     "videos": [
       {
-        "title": "The Lognormal Distribution \u2013 StatQuest with Josh Starmer",
-        "url": "https://www.youtube.com/watch?v=ebewBnFtOMU"
+        "title": "Why are Stock Prices Lognormal? \u2013 Options A to Z - Facebook Trading Group",
+        "url": "https://www.youtube.com/watch?v=tcrR7Orq94g"
       },
       {
         "title": "Black-Scholes Formula Intuition \u2013 MIT 18.S096",
@@ -25641,8 +25409,8 @@
         "url": "https://www.youtube.com/watch?v=3z-M6sbGIZ0"
       },
       {
-        "title": "Exponential Distribution and Poisson Process \u2014 MIT OpenCourseWare",
-        "url": "https://www.youtube.com/watch?v=z3n7zGh0fV0"
+        "title": "What is a Poisson Process? \u2013 Iain Explains Signals, Systems, and Digital Comms",
+        "url": "https://www.youtube.com/watch?v=5uLxFmhYnl0"
       }
     ]
   },
@@ -26079,8 +25847,8 @@
     ],
     "videos": [
       {
-        "title": "Patrick Boyle \u2014 What is Volatility?",
-        "url": "https://www.youtube.com/watch?v=TaF1sF-x_kk"
+        "title": "Annualized Volatility Explained Visually: Why Square-Root-of-Time Scaling Fails \u2013 after-hours alpha",
+        "url": "https://www.youtube.com/watch?v=NlDODf3y4wU"
       },
       {
         "title": "The Organic Chemistry Tutor \u2014 Standard Deviation and Variance",
@@ -26106,16 +25874,6 @@
         "title": "Wikipedia \u2014 Volatility smile",
         "url": "https://en.wikipedia.org/wiki/Volatility_smile"
       }
-    ],
-    "videos": [
-      {
-        "title": "Baruch MFE / Volatility Trading lecture \u2014 Dupire local volatility",
-        "url": "https://www.youtube.com/watch?v=g1t5Wp8notk"
-      },
-      {
-        "title": "QuantPy \u2014 Local volatility and Dupire's equation",
-        "url": "https://www.youtube.com/watch?v=nMNhAoNyLgg"
-      }
     ]
   },
   "volatility/dispersion-trading": {
@@ -26139,12 +25897,12 @@
     ],
     "videos": [
       {
-        "title": "Local Volatility and Dupire's Formula \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=gbZEFVGAi7E"
+        "title": "Local Volatility Model: Dupire PDE and Valuation/Pricing PDE Derivations and Comparisons \u2013 quantpie",
+        "url": "https://www.youtube.com/watch?v=Z2Iz4Fg6UUg"
       },
       {
-        "title": "Dupire Local Volatility Surface \u2014 MathFinance",
-        "url": "https://www.youtube.com/watch?v=kYJGKhwzjAw"
+        "title": "Calibrating (Fitting) the Dupire Local Volatility Model \u2013 quantpie",
+        "url": "https://www.youtube.com/watch?v=tQFo8FE3jnE"
       }
     ]
   },
@@ -26157,16 +25915,6 @@
       {
         "title": "Volatility Term Structure \u2014 Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Volatility_smile#Volatility_term_structure"
-      }
-    ],
-    "videos": [
-      {
-        "title": "Forward Volatility and Term Structure \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=kZJFTVKhQXY"
-      },
-      {
-        "title": "Volatility Surface and Forward Vol \u2014 QuantLib",
-        "url": "https://www.youtube.com/watch?v=NcM0-GNRwso"
       }
     ]
   },
@@ -26223,12 +25971,12 @@
     ],
     "videos": [
       {
-        "title": "QuantPy \u2014 Local volatility and Dupire's equation",
-        "url": "https://www.youtube.com/watch?v=nMNhAoNyLgg"
+        "title": "Implied Volatility & Volatility Surfaces Quantitative Finance \u2013 Socratica",
+        "url": "https://www.youtube.com/watch?v=F_qh827iXFQ"
       },
       {
-        "title": "Baruch MFE / Volatility Trading lecture \u2014 Dupire local volatility",
-        "url": "https://www.youtube.com/watch?v=g1t5Wp8notk"
+        "title": "Black-Scholes Implied Volatility in 3 Minutes \u2013 Roman Paolucci",
+        "url": "https://www.youtube.com/watch?v=8CB22YhioRw"
       }
     ]
   },
@@ -26258,16 +26006,6 @@
         "title": "Wikipedia \u2014 Put\u2013call parity",
         "url": "https://en.wikipedia.org/wiki/Put%E2%80%93call_parity"
       }
-    ],
-    "videos": [
-      {
-        "title": "Khan Academy \u2014 Put-call parity",
-        "url": "https://www.youtube.com/watch?v=E1AaOKtwYyQ"
-      },
-      {
-        "title": "QuantPy \u2014 Local volatility and Dupire's equation",
-        "url": "https://www.youtube.com/watch?v=nMNhAoNyLgg"
-      }
     ]
   },
   "volatility/parkinson-volatility": {
@@ -26283,8 +26021,8 @@
     ],
     "videos": [
       {
-        "title": "QuantLib \u2014 Volatility Estimation Methods",
-        "url": "https://www.youtube.com/watch?v=P8ry07IQSQU"
+        "title": "OHLC volatility (Part 1) - Parkinson and Garman Klass (Excel) \u2013 NEDL",
+        "url": "https://www.youtube.com/watch?v=_v1UHy7OpjU"
       },
       {
         "title": "StatQuest \u2014 Standard Deviation Clearly Explained",
@@ -26361,12 +26099,12 @@
     ],
     "videos": [
       {
-        "title": "SABR Model and Hagan Formula \u2013 Interest Rate Derivatives",
-        "url": "https://www.youtube.com/watch?v=5d3P9Vh7Jdo"
+        "title": "A Quantitative Perspective: The SABR Model & Negative Rates | Numerix Video Blog \u2013 numerixanalytics",
+        "url": "https://www.youtube.com/watch?v=Os7ZrBjXndc"
       },
       {
-        "title": "Negative Rates and Vol Models \u2013 QuantLib",
-        "url": "https://www.youtube.com/watch?v=JrI-WrjvH48"
+        "title": "Introduction to Stochastic Volatility Modeling \u2013 Quant Next",
+        "url": "https://www.youtube.com/watch?v=NRonOa7mKLk"
       }
     ]
   },
@@ -26391,12 +26129,12 @@
     ],
     "videos": [
       {
-        "title": "Baruch MFE / Volatility Trading lecture \u2014 Dupire local volatility",
-        "url": "https://www.youtube.com/watch?v=g1t5Wp8notk"
+        "title": "Volatility Surface Dynamics: Sticky Delta vs Sticky Strike \u2013 SOPHIE Daddy Quant Blog",
+        "url": "https://www.youtube.com/watch?v=LgSXvwCOy0o"
       },
       {
-        "title": "QuantPy \u2014 Local volatility and Dupire's equation",
-        "url": "https://www.youtube.com/watch?v=nMNhAoNyLgg"
+        "title": "Sticky Strike vs. Sticky Delta: How the Volatility Surface Really Moves \u2013 Convexity Lab",
+        "url": "https://www.youtube.com/watch?v=PKd5BGWgczI"
       }
     ]
   },
@@ -26465,12 +26203,12 @@
     ],
     "videos": [
       {
-        "title": "Baruch MFE / Volatility Trading lecture \u2014 Dupire local volatility",
-        "url": "https://www.youtube.com/watch?v=g1t5Wp8notk"
+        "title": "How to Read a Volatility Surface: Skew, Smile and the Calendar Rule \u2013 Formgleam | Finance",
+        "url": "https://www.youtube.com/watch?v=R9Y_Aq9BAPo"
       },
       {
-        "title": "QuantPy \u2014 Local volatility and Dupire's equation",
-        "url": "https://www.youtube.com/watch?v=nMNhAoNyLgg"
+        "title": "Building an Arbitrage-Free Surface: SVI | Options from Zero: Black-Scholes, step by step (Ep 26) \u2013 RatesWithBip",
+        "url": "https://www.youtube.com/watch?v=Y1SCl_ljOKA"
       }
     ]
   },
@@ -26563,12 +26301,12 @@
     ],
     "videos": [
       {
-        "title": "How the VIX Index is Calculated \u2014 CBOE",
-        "url": "https://www.youtube.com/watch?v=L3IM7tbiTek"
+        "title": "What Is the VIX? | Volatility Index Explained by a Quant \u2013 Susquehanna",
+        "url": "https://www.youtube.com/watch?v=glWFuobqIqQ"
       },
       {
-        "title": "VIX Explained and Variance Swaps \u2014 Bionic Turtle",
-        "url": "https://www.youtube.com/watch?v=RoXG5eoy72A"
+        "title": "The math and microstructure of VIX: Quantitative Volatility & Trading Mechanics \u2013 SOPHIE Daddy Quant Blog",
+        "url": "https://www.youtube.com/watch?v=IXumgPJ5D-A"
       }
     ]
   },
@@ -26729,8 +26467,8 @@
     ],
     "videos": [
       {
-        "title": "QuantLib \u2014 OHLC Volatility Estimation",
-        "url": "https://www.youtube.com/watch?v=P8ry07IQSQU"
+        "title": "OHLC volatility (Part 2): Rogers-Satchell and Yang-Zhang (Excel) \u2013 NEDL",
+        "url": "https://www.youtube.com/watch?v=1m4cffFj3PE"
       },
       {
         "title": "StatQuest \u2014 Standard Deviation Clearly Explained",
