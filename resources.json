@@ -6431,6 +6431,28 @@
       }
     ]
   },
+  "derivatives/margrabe-formula": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Margrabe's formula",
+        "url": "https://en.wikipedia.org/wiki/Margrabe%27s_formula"
+      },
+      {
+        "title": "Wikipedia \u2014 Num\u00e9raire",
+        "url": "https://en.wikipedia.org/wiki/Num%C3%A9raire"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Margrabe model (option formula). Change of numeraire",
+        "url": "https://www.youtube.com/watch?v=GAW9ZT3SiLc"
+      },
+      {
+        "title": "Exotic option: exchange option (FRM T3-47)",
+        "url": "https://www.youtube.com/watch?v=OkoGwNQKQTo"
+      }
+    ]
+  },
   "derivatives/market-price-of-risk": {
     "websites": [
       {

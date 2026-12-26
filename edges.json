@@ -6535,6 +6535,12 @@
   },
   {
     "source": "derivatives/black-scholes-equation",
+    "target": "derivatives/margrabe-formula",
+    "label": "generalised by",
+    "description": "Margrabe's formula replaces the fixed strike of a Black-Scholes call with a second risky asset, so the single volatility becomes the volatility of the ratio of the two prices."
+  },
+  {
+    "source": "derivatives/black-scholes-equation",
     "target": "derivatives/option-greeks",
     "label": "defines",
     "description": "The Black-Scholes formula gives closed-form expressions for Delta, Gamma, Vega, Theta and Rho \u2014 the Greeks are simply partial derivatives of the Black-Scholes price with respect to each input."
@@ -7566,6 +7572,12 @@
     "description": "Lookback options track the running extremum (maximum or minimum) of the path, while Asian options track the running average \u2014 the extremum is more sensitive to path history because a single outlier day determines the payoff, making lookbacks more expensive and harder to hedge than Asians."
   },
   {
+    "source": "derivatives/margrabe-formula",
+    "target": "derivatives/spread-option",
+    "label": "special case",
+    "description": "Margrabe's formula is the exact price of a European spread option with zero strike, whereas a non-zero strike needs an approximation such as Kirk's or a numerical method."
+  },
+  {
     "source": "derivatives/market-price-of-risk",
     "target": "derivatives/p-measure-vs-q-measure",
     "label": "quantifies gap between",
@@ -7696,6 +7708,12 @@
     "target": "financial-maths/triangular-arbitrage",
     "label": "applied in",
     "description": "Triangular arbitrage is a direct application of the no-arbitrage principle to the FX market \u2014 it enforces the law of one price by ensuring the cost of a currency is independent of the conversion path."
+  },
+  {
+    "source": "derivatives/numeraire-change",
+    "target": "derivatives/margrabe-formula",
+    "label": "derives",
+    "description": "Taking the second asset as num\u00e9raire turns the two-asset exchange option into a call on a single price ratio, which is why the risk-free rate drops out of Margrabe's formula."
   },
   {
     "source": "derivatives/numeraire-change",

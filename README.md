@@ -2,7 +2,7 @@
 
 Bite-sized revision flash cards for Quantitative Finance exams and interviews, designed for accessibility and clarity. Each card covers one concept — definition, key formula, worked example, and its finance application.
 
-1687 cards · 16 topics · 5086 concept connections
+1719 cards · 16 topics · 5210 concept connections
 
 ## Running the app
 
@@ -36,20 +36,20 @@ bash scripts/install_hooks.sh
 | Topic | Cards | Scope |
 |---|---|---|
 | Banking Regulation | 57 | FRTB, IRRBB, LCR, NSFR, EVE, EaR, Basel capital rules |
-| Calculus | 194 | Differentiation, integration, Taylor series, quadratic techniques, A Level pure maths |
+| Calculus | 195 | Differentiation, integration, Taylor series, quadratic techniques, A Level pure maths |
 | Computational Finance | 113 | Numerical methods, finite differences, FFT, simulation, ML algorithms |
-| Derivatives | 134 | Options, futures, Greeks, pricing models, risk-neutral theory |
-| Financial Mathematics | 63 | TVM, compounding, NPV, leverage, hedge funds, execution |
-| Fixed Income | 143 | Bonds, yield curves, duration, DV01, credit spreads, swaps, short-rate models, calibration |
+| Derivatives | 137 | Options, futures, Greeks, pricing models, risk-neutral theory |
+| Financial Mathematics | 66 | TVM, compounding, NPV, leverage, hedge funds, execution |
+| Fixed Income | 160 | Bonds, yield curves, duration, DV01, credit spreads, swaps, short-rate models, calibration |
 | Linear Algebra | 78 | Matrices, vectors, eigenvalues, SVD, decompositions |
 | Machine Learning | 282 | ML algorithms (SVM, trees, neural networks), deep learning, training techniques, RL, NLP, generative models, MLOps |
 | Mathematical Notation | 62 | Sigma, pi, set theory, logical and summation notation |
-| Portfolio Theory & Asset Pricing | 102 | CAPM, efficient frontier, factor models, performance ratios |
+| Portfolio Theory & Asset Pricing | 104 | CAPM, efficient frontier, factor models, performance ratios |
 | Probability | 106 | Distributions, expectation, Bayes, transform methods |
-| Risk | 51 | VaR, CVaR, Monte Carlo, stress testing, EVT, drawdowns |
+| Risk | 53 | VaR, CVaR, Monte Carlo, stress testing, EVT, drawdowns |
 | Short Selling | 20 | Short mechanics, securities lending, regulation, short squeezes |
 | Statistics | 145 | Regression, hypothesis testing, covariance estimation |
-| Stochastic Processes | 92 | Brownian motion, GBM, Itô's lemma, SDEs, martingales |
+| Stochastic Processes | 96 | Brownian motion, GBM, Itô's lemma, SDEs, martingales |
 | Volatility | 45 | Implied/realised vol, VIX, vol surface, smile, stochastic vol models |
 
 ## Deployment (AWS EC2)
