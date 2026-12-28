@@ -25,9 +25,9 @@ $$\frac{V^{n+1} - V^{n}}{\Delta t} = \theta\,\mathcal{L}V^{n} + (1-\theta)\,\mat
 
 Von Neumann analysis of the diffusion equation with $\alpha = D\,\Delta t/\Delta x^2$ gives the amplification factor per step for a Fourier mode of wavenumber $k$:
 
-$$g(k) = \frac{1 - 4(1-\theta)\,\alpha\,\sin^2\!\left(\tfrac{k\Delta x}{2}\right)}{1 + 4\theta\,\alpha\,\sin^2\!\left(\tfrac{k\Delta x}{2}\right)}$$
+$$g(k) = \frac{1 - 4\theta\,\alpha\,\sin^2\!\left(\tfrac{k\Delta x}{2}\right)}{1 + 4(1-\theta)\,\alpha\,\sin^2\!\left(\tfrac{k\Delta x}{2}\right)}$$
 
-Stability requires $\lvert g\rvert \le 1$ for every mode, which holds for all $\alpha$ when $\theta \ge \tfrac{1}{2}$.
+Stability requires $\lvert g\rvert \le 1$ for every mode, which holds for all $\alpha$ when $\theta \le \tfrac{1}{2}$.
 
 ## Example
 
@@ -35,7 +35,7 @@ Price a European put in log-spot coordinates with $\sigma = 20\%$, so the diffus
 
 $$\alpha = \frac{0.02 \times 0.002}{0.005^2} = 1.6$$
 
-The explicit scheme needs $\alpha \le 0.5$, so it would require $\Delta t \le 6.25\times 10^{-4}$ — over 1,600 time steps for a one-year option. Crank-Nicolson runs at 500 steps with no stability constraint.
+The explicit scheme needs $\alpha \le 0.5$, so it would require $\Delta t \le 6.25\times 10^{-4}$ — at least 1,600 time steps for a one-year option. Crank-Nicolson runs at 500 steps with no stability constraint.
 
 But check its highest-frequency mode, $k\Delta x = \pi$, where $\sin^2 = 1$ and $\theta = \tfrac12$:
 

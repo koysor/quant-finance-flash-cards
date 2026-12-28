@@ -1237,6 +1237,28 @@
       }
     ]
   },
+  "calculus/brents-method": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Brent's method",
+        "url": "https://en.wikipedia.org/wiki/Brent%27s_method"
+      },
+      {
+        "title": "SciPy \u2014 brentq",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Oscar Veliz \u2014 Brent's Method",
+        "url": "https://www.youtube.com/watch?v=-bLSRiokgFk"
+      },
+      {
+        "title": "Improbable Matter \u2014 Brent's method of finding roots",
+        "url": "https://www.youtube.com/watch?v=qIvWMRrOmaU"
+      }
+    ]
+  },
   "calculus/centred-derivative": {
     "videos": [
       {
@@ -4300,6 +4322,28 @@
       {
         "title": "Investopedia \u2014 Option Sensitivity Measures (The Greeks)",
         "url": "https://www.investopedia.com/terms/g/greeks.asp"
+      }
+    ]
+  },
+  "computational-finance/numerical-methods": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Numerical analysis",
+        "url": "https://en.wikipedia.org/wiki/Numerical_analysis"
+      },
+      {
+        "title": "Paul's Online Math Notes \u2014 Newton's Method",
+        "url": "https://tutorial.math.lamar.edu/Classes/CalcI/NewtonsMethod.aspx"
+      }
+    ],
+    "videos": [
+      {
+        "title": "3Blue1Brown \u2014 Newton's fractal (what Newton-Raphson really does)",
+        "url": "https://www.youtube.com/watch?v=-RdOwhmqP5s"
+      },
+      {
+        "title": "The Organic Chemistry Tutor \u2014 Newton's Method",
+        "url": "https://www.youtube.com/watch?v=-5e2cULI3H8"
       }
     ]
   },
@@ -22516,6 +22560,28 @@
       }
     ]
   },
+  "statistics/cluster-robust-standard-errors": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Clustered standard errors",
+        "url": "https://en.wikipedia.org/wiki/Clustered_standard_errors"
+      },
+      {
+        "title": "Cameron and Miller \u2014 Cluster-robust inference (slides)",
+        "url": "https://cameron.econ.ucdavis.edu/research/cameron_miller_slides_SEVS_nov_2022.pdf"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Statistics Made Easy \u2014 Robust and clustered standard errors",
+        "url": "https://www.youtube.com/watch?v=B_SR7gaMN3E"
+      },
+      {
+        "title": "DrMarket \u2014 Clustering standard errors",
+        "url": "https://www.youtube.com/watch?v=v7pqt25X-u8"
+      }
+    ]
+  },
   "statistics/cointegration": {
     "websites": [
       {
@@ -23107,6 +23173,28 @@
       {
         "title": "VWAP Explained \u2014 Investopedia",
         "url": "https://www.investopedia.com/terms/v/vwap.asp"
+      }
+    ]
+  },
+  "statistics/isotonic-regression": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Isotonic regression",
+        "url": "https://en.wikipedia.org/wiki/Isotonic_regression"
+      },
+      {
+        "title": "scikit-learn \u2014 Isotonic regression",
+        "url": "https://scikit-learn.org/stable/modules/isotonic.html"
+      }
+    ],
+    "videos": [
+      {
+        "title": "AnalyticsU \u2014 Isotonic Regression",
+        "url": "https://www.youtube.com/watch?v=3ja-Yt3w5kQ"
+      },
+      {
+        "title": "learndataa \u2014 Isotonic regression in scikit-learn",
+        "url": "https://www.youtube.com/watch?v=b26Tr6GemsU"
       }
     ]
   },
@@ -25902,6 +25990,28 @@
       }
     ]
   },
+  "volatility/dupire-total-variance": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Local volatility",
+        "url": "https://en.wikipedia.org/wiki/Local_volatility"
+      },
+      {
+        "title": "Gatheral and Jacquier \u2014 Arbitrage-free SVI volatility surfaces",
+        "url": "https://arxiv.org/abs/1204.0646"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Local Volatility Model: Dupire PDE and Valuation/Pricing PDE Derivations and Comparisons \u2013 quantpie",
+        "url": "https://www.youtube.com/watch?v=Z2Iz4Fg6UUg"
+      },
+      {
+        "title": "Calibrating (Fitting) the Dupire Local Volatility Model \u2013 quantpie",
+        "url": "https://www.youtube.com/watch?v=tQFo8FE3jnE"
+      }
+    ]
+  },
   "volatility/forward-volatility": {
     "websites": [
       {
@@ -25951,6 +26061,28 @@
       {
         "title": "Investopedia \u2014 Local Volatility",
         "url": "https://www.investopedia.com/terms/l/localvolatility.asp"
+      }
+    ]
+  },
+  "volatility/local-volatility-admissibility": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Local volatility",
+        "url": "https://en.wikipedia.org/wiki/Local_volatility"
+      },
+      {
+        "title": "Gatheral and Jacquier \u2014 Arbitrage-free SVI volatility surfaces",
+        "url": "https://arxiv.org/abs/1204.0646"
+      }
+    ],
+    "videos": [
+      {
+        "title": "How to Read a Volatility Surface: Skew, Smile and the Calendar Rule \u2013 Formgleam | Finance",
+        "url": "https://www.youtube.com/watch?v=R9Y_Aq9BAPo"
+      },
+      {
+        "title": "Building an Arbitrage-Free Surface: SVI | Options from Zero: Black-Scholes, step by step (Ep 26) \u2013 RatesWithBip",
+        "url": "https://www.youtube.com/watch?v=Y1SCl_ljOKA"
       }
     ]
   },

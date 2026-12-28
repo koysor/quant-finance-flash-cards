@@ -25,14 +25,18 @@ The corrected ("smile-adjusted") delta under sticky-delta dynamics is:
 
 $$\delta_{\text{smile}} = \delta_{BS} + \mathcal{V}_{BS}\,\frac{\partial \sigma_{\text{imp}}}{\partial S}$$
 
-where $\mathcal{V}_{BS}$ is Black-Scholes vega. Local volatility models are internally sticky-strike; the minimum-variance delta is a sticky-delta-style correction.
+where $\mathcal{V}_{BS}$ is Black-Scholes vega. With a downward-sloping skew this puts the delta of a call **above** $\delta_{BS}$. Local volatility behaves as a third regime: implied volatility at a fixed strike falls as spot rises, which puts the delta **below** $\delta_{BS}$.
 
 ## Example
 
 SPX trades at $S = 4{,}500$. A 1-month call struck at $K = 4{,}550$ has implied vol 18%, and the smile slope is $\partial\sigma_{\text{imp}}/\partial K = -0.00008$ per point of strike (a typical downward-sloping equity skew).
 
-If spot falls 50 points to $S = 4{,}450$: under **sticky-strike**, the $K=4{,}550$ option's IV stays at 18%. Under **sticky-delta**, the whole smile shifts down with spot, so the option — now further out-of-the-money — inherits the IV that used to sit at a strike 50 points lower, roughly $18\% + 50 \times 0.00008 \times 100 \approx 18.4\%$. The vega-weighted difference between these two IV forecasts is exactly the correction that separates $\delta_{BS}$ from a smile-consistent hedge ratio.
+If spot falls 50 points to $S = 4{,}450$: under **sticky-strike**, the $K=4{,}550$ option's implied volatility stays at 18%. Under **sticky-delta**, the whole smile shifts down with spot, so the option, now further out-of-the-money, takes the volatility that used to sit at a strike about 51 points **higher**:
+
+$$\Delta\sigma_{\text{imp}} \approx -\frac{4{,}550}{4{,}500}\times(-0.00008)\times(-50) \approx -0.004$$
+
+giving about $17.6\%$. Vega multiplied by this change is the extra price move that $\delta_{BS}$ alone does not capture.
 
 ## Remember
 
-This distinction is the theoretical fault line behind the minimum-variance delta: local volatility models reprice every vanilla exactly but bake in sticky-strike dynamics, while empirically equity index smiles behave closer to sticky-delta — implied vol tracks moneyness, not the absolute strike. A trader who hedges a local-vol book with $\delta_{BS}$-style deltas is implicitly betting on sticky-strike; when the market instead moves sticky-delta, the hedge is systematically wrong in a predictable direction. This is precisely the gap the minimum-variance delta closes, and it is why practitioners build local-vol pipelines in moneyness (not raw strike) and interpolate total variance rather than implied volatility — both choices lean the model closer to observed sticky-delta behaviour.
+The choice of smile dynamic changes the hedge even when two desks agree on today's prices. For a call on an equity index with a downward skew, sticky-delta gives a delta above $\delta_{BS}$, sticky-strike gives $\delta_{BS}$ and local volatility gives a delta below it. Empirical studies such as Hull and White (2017) find that the minimum-variance delta of equity index calls is usually **below** $\delta_{BS}$, because implied volatility tends to rise when the index falls. A sticky-delta correction therefore moves the hedge in the opposite direction from the data, so check the sign of any smile adjustment before trading on it.

@@ -1194,6 +1194,24 @@
     "description": "Implied volatility cannot be solved analytically from the Black-Scholes formula \u2014 bisection brackets the root by finding volatility values that produce prices above and below the market price, then halving the interval until the model price matches the market price to the required tolerance."
   },
   {
+    "source": "calculus/brents-method",
+    "target": "calculus/bisection-method",
+    "label": "safeguarded by",
+    "description": "Brent's method keeps bisection's bracketing guarantee and uses it whenever a faster interpolation step is unsafe."
+  },
+  {
+    "source": "calculus/brents-method",
+    "target": "calculus/newton-raphson-method",
+    "label": "backs up",
+    "description": "Implied volatility solvers often fall back to Brent's method where Newton-Raphson fails because vega is very small."
+  },
+  {
+    "source": "calculus/brents-method",
+    "target": "volatility/implied-volatility",
+    "label": "solves for",
+    "description": "Backing out implied volatility from a market price is a bracketed root-finding problem suited to Brent's method."
+  },
+  {
     "source": "calculus/centred-derivative",
     "target": "calculus/backward-difference-approximation",
     "label": "averages with",
@@ -4165,6 +4183,12 @@
   },
   {
     "source": "computational-finance/analytic-vs-numeric-solution",
+    "target": "computational-finance/numerical-methods",
+    "label": "motivates",
+    "description": "Where no closed-form pricing formula exists, such as for many American and path-dependent options, quants must turn to numerical methods."
+  },
+  {
+    "source": "computational-finance/analytic-vs-numeric-solution",
     "target": "computational-finance/tree-vs-pde-pricing",
     "label": "specialised by",
     "description": "The general analytic-vs-numeric trade-off is specialised to interest rate derivatives in the tree-vs-PDE comparison: affine models admit closed-form bond prices, but callable bonds and Bermudan swaptions always require a numerical lattice or finite-difference grid."
@@ -4185,19 +4209,19 @@
     "source": "computational-finance/andreasen-huge-recipe",
     "target": "computational-finance/finite-difference-method",
     "label": "uses",
-    "description": "The Andreasen-Huge recipe takes simple finite differences of the call-price grid to obtain the calendar and strike derivatives Dupire's formula requires."
+    "description": "The Andreasen-Huge recipe is a one-step implicit finite-difference scheme for the forward equation, calibrated so that each step reproduces the quoted option prices."
   },
   {
     "source": "computational-finance/andreasen-huge-recipe",
     "target": "volatility/dupire-formula",
     "label": "implements",
-    "description": "The Andreasen-Huge recipe is a practical route to evaluating Dupire's formula by differentiating call prices directly instead of implied or total variance."
+    "description": "The Andreasen-Huge recipe solves a discrete version of Dupire's forward equation between expiries, so local volatility and arbitrage-free prices come out of the same fit."
   },
   {
     "source": "computational-finance/andreasen-huge-recipe",
     "target": "volatility/total-variance-surface",
     "label": "cross-checked against",
-    "description": "A robust local volatility pipeline computes local variance via both the price-space Andreasen-Huge route and the total-variance-space Dupire form and checks they agree on the admissible region."
+    "description": "The Andreasen-Huge recipe builds an arbitrage-free price surface by construction, an alternative to interpolating a total variance surface and then repairing it."
   },
   {
     "source": "computational-finance/approximate-entropy",
@@ -5260,6 +5284,24 @@
     "target": "derivatives/option-greeks",
     "label": "numerically computes",
     "description": "Option Greeks are partial derivatives of the option price with respect to model inputs \u2014 numerical finite differences approximate these derivatives by bumping each input and measuring the price change, bypassing the need for analytical formulae."
+  },
+  {
+    "source": "computational-finance/numerical-methods",
+    "target": "calculus/newton-raphson-method",
+    "label": "solves using",
+    "description": "Newton-Raphson is the standard fast iterative scheme among numerical methods, used to back out bond yields and implied volatilities from market prices."
+  },
+  {
+    "source": "computational-finance/numerical-methods",
+    "target": "computational-finance/finite-difference-method",
+    "label": "includes",
+    "description": "The finite difference method is a numerical method that replaces derivatives in a pricing PDE with differences on a grid, valuing options that lack a closed-form solution."
+  },
+  {
+    "source": "computational-finance/numerical-methods",
+    "target": "computational-finance/order-of-convergence",
+    "label": "assessed by",
+    "description": "The order of convergence measures how quickly a numerical method's error shrinks with refinement, which determines how much computation a given pricing accuracy costs."
   },
   {
     "source": "computational-finance/numpy-vectorisation",
@@ -25878,6 +25920,18 @@
     "description": "The chi-squared test does for categorical data what the t-test does for continuous data \u2014 tests whether observed distributions differ from expectations or between groups."
   },
   {
+    "source": "statistics/cluster-robust-standard-errors",
+    "target": "derivatives/minimum-variance-delta",
+    "label": "qualifies",
+    "description": "The minimum-variance delta is estimated from many contracts sharing each day's market move, so its coefficient uncertainty should be clustered by date."
+  },
+  {
+    "source": "statistics/cluster-robust-standard-errors",
+    "target": "statistics/ordinary-least-squares-regression",
+    "label": "corrects inference",
+    "description": "Cluster-robust standard errors keep the least squares coefficients but allow their errors to be correlated within groups."
+  },
+  {
     "source": "statistics/cointegration",
     "target": "financial-maths/pairs-trading",
     "label": "validates",
@@ -26632,6 +26686,24 @@
     "target": "statistics/volatility-clustering",
     "label": "specific case of",
     "description": "The U-shaped intraday volatility pattern is a specific, deterministic form of time-varying volatility: volatility is systematically higher at open and close rather than randomly clustered. Both phenomena invalidate the constant-volatility assumption and must be accounted for in intraday risk models."
+  },
+  {
+    "source": "statistics/isotonic-regression",
+    "target": "derivatives/breeden-litzenberger-formula",
+    "label": "protects",
+    "description": "Forcing call price slopes to be non-decreasing keeps the Breeden-Litzenberger density non-negative."
+  },
+  {
+    "source": "statistics/isotonic-regression",
+    "target": "statistics/ordinary-least-squares-regression",
+    "label": "constrains",
+    "description": "Isotonic regression is a least squares fit subject to the constraint that the fitted values never decrease."
+  },
+  {
+    "source": "statistics/isotonic-regression",
+    "target": "volatility/vol-surface-arbitrage-constraints",
+    "label": "repairs",
+    "description": "Isotonic regression on call price slopes enforces convexity in strike, removing butterfly arbitrage with the smallest change to the slopes."
   },
   {
     "source": "statistics/james-stein-estimator",
@@ -30279,7 +30351,7 @@
     "source": "volatility/derman-skew-rule",
     "target": "volatility/sticky-strike-vs-sticky-delta",
     "label": "predicts dynamics of",
-    "description": "The backbone places local volatility firmly in the sticky-strike camp with a doubled skew response, a dynamic that traders find too aggressive for equity indices compared with the sticky-delta behaviour they actually observe."
+    "description": "Derman's rule implies that under local volatility the at-the-money volatility falls about twice as fast with spot as the strike skew, a dynamic distinct from both sticky-strike and sticky-delta."
   },
   {
     "source": "volatility/derman-skew-rule",
@@ -30322,6 +30394,24 @@
     "target": "volatility/stochastic-volatility-models",
     "label": "compared to",
     "description": "Dupire local vol perfectly fits today's smile but predicts a flattening of the forward smile, whereas stochastic vol models generate richer forward smile dynamics, making them better for pricing cliquets and autocallables."
+  },
+  {
+    "source": "volatility/dupire-total-variance",
+    "target": "computational-finance/boundary-stencils",
+    "label": "computed with",
+    "description": "The derivatives of total variance are estimated by finite differences, which need one-sided stencils at the edges of the grid."
+  },
+  {
+    "source": "volatility/dupire-total-variance",
+    "target": "volatility/dupire-formula",
+    "label": "rewrites",
+    "description": "Writing Dupire's formula in total variance expresses local variance through the fitted implied volatility surface instead of through derivatives of option prices."
+  },
+  {
+    "source": "volatility/dupire-total-variance",
+    "target": "volatility/total-variance-surface",
+    "label": "differentiates",
+    "description": "Local variance is read from the calendar slope, strike slope and curvature of the total variance surface."
   },
   {
     "source": "volatility/forward-volatility",
@@ -30484,6 +30574,24 @@
     "target": "volatility/volatility-surface",
     "label": "calibrated to",
     "description": "The Dupire local volatility function is uniquely determined by the volatility surface \u2014 it is the deterministic volatility field that exactly reproduces every point on the surface."
+  },
+  {
+    "source": "volatility/local-volatility-admissibility",
+    "target": "volatility/dupire-total-variance",
+    "label": "gates",
+    "description": "The admissibility test rejects points where Dupire's numerator is not positive or its denominator is too small."
+  },
+  {
+    "source": "volatility/local-volatility-admissibility",
+    "target": "volatility/local-volatility",
+    "label": "validates",
+    "description": "A local volatility surface is only trusted where its inputs pass checks, and elsewhere it has to be extrapolated."
+  },
+  {
+    "source": "volatility/local-volatility-admissibility",
+    "target": "volatility/vol-surface-arbitrage-constraints",
+    "label": "draws on",
+    "description": "Negative calendar slope or a non-positive denominator signals calendar or butterfly arbitrage in the fitted surface."
   },
   {
     "source": "volatility/local-volatility-vega",
@@ -30741,13 +30849,13 @@
     "source": "volatility/sticky-strike-vs-sticky-delta",
     "target": "derivatives/minimum-variance-delta",
     "label": "motivates",
-    "description": "The empirical tendency of smiles to behave sticky-delta rather than sticky-strike is the exact gap the minimum-variance delta corrects for relative to the Black-Scholes delta."
+    "description": "The assumed smile dynamic sets the sign and size of the delta correction, which the minimum-variance delta instead estimates from data."
   },
   {
     "source": "volatility/sticky-strike-vs-sticky-delta",
     "target": "volatility/local-volatility",
     "label": "assumed by",
-    "description": "Local volatility models are internally sticky-strike, meaning each fixed strike keeps its implied volatility as spot moves \u2014 a dynamic assumption the market often violates."
+    "description": "Local volatility implies its own smile dynamic, in which fixed-strike implied volatility falls as spot rises, unlike either sticky-strike or sticky-delta."
   },
   {
     "source": "volatility/sticky-strike-vs-sticky-delta",

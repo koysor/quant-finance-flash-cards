@@ -39,7 +39,7 @@ Second difference: $210.00 - 2(206.20) + 202.55 = 0.15$.
 
 $$f_{S_T}(5000) \approx e^{0.04}\times\frac{0.15}{5^2} = 1.0408 \times 0.0060 = 0.00625$$
 
-So the risk-neutral probability that $S_T$ lands within £5 of 5000 is roughly $0.00625 \times 5 \approx 3.1\%$.
+So the risk-neutral probability that $S_T$ lands in a £5-wide window centred on 5000 is roughly $0.00625 \times 5 \approx 3.1\%$.
 
 ## Remember
 

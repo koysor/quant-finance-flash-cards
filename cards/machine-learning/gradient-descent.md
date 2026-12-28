@@ -19,7 +19,7 @@ $$\mathbf{w}_{t+1} = \mathbf{w}_t - \eta\, \nabla_\mathbf{w} \mathcal{L}(\mathbf
 
 where $\eta > 0$ is the **learning rate** (step size) and $\nabla_\mathbf{w} \mathcal{L}$ is the gradient of the loss with respect to the parameters.
 
-**Convergence condition** (for convex $\mathcal{L}$): the algorithm converges to the global minimum; for non-convex losses it converges to a local minimum.
+**Convergence:** suppose $\mathcal{L}$ is convex, has a minimum and has a gradient that changes no faster than a constant $M$ times the change in $\mathbf{w}$. Then a fixed learning rate $0 < \eta < 2/M$ drives the loss down to its global minimum. For a non-convex loss there is no such guarantee: the algorithm may settle at a local minimum or stall near a saddle point.
 
 **Variants:**
 - **Batch GD:** gradient over all $n$ samples — exact but slow.
@@ -28,13 +28,19 @@ where $\eta > 0$ is the **learning rate** (step size) and $\nabla_\mathbf{w} \ma
 
 ## Example
 
-Calibrate a one-factor model to 5 market option prices. The loss is $\mathcal{L}(\sigma) = \sum_{i=1}^5 (\text{BS}(\sigma) - C_i^{\text{mkt}})^2$.
+Calibrate a volatility $\sigma$ to one at-the-money option (share price £100, one year, zero interest rate) with market price £8.80. Use the approximation $C(\sigma) \approx 0.4 S \sqrt{T}\,\sigma = 40\sigma$, so the loss and its gradient are
 
-Starting from $\sigma_0 = 0.30$, with $\eta = 0.01$:
+$$\mathcal{L}(\sigma) = (40\sigma - 8.8)^2, \qquad \frac{d\mathcal{L}}{d\sigma} = 80(40\sigma - 8.8)$$
 
-$$\sigma_1 = 0.30 - 0.01 \times \frac{\partial \mathcal{L}}{\partial \sigma}\bigg|_{0.30}$$
+Start at $\sigma_0 = 0.30$ with $\eta = 0.0002$:
 
-Each step moves $\sigma$ towards the implied volatility that minimises squared pricing error. After ~20 iterations the algorithm converges to $\sigma^* \approx 0.22$.
+| $t$ | $\sigma_t$ | Model price | Gradient | $\sigma_{t+1}$ |
+|---|---|---|---|---|
+| 0 | 0.3000 | £12.00 | 256.0 | 0.2488 |
+| 1 | 0.2488 | £9.95 | 92.2 | 0.2304 |
+| 2 | 0.2304 | £9.21 | 33.2 | 0.2237 |
+
+The error $\sigma_t - 0.22$ shrinks by a factor of $0.36$ at each step, so $\sigma_t \to 0.22$, or 22%. Here $M = 3200$: any $\eta$ above $2/M = 0.000625$ would make the iterates move further away at each step.
 
 ## Remember
 
