@@ -43,4 +43,8 @@ The constant $C$ is fixed once a boundary condition is known — for example, if
 
 ## Remember
 
-The constant of integration $C$ is not a technicality — in finance it carries real economic meaning. When solving an ordinary differential equation for a bond price or an option value, $C$ is determined by the **boundary condition**: the option's payoff at expiry, or the face value of the bond at maturity. Without pinning $C$ to a boundary condition the solution is not unique and has no financial content. The whole machinery of solving Black-Scholes (which reduces to finding an anti-derivative once transformed to the heat equation) rests on this step.
+The constant $C$ is what turns a family of curves into a price. A risk-free zero-coupon bond with constant continuously compounded rate $r$ grows as $\dfrac{dB}{dt} = rB$. Separating the variables and taking anti-derivatives of both sides gives $\ln B = rt + C$, so $B = Ae^{rt}$. The face value $F$ paid at maturity $T$ fixes $A$:
+
+$$B(t) = Fe^{-r(T-t)}$$
+
+With $F = 100$, $r = 0.05$ and two years to maturity, $B = 100e^{-0.1} \approx 90.48$.
