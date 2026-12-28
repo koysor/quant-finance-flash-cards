@@ -2160,8 +2160,8 @@
         "url": "https://en.wikipedia.org/wiki/Karush%E2%80%93Kuhn%E2%80%93Tucker_conditions"
       },
       {
-        "title": "UCLA EE236B \u2014 Convex Optimisation (Vandenberghe course notes)",
-        "url": "https://www.seas.ucla.edu/~vandenbe/ee236b/ee236b.html"
+        "title": "Boyd and Vandenberghe \u2014 Convex Optimization (free textbook)",
+        "url": "https://web.stanford.edu/~boyd/cvxbook/"
       }
     ],
     "videos": [
