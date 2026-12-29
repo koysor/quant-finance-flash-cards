@@ -25,21 +25,21 @@ Key properties:
 
 - Theta is **almost always negative** for long option positions — options lose value as time passes.
 - ATM options have the largest Theta (most time value to lose).
-- Theta accelerates as expiry approaches, roughly proportional to $1/\sqrt{T}$.
+- At the money, Theta grows in size as expiry approaches, roughly in proportion to $1/\sqrt{T}$.
 - Deep ITM European puts can have **positive Theta** because the present value of the strike payment increases as $T$ shrinks.
 
 ## Example
 
 A European call has $S = 100$, $K = 100$, $r = 5\%$, $\sigma = 20\%$, $T = 0.25$ years.
 
-Using $d_1 = 0.175$, $d_2 = 0.075$, $N'(0.175) \approx 0.3932$, $N(0.075) \approx 0.5299$:
+Using $d_1 = 0.175$, $d_2 = 0.075$, $N'(0.175) \approx 0.3929$, $N(0.075) \approx 0.5299$:
 
-$$\Theta = -\frac{100 \times 0.3932 \times 0.20}{2 \times 0.50} - 0.05 \times 100 \times e^{-0.0125} \times 0.5299$$
+$$\Theta = -\frac{100 \times 0.3929 \times 0.20}{2 \times 0.50} - 0.05 \times 100 \times e^{-0.0125} \times 0.5299$$
 
-$$\Theta \approx -7.86 - 2.63 = \mathbf{-10.49} \text{ per year}$$
+$$\Theta \approx -7.86 - 2.62 = \mathbf{-10.47} \text{ per year}$$
 
-Per calendar day: $-10.49 / 365 \approx -£0.029$. The option loses about 3p per day from time decay alone.
+Per calendar day: $-10.47 / 365 \approx -£0.029$. The option loses about 3p per day from time decay alone.
 
 ## Remember
 
-Theta is the price an option holder pays for the **optionality** — the right to benefit from favourable moves without obligation. It is inextricably linked to Gamma via the Black-Scholes PDE: for a delta-hedged portfolio, $\Theta + \tfrac{1}{2}\Gamma \sigma^2 S^2 = rV$. When realised volatility exceeds implied, the Gamma gains outweigh the Theta bleed, and the hedger profits. Options desks track their daily Theta as the "carry cost" of their book — it tells them how much the market must move each day just to break even.
+Theta is the price an option holder pays for the **optionality** — the right to benefit from favourable moves without obligation. It is inextricably linked to Gamma via the Black-Scholes PDE: for a delta-hedged portfolio, $\Theta + \tfrac{1}{2}\Gamma \sigma^2 S^2 = r(V - \Delta S)$ on a non-dividend-paying share. When realised volatility exceeds implied, the Gamma gains outweigh the Theta bleed, and the hedger profits. Options desks track their daily Theta as the "carry cost" of their book — it tells them how much the market must move each day just to break even.
