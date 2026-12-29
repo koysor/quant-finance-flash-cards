@@ -18,8 +18,8 @@ requires `FLASK_DEBUG=1` unless `SECRET_KEY` is set; in PowerShell, use
 `$env:FLASK_DEBUG=1; uv run python run.py`. Startup scans the card library;
 allow it to finish and treat malformed-card errors as failures.
 
-In CI, `code-quality.yml` runs only Ruff. `deploy-ec2.yml` runs pytest
-(`test`) and the full static build with its link check (`static-build`) on pull
+In CI, `code-quality.yml` runs Ruff and ty. `deploy-ec2.yml` runs pytest, Ruff
+and ty (`test`) and the full static build with its link check (`static-build`) on pull
 requests as well as pushes; `publish-static`, which copies the site to EC2, runs
 only on pushes to `main`. The static build needs Linux (some tag names are not
 valid Windows file names): `uv run python scripts/build_static.py --prefix
