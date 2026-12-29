@@ -29178,6 +29178,24 @@
     "description": "Hull-White extends Vasicek by making the mean-reversion level time-dependent \u2014 \u03b8(t) is calibrated to match the initial yield curve exactly, whereas Vasicek's constant \u03b8 can only match the yield curve if it happens to be flat, making Hull-White the arbitrage-free version of Vasicek."
   },
   {
+    "source": "stochastic-processes/infinitesimal-generator",
+    "target": "derivatives/black-scholes-equation",
+    "label": "appears in",
+    "description": "The Black\u2013Scholes equation sets the time derivative plus the risk-neutral generator of the share price, applied to the option value, equal to the risk-free return on that value."
+  },
+  {
+    "source": "stochastic-processes/infinitesimal-generator",
+    "target": "stochastic-processes/feynman-kac-formula",
+    "label": "underpins",
+    "description": "Feynman\u2013Kac solves a parabolic PDE built from the generator by taking an expectation over the diffusion, which is why a pricing PDE can be solved by Monte Carlo simulation."
+  },
+  {
+    "source": "stochastic-processes/infinitesimal-generator",
+    "target": "stochastic-processes/kolmogorov-equations",
+    "label": "builds",
+    "description": "The generator is the spatial operator in the backward Kolmogorov equation and its adjoint drives the forward equation, so one object determines how both expectations and densities evolve."
+  },
+  {
     "source": "stochastic-processes/intensity-based-credit-model",
     "target": "fixed-income/credit-default-swap",
     "label": "prices",
@@ -29230,6 +29248,12 @@
     "target": "stochastic-processes/geometric-brownian-motion",
     "label": "solves",
     "description": "It\u00f4's Lemma is used to derive the explicit solution for GBM \u2014 applying it to ln(S) converts the stochastic differential equation into a simple integral that gives S(t) in closed form. Applying It\u00f4\u2019s Lemma to ln(S) reveals the \u2212\u00bd\u03c3\u00b2 convexity correction in the drift of log-returns \u2014 this correction is why E[S_T] = S\u2080 e^{\u03bcT} but the median is S\u2080 e^{(\u03bc\u2212\u00bd\u03c3\u00b2)T}, a distinction central to risk management."
+  },
+  {
+    "source": "stochastic-processes/itos-lemma",
+    "target": "stochastic-processes/infinitesimal-generator",
+    "label": "yields",
+    "description": "Applying It\u00f4's lemma to a function of a diffusion and taking expectations removes the Brownian term, leaving a drift that is exactly the infinitesimal generator."
   },
   {
     "source": "stochastic-processes/itos-lemma",

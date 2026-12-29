@@ -25150,6 +25150,28 @@
       }
     ]
   },
+  "stochastic-processes/infinitesimal-generator": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Infinitesimal generator (stochastic processes)",
+        "url": "https://en.wikipedia.org/wiki/Infinitesimal_generator_(stochastic_processes)"
+      },
+      {
+        "title": "Wikipedia \u2014 It\u00f4 diffusion (the generator)",
+        "url": "https://en.wikipedia.org/wiki/It%C3%B4_diffusion"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Kolmogorov Forward and Backward Equations as Adjoints",
+        "url": "https://www.youtube.com/watch?v=PaZ0L2hj7PE"
+      },
+      {
+        "title": "Don't Solve Stochastic Differential Equations (Solve a PDE Instead!)",
+        "url": "https://www.youtube.com/watch?v=OUGDlKnRLOI"
+      }
+    ]
+  },
   "stochastic-processes/intensity-based-credit-model": {
     "websites": [
       {

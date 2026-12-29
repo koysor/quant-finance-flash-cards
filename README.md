@@ -2,7 +2,7 @@
 
 Bite-sized revision flash cards for Quantitative Finance exams and interviews, designed for accessibility and clarity. Each card covers one concept — definition, key formula, worked example, and its finance application.
 
-1725 cards · 16 topics · 5228 concept connections
+1726 cards · 16 topics · 5232 concept connections
 
 ## Running the app
 
@@ -49,7 +49,7 @@ bash scripts/install_hooks.sh
 | Risk | 53 | VaR, CVaR, Monte Carlo, stress testing, EVT, drawdowns |
 | Short Selling | 20 | Short mechanics, securities lending, regulation, short squeezes |
 | Statistics | 147 | Regression, hypothesis testing, covariance estimation |
-| Stochastic Processes | 96 | Brownian motion, GBM, Itô's lemma, SDEs, martingales |
+| Stochastic Processes | 97 | Brownian motion, GBM, Itô's lemma, SDEs, martingales |
 | Volatility | 47 | Implied/realised vol, VIX, vol surface, smile, stochastic vol models |
 
 ## Deployment (AWS EC2)
