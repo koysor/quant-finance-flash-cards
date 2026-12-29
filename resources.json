@@ -2299,6 +2299,28 @@
       }
     ]
   },
+  "calculus/linear-parabolic-differential-equation": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Parabolic partial differential equation",
+        "url": "https://en.wikipedia.org/wiki/Parabolic_partial_differential_equation"
+      },
+      {
+        "title": "Paul's Online Math Notes \u2014 The Heat Equation",
+        "url": "https://tutorial.math.lamar.edu/Classes/DE/TheHeatEquation.aspx"
+      }
+    ],
+    "videos": [
+      {
+        "title": "But what is a partial differential equation? \u2013 3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=ly4S0oi3Yz8"
+      },
+      {
+        "title": "Solving the heat equation \u2013 3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=ToIXSwZ1pJU"
+      }
+    ]
+  },
   "calculus/linearity-of-differentiation": {
     "websites": [
       {

@@ -2683,6 +2683,12 @@
   },
   {
     "source": "calculus/linear-independence-of-solutions",
+    "target": "calculus/linear-parabolic-differential-equation",
+    "label": "superposition extends",
+    "description": "The rule that combinations of solutions of a linear homogeneous ODE are also solutions carries over to linear homogeneous parabolic PDEs."
+  },
+  {
+    "source": "calculus/linear-independence-of-solutions",
     "target": "linear-algebra/determinant",
     "label": "tested by",
     "description": "The Wronskian is a determinant of the solutions and their derivatives; it is non-zero exactly when the solutions are independent."
@@ -2710,6 +2716,18 @@
     "target": "fixed-income/forward-rate-curve",
     "label": "used in",
     "description": "The forward rate curve is most commonly constructed by linearly interpolating zero rates or discount factors between quoted pillar maturities, making linear interpolation the de facto standard before more sophisticated spline methods are applied."
+  },
+  {
+    "source": "calculus/linear-parabolic-differential-equation",
+    "target": "calculus/reducing-pde-to-heat-equation",
+    "label": "reduces via",
+    "description": "Changes of variable turn some linear parabolic equations, including Black\u2013Scholes with constant coefficients, into the heat equation."
+  },
+  {
+    "source": "calculus/linear-parabolic-differential-equation",
+    "target": "derivatives/black-scholes-pde",
+    "label": "includes",
+    "description": "The Black\u2013Scholes equation is linear and parabolic in time to expiry, which is why European positions can be priced separately and summed."
   },
   {
     "source": "calculus/lipschitz-condition",
@@ -3190,6 +3208,12 @@
     "target": "calculus/stationary-points",
     "label": "has vertex at",
     "description": "The vertex of a parabola is its unique stationary point \u2014 a minimum when a > 0 (convex parabola) or a maximum when a < 0 \u2014 found by setting the derivative 2ax + b = 0."
+  },
+  {
+    "source": "calculus/parabolic-pdes",
+    "target": "calculus/linear-parabolic-differential-equation",
+    "label": "specialises to",
+    "description": "Restricting a parabolic PDE to the linear case adds superposition, so solutions to source-free pricing equations can be added and scaled."
   },
   {
     "source": "calculus/parabolic-pdes",
