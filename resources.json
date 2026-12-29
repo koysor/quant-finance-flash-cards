@@ -5645,6 +5645,50 @@
       }
     ]
   },
+  "derivatives/black-scholes-via-itos-lemma": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Black\u2013Scholes equation",
+        "url": "https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_equation"
+      },
+      {
+        "title": "Wikipedia \u2014 It\u00f4's lemma",
+        "url": "https://en.wikipedia.org/wiki/It%C3%B4%27s_lemma"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Black Scholes Model INTUITIVELY Explained for Option Traders \u2013 Volatility Vibes",
+        "url": "https://www.youtube.com/watch?v=ir6oZ3N2hXY"
+      },
+      {
+        "title": "Black-Scholes Formula, Part 1 \u2013 MIT 18.S096",
+        "url": "https://www.youtube.com/watch?v=TnS8kI_KuJc"
+      }
+    ]
+  },
+  "derivatives/black-scholes-via-martingales": {
+    "websites": [
+      {
+        "title": "Wikipedia \u2014 Risk-neutral measure",
+        "url": "https://en.wikipedia.org/wiki/Risk-neutral_measure"
+      },
+      {
+        "title": "Wikipedia \u2014 Martingale pricing",
+        "url": "https://en.wikipedia.org/wiki/Martingale_pricing"
+      }
+    ],
+    "videos": [
+      {
+        "title": "MIT 18.642 \u2014 Lecture 21: risk-neutral valuation and the Black\u2013Scholes equation (MIT OpenCourseWare)",
+        "url": "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/18642-lecture-21-version-2_mp4"
+      },
+      {
+        "title": "Risk-neutral probabilities (FRM T5-07) \u2013 Bionic Turtle",
+        "url": "https://www.youtube.com/watch?v=suWD01DQqhE"
+      }
+    ]
+  },
   "derivatives/box-rate-method": {
     "websites": [
       {

@@ -6630,6 +6630,24 @@
     "description": "The Black-Scholes PDE is derived from the assumption that the underlying stock follows Geometric Brownian Motion; It\u00f4's lemma applied to V(S,t) produces the stochastic terms that are eliminated by delta-hedging."
   },
   {
+    "source": "derivatives/black-scholes-via-itos-lemma",
+    "target": "derivatives/black-scholes-pde",
+    "label": "derives",
+    "description": "Combining It\u00f4's lemma with a delta hedge and no-arbitrage produces the Black\u2013Scholes PDE, with the real-world drift cancelling out."
+  },
+  {
+    "source": "derivatives/black-scholes-via-itos-lemma",
+    "target": "derivatives/black-scholes-via-martingales",
+    "label": "same equation",
+    "description": "The hedging argument and the martingale condition reach the same Black\u2013Scholes PDE, showing that the cost of replication equals the discounted risk-neutral expectation."
+  },
+  {
+    "source": "derivatives/black-scholes-via-martingales",
+    "target": "derivatives/black-scholes-equation",
+    "label": "derives",
+    "description": "Taking the discounted risk-neutral expectation of a call payoff under a lognormal share price gives the Black\u2013Scholes formula."
+  },
+  {
     "source": "derivatives/box-rate-method",
     "target": "derivatives/put-call-parity",
     "label": "derived from",
@@ -7030,6 +7048,12 @@
     "target": "derivatives/vanna-greeks",
     "label": "cross-derivative of",
     "description": "Vanna measures how Delta changes with implied volatility \u2014 it is the cross partial derivative linking the directional sensitivity (Delta) to the volatility dimension."
+  },
+  {
+    "source": "derivatives/delta-hedging",
+    "target": "derivatives/black-scholes-via-itos-lemma",
+    "label": "removes risk",
+    "description": "Shorting delta shares against the option cancels the Brownian term, so the hedged portfolio must earn the risk-free rate."
   },
   {
     "source": "derivatives/delta-hedging",
@@ -29071,6 +29095,12 @@
   },
   {
     "source": "stochastic-processes/girsanov-theorem",
+    "target": "derivatives/black-scholes-via-martingales",
+    "label": "changes measure",
+    "description": "Girsanov's theorem moves from the real-world measure to the risk-neutral one, under which the discounted share price is a martingale."
+  },
+  {
+    "source": "stochastic-processes/girsanov-theorem",
     "target": "derivatives/quanto-options",
     "label": "used to derive",
     "description": "Girsanov's theorem is the measure-change machinery that converts the foreign asset's drift from r_f (under the foreign risk-neutral measure) to r_f - rho*sigma_S*sigma_X (under the domestic risk-neutral measure)."
@@ -29242,6 +29272,12 @@
     "target": "derivatives/black-scholes-equation",
     "label": "derives",
     "description": "Applying It\u00f4's Lemma to the option price as a function of a GBM stock price, then invoking the no-arbitrage condition, yields the Black-Scholes PDE."
+  },
+  {
+    "source": "stochastic-processes/itos-lemma",
+    "target": "derivatives/black-scholes-via-itos-lemma",
+    "label": "applied in",
+    "description": "It\u00f4's lemma expresses the change in an option value in terms of the share's drift and noise, which is what lets a delta hedge cancel the random term."
   },
   {
     "source": "stochastic-processes/itos-lemma",
@@ -29476,6 +29512,12 @@
     "target": "stochastic-processes/ito-integral",
     "label": "converse of",
     "description": "The MRT is the converse of the fact that It\u00f4 integrals are martingales: not only does every It\u00f4 integral produce a martingale, but every Brownian martingale can be represented as an It\u00f4 integral."
+  },
+  {
+    "source": "stochastic-processes/martingales",
+    "target": "derivatives/black-scholes-via-martingales",
+    "label": "underpins",
+    "description": "The fair-game property of a martingale, applied to the discounted option value, forces its drift to be zero and fixes the option's price today."
   },
   {
     "source": "stochastic-processes/martingales",

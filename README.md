@@ -2,7 +2,7 @@
 
 Bite-sized revision flash cards for Quantitative Finance exams and interviews, designed for accessibility and clarity. Each card covers one concept — definition, key formula, worked example, and its finance application.
 
-1726 cards · 16 topics · 5232 concept connections
+1728 cards · 16 topics · 5239 concept connections
 
 ## Running the app
 
@@ -38,7 +38,7 @@ bash scripts/install_hooks.sh
 | Banking Regulation | 57 | FRTB, IRRBB, LCR, NSFR, EVE, EaR, Basel capital rules |
 | Calculus | 196 | Differentiation, integration, Taylor series, quadratic techniques, A Level pure maths |
 | Computational Finance | 114 | Numerical methods, finite differences, FFT, simulation, ML algorithms |
-| Derivatives | 137 | Options, futures, Greeks, pricing models, risk-neutral theory |
+| Derivatives | 139 | Options, futures, Greeks, pricing models, risk-neutral theory |
 | Financial Mathematics | 66 | TVM, compounding, NPV, leverage, hedge funds, execution |
 | Fixed Income | 160 | Bonds, yield curves, duration, DV01, credit spreads, swaps, short-rate models, calibration |
 | Linear Algebra | 78 | Matrices, vectors, eigenvalues, SVD, decompositions |
