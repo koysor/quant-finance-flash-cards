@@ -27,7 +27,7 @@ Runs on the same branch are queued, never run in parallel (`concurrency`), so tw
 
 ### test
 
-`uv sync --locked`, then `uv run pytest -q` with a dummy `SECRET_KEY`, since `create_app()` refuses to start without one. The tests use temporary copies of the database and `edges.json`.
+`uv sync --locked`, then `uv run pytest -q` with a dummy `SECRET_KEY`, since `create_app()` refuses to start without one. The tests use temporary copies of the database and `edges.json`. Ruff and `ty` then run, so a lint or type error stops the publish.
 
 ### static-build
 
@@ -41,7 +41,7 @@ It takes about a minute and produces about 7,450 pages (about 220 MB, a 22 MB ta
 
 ### publish-static
 
-Push and manual runs only. It writes the `EC2_SSH_KEY` secret and an `ec2` host alias to `~/.ssh/config` and uses the runner's own `ssh`. It doesn't use `appleboy/ssh-action`, which downloads a binary from GitHub releases on every run. Over one SSH connection it then:
+Push and manual runs only. It writes the `EC2_SSH_KEY` secret and an `ec2` host alias to `~/.ssh/config` and uses the runner's own `ssh`. It connects only to a server holding the key in the `EC2_HOST_KEY` variable. It doesn't use `appleboy/ssh-action`, which downloads a binary from GitHub releases on every run. Over one SSH connection it then:
 
 1. streams the tarball into `~/flashcards-site/releases/<sha>.tmp`, then renames it to `releases/<sha>`;
 2. repoints `~/flashcards-site/current` at it in one rename (`ln -sfn` + `mv -T`). The link target is relative, so it also resolves inside the Caddy container;
@@ -78,6 +78,8 @@ The next push to `main` publishes over it again.
 |---|---|
 | `EC2_HOST` | The instance's Elastic IP |
 | `EC2_SSH_KEY` | This repo's private deploy key for `ec2-user` |
+
+The repository variable `EC2_HOST_KEY` holds the server's public host key: the first two fields of `/etc/ssh/ssh_host_ed25519_key.pub` on the instance. Change it if the instance is rebuilt.
 
 This repo has its own ed25519 deploy key, separate from the other repos' keys, so it can be rotated on its own:
 
