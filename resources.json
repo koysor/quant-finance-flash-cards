@@ -6325,6 +6325,28 @@
       }
     ]
   },
+  "derivatives/gamma-theta-trade-off": {
+    "websites": [
+      {
+        "title": "Investopedia \u2014 Gamma",
+        "url": "https://www.investopedia.com/terms/g/gamma.asp"
+      },
+      {
+        "title": "Investopedia \u2014 Theta",
+        "url": "https://www.investopedia.com/terms/t/theta.asp"
+      }
+    ],
+    "videos": [
+      {
+        "title": "What is Delta Hedging? Dynamic Delta Hedging and Profit & Loss \u2013 QuantPy",
+        "url": "https://www.youtube.com/watch?v=By3G_qs9ADU"
+      },
+      {
+        "title": "Black Scholes Model INTUITIVELY Explained for Option Traders \u2013 Volatility Vibes",
+        "url": "https://www.youtube.com/watch?v=ir6oZ3N2hXY"
+      }
+    ]
+  },
   "derivatives/garman-kohlhagen-model": {
     "websites": [
       {

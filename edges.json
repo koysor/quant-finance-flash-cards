@@ -6642,6 +6642,12 @@
     "description": "The hedging argument and the martingale condition reach the same Black\u2013Scholes PDE, showing that the cost of replication equals the discounted risk-neutral expectation."
   },
   {
+    "source": "derivatives/black-scholes-via-itos-lemma",
+    "target": "derivatives/gamma-theta-trade-off",
+    "label": "implies",
+    "description": "The hedged-portfolio equation ties time decay to curvature, fixing the size of share price move at which a delta hedge breaks even."
+  },
+  {
     "source": "derivatives/black-scholes-via-martingales",
     "target": "derivatives/black-scholes-equation",
     "label": "derives",
@@ -7387,6 +7393,12 @@
   },
   {
     "source": "derivatives/gamma-greeks",
+    "target": "derivatives/gamma-theta-trade-off",
+    "label": "earns from",
+    "description": "Gamma measures the curvature that lets a delta-hedged long option gain from a share price move in either direction."
+  },
+  {
+    "source": "derivatives/gamma-greeks",
     "target": "derivatives/speed-greeks",
     "label": "differentiated to give",
     "description": "Speed is the derivative of Gamma with respect to the underlying price \u2014 it measures how quickly Gamma shifts as spot moves, determining the stability of Gamma hedges."
@@ -7426,6 +7438,12 @@
     "target": "volatility/volatility-arbitrage",
     "label": "execution method of",
     "description": "Gamma scalping is the execution method for volatility arbitrage \u2014 the trader expresses a view that realised volatility will differ from implied by buying or selling options and delta-hedging to isolate the volatility component."
+  },
+  {
+    "source": "derivatives/gamma-theta-trade-off",
+    "target": "derivatives/gamma-scalping",
+    "label": "traded by",
+    "description": "Gamma scalping rebalances a long option hedge to collect the curvature gains, and profits only if they exceed the time decay."
   },
   {
     "source": "derivatives/garman-kohlhagen-model",
@@ -8632,6 +8650,12 @@
     "target": "derivatives/charm-greeks",
     "label": "related to",
     "description": "Charm and Theta are both time-related Greeks \u2014 Theta measures how the option price decays with time, while Charm measures how the hedge ratio (Delta) shifts with time."
+  },
+  {
+    "source": "derivatives/theta-greeks",
+    "target": "derivatives/gamma-theta-trade-off",
+    "label": "pays through",
+    "description": "Theta is the time decay a long option holder loses each day, which the gains from curvature must recover to break even."
   },
   {
     "source": "derivatives/theta-greeks",
