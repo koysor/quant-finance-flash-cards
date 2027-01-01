@@ -58,7 +58,7 @@ Preserve 2-space indent and trailing newline. Write back with Edit (or Write if 
 Run the URL validator on each card you added resources to, to catch broken links:
 
 ```bash
-uv run python scripts/validate_urls.py --force --card <card-id>
+uv run flash-cards check-urls --force --card <card-id>
 ```
 
 If any URLs fail:

@@ -18,11 +18,11 @@ Every card must have a corresponding entry in `resources.json` with at least 1-2
   "videos": [{ "title": "...", "url": "..." }]
 }
 ```
-- **Verification**: Use `uv run python scripts/validate_urls.py --force` to check for broken links.
+- **Verification**: Use `uv run flash-cards check-urls --force` to check for broken links.
 
 ### 2. Project Statistics
 After significant changes, update the global card and edge counts in `README.md`.
-- **Action**: Run `uv run python scripts/update_readme_stats.py`.
+- **Action**: Run `uv run flash-cards update-stats`.
 
 ### 3. Dependency Management
 - **Action**: Use `uv sync` to ensure the environment matches the `pyproject.toml`.
@@ -36,4 +36,4 @@ After significant changes, update the global card and edge counts in `README.md`
 1. **Search**: Find resources for a new concept.
 2. **Validate**: Ensure URLs are live and content is high-quality.
 3. **Insert**: Append to `resources.json`.
-4. **Update Stats**: Run the `update_readme_stats.py` script.
+4. **Update Stats**: Run `uv run flash-cards update-stats`.

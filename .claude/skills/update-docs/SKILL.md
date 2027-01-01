@@ -11,7 +11,7 @@ Update all documentation statistics to reflect the current state of the card lib
 Run the existing stats script to update the header line:
 
 ```bash
-uv run python scripts/update_readme_stats.py
+uv run flash-cards update-stats
 ```
 
 Then count cards per topic manually:

@@ -24,7 +24,7 @@ Check `notation.json` for standardized symbols. Use these verbatim:
 - **Vectors/Matrices**: Use `\mathbf{w}` for vectors and uppercase bold `\mathbf{M}` for matrices if standard notation is used.
 
 ### 3. Common Escaping Pitfalls
-In Markdown, `\` is an escape character. While `flash_cards/loader.py` has a `_protect_math` function to handle this, it's safer to:
+In Markdown, `\` is an escape character. While the engine's loader has a `_protect_math` function to handle this, it's safer to:
 - Double check if complex LaTeX constructs (like `\begin{pmatrix}...`) render correctly.
 - Use `\text{...}` for descriptive subscripts like $V_{\text{call}}$.
 

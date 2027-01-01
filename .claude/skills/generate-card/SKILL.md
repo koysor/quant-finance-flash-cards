@@ -81,7 +81,7 @@ This reproduces the committed files byte-for-byte, so the diff shows only the en
 Run the URL validator against only the new card's resources to catch broken links before they enter the repository:
 
 ```bash
-uv run python scripts/validate_urls.py --force --card <topic-slug>/<concept-slug>
+uv run flash-cards check-urls --force --card <topic-slug>/<concept-slug>
 ```
 
 If any URLs fail validation:
@@ -97,28 +97,28 @@ Do **not** proceed to the next step until validation passes with zero failures.
 First run the mechanical checks and fix every error and warning:
 
 ```bash
-uv run python scripts/check_cards.py cards/<topic-slug>/<concept-slug>.md
+uv run flash-cards check . cards/<topic-slug>/<concept-slug>.md
 ```
 
 Then have the maths checked by someone who did not write it. Start one subagent with the Agent tool (a fresh agent, not a fork, so it does not inherit your reasoning) and this prompt:
 
 > Review the flash card at `<card path>`. Do not edit any file. First rework its numerical example yourself from the inputs it states, using Python where that helps, and only then compare your result with the card's. Check also that the definition and key formula are correct, with every symbol and assumption right, and that the example uses that formula. Reply `PASS`, or `FAIL` followed by each error, its correction and the calculation that shows it. Report only errors of fact or arithmetic, not style.
 
-On `FAIL`, check each point, fix the ones that are right, re-run the script and send the card to a new subagent. Stop after two rounds: if it still fails, tell the user what is disputed instead of reporting the card as verified. If you cannot start a subagent, say in the summary that the maths was not independently checked.
+On `FAIL`, check each point, fix the ones that are right, re-run the check and send the card to a new subagent. Stop after two rounds: if it still fails, tell the user what is disputed instead of reporting the card as verified. If you cannot start a subagent, say in the summary that the maths was not independently checked.
 
 ## Step 7 — Restart the app
 
 Delete `graph.db` and restart the Flask dev server so the new card and edges are loaded.
 
-`FLASK_DEBUG=1` is **required**: `create_app()` raises `RuntimeError` unless either `SECRET_KEY` is set in the environment or debug mode is on. Without it the server dies immediately, and because it is backgrounded the failure is silent — a stale `app.log` or an already-running instance can make it look as though the restart succeeded.
+The server is backgrounded, so a startup failure is silent: a stale `app.log` or an already-running instance can make it look as though the restart succeeded.
 
 ```bash
 lsof -ti tcp:5000 | xargs -r kill 2>/dev/null
 rm -f graph.db app.log
-FLASK_DEBUG=1 uv run python run.py > app.log 2>&1 &
+uv run flash-cards serve > app.log 2>&1 &
 ```
 
-Stop the old server **by port, not by `pkill -f`**. Any `pkill -f` pattern that matches `run.py` also matches the shell executing this block — the launch line two rows down contains that literal string in its own command line — so `pkill` kills the caller and the whole restart aborts with exit code 144 before the server is ever started. Bracket tricks like `[r]un\.py` do not help, because it is the *launch* line being matched, not the pattern.
+Stop the old server **by port, not by `pkill -f`**. Any `pkill -f` pattern that matches the server also matches the shell executing this block — the launch line two rows down is in its own command line — so `pkill` kills the caller and the whole restart aborts with exit code 144 before the server is ever started. Bracket tricks like `[f]lash-cards` do not help, because it is the *launch* line being matched, not the pattern.
 
 Then confirm the server actually came up before reporting success. Poll rather than using a fixed `sleep` — startup rebuilds `graph.db` by parsing every card, which takes well over ten seconds once the collection is large, so a short fixed wait reports a false failure on a healthy server:
 

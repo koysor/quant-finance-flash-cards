@@ -30,34 +30,24 @@ The project includes specialized Gemini skills to automate workflows:
 - **Key Terms:** `key-terms.json` (Plain-text equation variable definitions, e.g. `dW`, `S`)
 - **Cache:** `graph.db` (Gitignored SQLite database, rebuilt on startup)
 
-### Startup Sequence
-`flash_cards/` is the site-independent engine; everything specific to this site is in `site.toml`, `cards/` and the JSON files. `flash_cards/__init__.py` → `create_app(site_folder)` performs, in order:
-1. `init_db()` — idempotent DDL for the `cards` and `edges` tables (`load_edges_from_file()` adds a `meta` table)
-2. Load `notation.json` → `app.config["NOTATION"]`
-3. Load `key-terms.json` → `app.config["KEY_TERMS"]`
-4. `load_all_cards(...)` — scans `cards/**/*.md`, skips unchanged files by `st_mtime`, upserts changed ones, removes cards whose files no longer exist
-5. `load_edges_from_file()` — if `edges.json` changed since the last load (mtime in `meta`), clears the `edges` table and repopulates it; entries naming unknown cards are skipped with a warning
-6. Load `resources.json` → `app.config["RESOURCES"]`
-7. Register the blueprint and attach the context processor (topic colours, site stats; CSRF token only when `ALLOW_EDGE_EDIT=1`)
-8. Attach static URL versioning (`?v=` content hash)
+### The engine
+This repo holds content and settings only. The app, templates, static build and checks come from the [flash-cards engine](https://github.com/koysor/flash-cards), pinned to a tag under `[tool.uv.sources]` in `pyproject.toml`. Change behaviour or appearance in that repo, never by copying code here.
 
 ## Building and Running
 
 The project uses `uv` for dependency management.
 
-### Setup
 ```bash
-uv sync                      # Create/update virtual environment
+uv sync                               # Create/update virtual environment
+uv run flash-cards serve              # Server at http://127.0.0.1:5000
+uv run flash-cards check              # Check every card and edge
+uv run flash-cards check-urls --force # Check the links in resources.json
+uv run flash-cards update-stats       # Card and edge counts in README.md
+uv run flash-cards install-hooks      # Pre-commit hook; run after cloning
+uv run flash-cards build              # Static site in dist/ (Linux or WSL)
 ```
 
-### Running the App
-```bash
-FLASK_DEBUG=1 uv run python run.py    # Starts server at http://127.0.0.1:5000
-```
-
-**`FLASK_DEBUG=1` is required for local development.** `create_app()` raises `RuntimeError` unless either `SECRET_KEY` is set in the environment or debug mode is on. If the server is launched in the background without it, the process dies immediately and the traceback is easily lost — always confirm the server is actually serving before assuming a restart succeeded.
-
-Startup after deleting `graph.db` parses every card to rebuild it, which takes about 3 seconds for the current ~1,700 cards on a desktop (longer on slower machines). With an existing `graph.db`, unchanged cards are skipped and startup takes well under a second. Either way, poll for a response rather than waiting a fixed couple of seconds:
+Card changes are picked up on server restart. Delete `graph.db` first to force a full rebuild. To stop a running instance, kill it **by port** (`lsof -ti tcp:5000 | xargs -r kill`) rather than with `pkill -f`, which also matches the shell issuing the command when the same command line contains the launch string. After starting it, poll for a response rather than waiting a fixed time:
 
 ```bash
 for i in $(seq 1 30); do
@@ -67,45 +57,13 @@ for i in $(seq 1 30); do
 done
 ```
 
-Card changes are picked up on server restart. Delete `graph.db` first to force a full rebuild. To stop a running instance, kill it **by port** (`lsof -ti tcp:5000 | xargs -r kill`) rather than with `pkill -f "run.py"` — that pattern also matches the shell issuing the command whenever the same command line contains the launch string, killing the caller instead of the server.
+URL validation runs automatically on `git commit` when `resources.json` is staged, and **blocks the commit** if any link fails. Some hosts reject automated requests outright while others rate-limit intermittently — a failure on retry-friendly hosts such as Wikipedia or BIS is usually transient, but a hard 403 means the link must be replaced.
 
-### Utilities
-- **URL Validation:** `uv run python scripts/validate_urls.py --force` (Checks links in `resources.json`)
-- **README Stats:** `uv run python scripts/update_readme_stats.py` (Updates card and edge counts in README)
-- **Install Git Hooks:** `bash scripts/install_hooks.sh` (Installs the pre-commit URL validator; the hook itself is not committed, so run this after cloning)
-
-URL validation runs automatically on `git commit` when `resources.json` is staged, and **blocks the commit** if any link fails. Some well-known hosts reject automated requests outright (Real Python returns 403 to every user agent) while others rate-limit intermittently under concurrency — a failure on retry-friendly hosts such as Wikipedia or BIS is usually transient, but a hard 403 means the link must be replaced.
-
-**Static build:** `uv run python scripts/build_static.py --prefix /flashcards --out dist` renders every page to files (`flash_cards/static_site.py`) and fails if a page links to a file it did not write. It needs Linux (tags such as `P(A|B)` are not valid Windows file names), so run it in WSL or leave it to CI. Query strings cannot select a file, so templates link to path routes (`/topic/<slug>`, `/quiz/<slug>`), and with `STATIC_BUILD` set in the app config the pages carry small scripts that stand in for the server: old `?tag=`/`?topic=` links, `/recent?start=&end=`, `/random`, `/barbie` and the `/card/<slug>` lookup on the 404 page. Every new page must be reachable from `page_urls()` in `flash_cards/static_site.py`, and must not depend on a query string.
-
-**Deployment:** production is the static build, not a running app. On a push to `main`, CI renders the site, copies it to a shared AWS EC2 instance as `~/flashcards-site/releases/<sha>`, and repoints the `current` symlink. Caddy (quant-finance repo) serves it at `/flashcards/` with `file_server`. Build templates' URLs with `url_for` (never root-relative strings) so the prefix works. See `.github/workflows/DEPLOY-EC2.md` for the workflow, the Caddy configuration and rollback.
-
-## Routes
-
-| Method | URL | Purpose |
-|---|---|---|
-| GET | `/` | Card grid, tag filter strip, `?tag=` / `?topic=` filtering |
-| GET | `/tag/<path:tag>` | All cards carrying one tag (`path:` because tags such as `30/360` contain a slash) |
-| GET | `/topic/<slug>` | Card grid for one topic (same page as `/?topic=`) |
-| GET | `/card/<path:card_id>` | Card content, prerequisites, see-also, sidebar |
-| POST | `/card/<path:card_id>/remove-link` | Delete an edge (CSRF-protected); 404 unless `ALLOW_EDGE_EDIT=1` |
-| GET | `/path/<path:card_id>` | Study path: nearest prerequisites in learning order |
-| GET | `/graph` | vis.js network — path finding, topic filtering, edge weights |
-| GET | `/formulas` | All Key Formula sections aggregated by topic |
-| GET | `/quiz` | Quiz topic list; `?topic=` shows one topic's quiz |
-| GET | `/quiz/<slug>` | One topic's quiz (same page as `/quiz?topic=`) |
-| GET | `/recent` | Reverse-chronological card list grouped by date (unlisted); `?start=` / `?end=`, JSON with `?format=json` (static site: `recent.json`) |
-| GET | `/search-data.json` | Card index for the search overlay |
-| GET | `/random` | Redirect to a random card; a JS page in the static build |
-| GET | `/barbie` | Sets the theme cookie (easter egg); a JS page in the static build |
+**Deployment:** production is the static build. On a push to `main`, CI renders the site and copies it to a shared AWS EC2 instance, where Caddy (quant-finance repo) serves it at `/flashcards/`. See `.github/workflows/DEPLOY-EC2.md`.
 
 ## Testing
 
-Run `uv run pytest` for the automated tests, then verify manually:
-1. Start the server and ensure it doesn't fail with `ValueError` (triggered by malformed cards).
-2. Verify new cards appear on the index page under the correct topic.
-3. Check the card detail page for correct HTML/KaTeX rendering.
-4. Verify the node appears correctly in the `/graph` view.
+`uv run pytest` checks this site's content and settings; the engine has its own tests. CI also renders every page and fails on a broken internal link.
 
 ## Development Conventions
 
@@ -167,23 +125,6 @@ Topics (16):
 
 Adding a topic requires a new entry under `[topics]` in `site.toml`; the colour cascades to card tiles, content headings, graph nodes and badges through the CSS custom property `--tc`.
 
-### Database and Loading
+### Loading
 - **Card IDs:** Derived from file paths (e.g., `derivatives/black-scholes-equation`).
-- **Loader:** `flash_cards/loader.py` performs incremental reloads based on file `st_mtime`.
-- **Edges:** With `ALLOW_EDGE_EDIT=1`, removing a link is written back to `edges.json`. Adding edges is manual via `edges.json`.
-- **Edge integrity:** Both `source` and `target` must be existing card IDs. Orphaned edges are skipped at load time with only a log warning, so a typo produces a missing link rather than an error — verify IDs when editing `edges.json` by hand, and never commit `edges.json` without the cards it references.
-
-### Caching and Performance
-Production is static and Caddy handles compression, `Cache-Control` and ETags, so the app has no page cache, caching headers or rate limiting. See `ARCHITECTURE.md` for the full design.
-- **Static assets:** `url_for('static', ...)` adds a content hash (`?v=`), because Caddy caches `/static/*` for a year.
-- **Shared script:** `flash_cards/static/base.js` holds the search overlay, theme, wide mode, menu, random card and shortcuts. `base.html` passes it server URLs in an inline `FC_URLS` object, read through `fcUrl(key, fallbackPath)` so a stale cached page still works; never write Jinja into the JS file. Header buttons use `data-action` attributes, not inline `onclick`.
-- **Templates are dedented:** a Jinja extension strips each template line's indentation at compile time. Never put `<pre>` or `<textarea>` directly in a template, and do not turn on `trim_blocks`.
-- **Database connections:** request connections are read-only outside edit mode.
-- **Tests:** `tests/test_rendering.py` covers all of the above; `tests/test_static_build.py` covers the static build.
-
-### Frontend
-- **No frontend build step:** All CSS is in `flash_cards/static/style.css`. Third-party JS/CSS is loaded from CDNs. (Production is a static render of the Flask pages; see the Static build section.)
-- **Theme:** Dark/Light theme is client-side only (`localStorage`, `data-theme` on `<html>`).
-- **Wide Mode:** Removes `max-width` constraints for full-viewport layouts (`localStorage`, `data-wide` on `<html>`). Toggle via the expand button in the navbar or the `w` keyboard shortcut.
-- **Search:** Fuzzy search is client-side over `/search-data.json`, fetched once and cached by the browser for a day.
-- **Notation & Key Terms:** LaTeX symbols and plain-text variables used in each card are extracted at load time and displayed in the card sidebar, sourced from `notation.json` and `key-terms.json`.
+- **Edge integrity:** Both `source` and `target` must be existing card IDs, and no pair may repeat. `uv run flash-cards check` and the tests fail otherwise — never commit `edges.json` without the cards it references.
