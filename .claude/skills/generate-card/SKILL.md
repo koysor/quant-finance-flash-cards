@@ -8,7 +8,7 @@ Generate a flash card for the concept: $ARGUMENTS
 
 ## Step 1 — Determine topic and check for duplicates
 
-Read `app/routes.py` to get the current `TOPIC_COLOURS` keys. Pick the most appropriate topic. Glob `cards/**/*.md` to check no existing card already covers this concept.
+Read `site.toml` to get the current `[topics]` names. Pick the most appropriate topic. Glob `cards/**/*.md` to check no existing card already covers this concept.
 
 ## Step 2 — Write the card
 
@@ -17,7 +17,7 @@ Write the card to `cards/<topic-slug>/<concept-slug>.md` using this exact struct
 ```
 # Concept Name
 
-**Topic:** <must exactly match a TOPIC_COLOURS key>
+**Topic:** <must exactly match a topic in site.toml>
 **Tags:** <3-6 lowercase comma-separated tags relevant to quant finance>
 **Created:** <today's date in YYYY-MM-DD>
 **Author:** <model name, e.g. Claude Opus 4.6>
@@ -131,7 +131,7 @@ done
 if [ "$code" != "200" ]; then echo "FAILED ($code)"; tail -30 app.log; else echo "OK"; fi
 ```
 
-A genuine `FAILED` means the loader rejected something: a malformed card, a `**Topic:**` that is not a `TOPIC_COLOURS` key, or a card ID in `edges.json` that does not exist. The traceback in `app.log` names the offending file. Fix it and repeat until the card returns 200 — do **not** report the card as created while this check is failing.
+A genuine `FAILED` means the loader rejected something: a malformed card, a `**Topic:**` that is not a topic in `site.toml`, or a card ID in `edges.json` that does not exist. The traceback in `app.log` names the offending file. Fix it and repeat until the card returns 200 — do **not** report the card as created while this check is failing.
 
 If the tool you use to background the server terminates it when the call returns, launch it as a background task instead of with `&`, then poll with the same `curl` check.
 

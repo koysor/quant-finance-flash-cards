@@ -31,7 +31,7 @@ The project includes specialized Gemini skills to automate workflows:
 - **Cache:** `graph.db` (Gitignored SQLite database, rebuilt on startup)
 
 ### Startup Sequence
-`app/__init__.py` → `create_app()` performs, in order:
+`flash_cards/` is the site-independent engine; everything specific to this site is in `site.toml`, `cards/` and the JSON files. `flash_cards/__init__.py` → `create_app(site_folder)` performs, in order:
 1. `init_db()` — idempotent DDL for the `cards` and `edges` tables (`load_edges_from_file()` adds a `meta` table)
 2. Load `notation.json` → `app.config["NOTATION"]`
 3. Load `key-terms.json` → `app.config["KEY_TERMS"]`
@@ -76,7 +76,7 @@ Card changes are picked up on server restart. Delete `graph.db` first to force a
 
 URL validation runs automatically on `git commit` when `resources.json` is staged, and **blocks the commit** if any link fails. Some well-known hosts reject automated requests outright (Real Python returns 403 to every user agent) while others rate-limit intermittently under concurrency — a failure on retry-friendly hosts such as Wikipedia or BIS is usually transient, but a hard 403 means the link must be replaced.
 
-**Static build:** `uv run python scripts/build_static.py --prefix /flashcards --out dist` renders every page to files (`app/static_site.py`) and fails if a page links to a file it did not write. It needs Linux (tags such as `P(A|B)` are not valid Windows file names), so run it in WSL or leave it to CI. Query strings cannot select a file, so templates link to path routes (`/topic/<slug>`, `/quiz/<slug>`), and with `STATIC_BUILD` set in the app config the pages carry small scripts that stand in for the server: old `?tag=`/`?topic=` links, `/recent?start=&end=`, `/random`, `/barbie` and the `/card/<slug>` lookup on the 404 page. Every new page must be reachable from `page_urls()` in `app/static_site.py`, and must not depend on a query string.
+**Static build:** `uv run python scripts/build_static.py --prefix /flashcards --out dist` renders every page to files (`flash_cards/static_site.py`) and fails if a page links to a file it did not write. It needs Linux (tags such as `P(A|B)` are not valid Windows file names), so run it in WSL or leave it to CI. Query strings cannot select a file, so templates link to path routes (`/topic/<slug>`, `/quiz/<slug>`), and with `STATIC_BUILD` set in the app config the pages carry small scripts that stand in for the server: old `?tag=`/`?topic=` links, `/recent?start=&end=`, `/random`, `/barbie` and the `/card/<slug>` lookup on the 404 page. Every new page must be reachable from `page_urls()` in `flash_cards/static_site.py`, and must not depend on a query string.
 
 **Deployment:** production is the static build, not a running app. On a push to `main`, CI renders the site, copies it to a shared AWS EC2 instance as `~/flashcards-site/releases/<sha>`, and repoints the `current` symlink. Caddy (quant-finance repo) serves it at `/flashcards/` with `file_server`. Build templates' URLs with `url_for` (never root-relative strings) so the prefix works. See `.github/workflows/DEPLOY-EC2.md` for the workflow, the Caddy configuration and rollback.
 
@@ -135,7 +135,7 @@ Cards are stored in `cards/<topic>/<slug>.md`. They MUST follow a strict format 
 - **Required fields:** `**Topic:**`, `**Tags:**` and `**Author:**` are extracted by regex; a card missing any of them raises `ValueError` at startup. `**Created:**` is conventional but not parsed — it is stripped from the rendered output, and `/recent` sorts by the file's modification time instead.
 - **British English:** Use British spelling (e.g., "normalised", "behaviour").
 - **Maths:** Use `$...$` for inline and `$$...$$` for display maths (KaTeX).
-- **Topic Identity:** Topics must match keys in `app/routes.py::TOPIC_COLOURS`.
+- **Topic Identity:** Topics must match keys in the `[topics]` table of `site.toml`.
 - **Do not** add a `**Level:**` field — it is not a recognised metadata field.
 
 ### LaTeX Pitfalls
@@ -165,24 +165,24 @@ Topics (16):
 | `cards/stochastic-processes/` | `Stochastic Processes` |
 | `cards/volatility/` | `Volatility` |
 
-Adding a topic requires a new entry in `TOPIC_COLOURS`; the colour cascades to card tiles, content headings, graph nodes and badges through the CSS custom property `--tc`.
+Adding a topic requires a new entry under `[topics]` in `site.toml`; the colour cascades to card tiles, content headings, graph nodes and badges through the CSS custom property `--tc`.
 
 ### Database and Loading
 - **Card IDs:** Derived from file paths (e.g., `derivatives/black-scholes-equation`).
-- **Loader:** `app/loader.py` performs incremental reloads based on file `st_mtime`.
+- **Loader:** `flash_cards/loader.py` performs incremental reloads based on file `st_mtime`.
 - **Edges:** With `ALLOW_EDGE_EDIT=1`, removing a link is written back to `edges.json`. Adding edges is manual via `edges.json`.
 - **Edge integrity:** Both `source` and `target` must be existing card IDs. Orphaned edges are skipped at load time with only a log warning, so a typo produces a missing link rather than an error — verify IDs when editing `edges.json` by hand, and never commit `edges.json` without the cards it references.
 
 ### Caching and Performance
 Production is static and Caddy handles compression, `Cache-Control` and ETags, so the app has no page cache, caching headers or rate limiting. See `ARCHITECTURE.md` for the full design.
 - **Static assets:** `url_for('static', ...)` adds a content hash (`?v=`), because Caddy caches `/static/*` for a year.
-- **Shared script:** `app/static/base.js` holds the search overlay, theme, wide mode, menu, random card and shortcuts. `base.html` passes it server URLs in an inline `FC_URLS` object, read through `fcUrl(key, fallbackPath)` so a stale cached page still works; never write Jinja into the JS file. Header buttons use `data-action` attributes, not inline `onclick`.
+- **Shared script:** `flash_cards/static/base.js` holds the search overlay, theme, wide mode, menu, random card and shortcuts. `base.html` passes it server URLs in an inline `FC_URLS` object, read through `fcUrl(key, fallbackPath)` so a stale cached page still works; never write Jinja into the JS file. Header buttons use `data-action` attributes, not inline `onclick`.
 - **Templates are dedented:** a Jinja extension strips each template line's indentation at compile time. Never put `<pre>` or `<textarea>` directly in a template, and do not turn on `trim_blocks`.
 - **Database connections:** request connections are read-only outside edit mode.
 - **Tests:** `tests/test_rendering.py` covers all of the above; `tests/test_static_build.py` covers the static build.
 
 ### Frontend
-- **No frontend build step:** All CSS is in `app/static/style.css`. Third-party JS/CSS is loaded from CDNs. (Production is a static render of the Flask pages; see the Static build section.)
+- **No frontend build step:** All CSS is in `flash_cards/static/style.css`. Third-party JS/CSS is loaded from CDNs. (Production is a static render of the Flask pages; see the Static build section.)
 - **Theme:** Dark/Light theme is client-side only (`localStorage`, `data-theme` on `<html>`).
 - **Wide Mode:** Removes `max-width` constraints for full-viewport layouts (`localStorage`, `data-wide` on `<html>`). Toggle via the expand button in the navbar or the `w` keyboard shortcut.
 - **Search:** Fuzzy search is client-side over `/search-data.json`, fetched once and cached by the browser for a day.

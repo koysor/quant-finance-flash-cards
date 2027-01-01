@@ -28,6 +28,11 @@ const CARDS_READY = fetch(fcUrl('searchData', 'search-data.json'))
   .then(r => r.json())
   .then(data => { ALL_CARDS = data; return data; });
 
+/* Where visited cards are recorded.  A site with its own storage prefix defines
+   FC_STORAGE_PREFIX in the page; cached pages and unprefixed sites do not. */
+const VISITED_KEY =
+  (typeof FC_STORAGE_PREFIX === 'undefined' ? '' : FC_STORAGE_PREFIX) + 'visited_cards';
+
 /* ── Theme toggle ── */
 function setTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
@@ -130,7 +135,7 @@ document.addEventListener('click', e => {
 /* ── Random card ── */
 function goRandom() {
   if (!ALL_CARDS.length) return;
-  const visited = new Set(JSON.parse(localStorage.getItem('visited_cards') || '[]'));
+  const visited = new Set(JSON.parse(localStorage.getItem(VISITED_KEY) || '[]'));
   const unvisited = ALL_CARDS.filter(c => !visited.has(c.id));
   const pool = unvisited.length > 0 ? unvisited : ALL_CARDS;
   const card = pool[Math.floor(Math.random() * pool.length)];

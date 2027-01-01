@@ -1,4 +1,4 @@
-"""Static site build (``app/static_site.py``) and the path routes it relies on.
+"""Static site build (``flash_cards/static_site.py``) and the path routes it relies on.
 
 The full build (every page plus the link check) takes about a minute and needs a
 Linux file system (the ``P(A|B)`` tag), so CI runs it as its own step; these tests
@@ -10,9 +10,10 @@ from pathlib import PurePosixPath
 
 import pytest
 
-import app.db as db
-from app.routes import TOPIC_BY_SLUG, topic_slug
-from app.static_site import (
+import flash_cards.db as db
+from conftest import SITE
+from flash_cards.config import topic_slug
+from flash_cards.static_site import (
     MARKER,
     BuildError,
     build,
@@ -53,8 +54,8 @@ def test_topic_slug_round_trips():
     assert topic_slug("Portfolio Theory & Asset Pricing") == (
         "portfolio-theory-asset-pricing"
     )
-    assert len(TOPIC_BY_SLUG) == len(set(TOPIC_BY_SLUG))
-    assert TOPIC_BY_SLUG["derivatives"] == "Derivatives"
+    assert len(SITE.topic_by_slug) == len(SITE.topics)
+    assert SITE.topic_by_slug["derivatives"] == "Derivatives"
 
 
 @pytest.mark.parametrize(

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Study path: {{ steps[-1].name }} — QF Flash Cards{% endblock %}
+{% block title %}Study path: {{ steps[-1].name }} — {{ site.short_name }}{% endblock %}
 
 {% block meta %}
 <meta name="description" content="Prerequisites of {{ steps[-1].name }} in learning order.">
@@ -36,7 +36,7 @@
 <script>
 (function() {
   let visited;
-  try { visited = new Set(JSON.parse(localStorage.getItem('visited_cards') || '[]')); }
+  try { visited = new Set(JSON.parse(localStorage.getItem('{{ site.storage_prefix }}visited_cards') || '[]')); }
   catch (e) { visited = new Set(); }
   const steps = Array.from(document.querySelectorAll('.path-step'));
   steps.forEach(li => { if (visited.has(li.dataset.cardId)) li.classList.add('visited'); });

@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}{{ card['name'] }} — QF Flash Cards{% endblock %}
+{% block title %}{{ card['name'] }} — {{ site.short_name }}{% endblock %}
 
 {% block meta %}
 <meta name="description"        content="{{ card_excerpt }}">
 <meta property="og:type"        content="article">
-<meta property="og:site_name"   content="Quantitative Finance Flash Cards">
-<meta property="og:title"       content="{{ card['name'] }} — QF Flash Cards">
+<meta property="og:site_name"   content="{{ site.name }}">
+<meta property="og:title"       content="{{ card['name'] }} — {{ site.short_name }}">
 <meta property="og:description" content="{{ card_excerpt }}">
 <meta name="twitter:card"       content="summary">
 {% endblock %}
@@ -229,9 +229,9 @@
 /* Mark this card as visited in localStorage */
 (function() {
   const id      = {{ card['id']|tojson }};
-  const visited = new Set(JSON.parse(localStorage.getItem('visited_cards') || '[]'));
+  const visited = new Set(JSON.parse(localStorage.getItem('{{ site.storage_prefix }}visited_cards') || '[]'));
   visited.add(id);
-  localStorage.setItem('visited_cards', JSON.stringify([...visited]));
+  localStorage.setItem('{{ site.storage_prefix }}visited_cards', JSON.stringify([...visited]));
 })();
 
 /* Arrow key navigation between cards in same topic */

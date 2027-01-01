@@ -7,7 +7,7 @@ allowed-tools: Read, Grep, Glob
 Validate the card at the given path (or all cards if no path given). Check each of these strictly:
 
 1. **Structure** — has exactly these sections in order: `# Title`, `**Topic:**`, `**Tags:**`, `---`, `## Definition`, `## Key Formula`, `## Example`, `## Remember`. Note: `**Level:**` is **not** a recognised metadata field — flag if present.
-2. **Topic** — value matches a key in `TOPIC_COLOURS` in `app/routes.py` exactly (case-sensitive)
+2. **Topic** — value matches a topic under `[topics]` in `site.toml` exactly (case-sensitive)
 3. **Tags** — comma-separated, no empty tags
 4. **British English** — flag any American spellings (e.g. "normalized" → "normalised", "color" → "colour", "behavior" → "behaviour", "recognize" → "recognise", "modeling" → "modelling")
 5. **LaTeX** — display maths uses `$$...$$`, inline uses `$...$`, no MathJax or image-based maths. Additionally check for patterns that break KaTeX rendering:

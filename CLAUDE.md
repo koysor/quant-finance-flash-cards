@@ -58,11 +58,13 @@ Flask web application that reads Markdown flash cards from `cards/` and stores t
 - `notation.json` / `key-terms.json` — LaTeX symbol and plain variable meanings for the card sidebar (committed)
 - `graph.db` — derived cache of cards+edges; gitignored; fully regenerable by deleting and restarting
 
-**Startup sequence** (`app/__init__.py` → `create_app()`):
+**Engine and site:** `flash_cards/` is the engine and knows nothing about quantitative finance. Everything specific to this site is in the repo root: `site.toml` (names, URL prefix, browser storage prefix, section headings, topics and colours), `cards/` and the JSON files. The engine is going to become a package that other sites share, so never write a site name, topic or section heading into `flash_cards/`; add a `site.toml` setting (read in `flash_cards/config.py`) instead. `tests/test_second_site.py` builds an unrelated site to check this.
+
+**Startup sequence** (`flash_cards/__init__.py` → `create_app(site_folder)`):
 1. `init_db()` — idempotent DDL (creates `cards` and `edges` tables if absent; `load_edges_from_file()` adds a `meta` table)
 2. Load `notation.json` → `app.config["NOTATION"]` (LaTeX symbol definitions)
 3. Load `key-terms.json` → `app.config["KEY_TERMS"]` (plain variable definitions, e.g. `dW`, `S`)
-4. `load_all_cards(notation_dict, key_terms_dict)` — scans `cards/**/*.md`, skips unchanged files (mtime check), upserts changed ones, removes stale cards whose files no longer exist
+4. `load_all_cards(site, app, notation_dict, key_terms_dict)` — scans `cards/**/*.md`, skips unchanged files (mtime check), upserts changed ones, removes stale cards whose files no longer exist
 5. `load_edges_from_file()` — if `edges.json` changed since the last load (mtime in `meta`), clears the `edges` table and repopulates it; entries naming unknown cards are skipped with a warning
 6. Load `resources.json` → `app.config["RESOURCES"]` (per-card website/video links)
 7. Blueprint registered, context processor attached (topic colours, stats; CSRF token only when `ALLOW_EDGE_EDIT=1`)
@@ -78,21 +80,22 @@ Flask web application that reads Markdown flash cards from `cards/` and stores t
 `cards/derivatives/black-scholes-equation.md` → `derivatives/black-scholes-equation`
 Flask routes use `<path:card_id>` to allow the `/` in URLs.
 
-**Topic colour identity** is the single source of truth in `routes.py::TOPIC_COLOURS`. Adding a new topic requires adding an entry there; the colour cascades to card tiles, card content headings, graph nodes, and badges — all via the CSS custom property `--tc` set inline.
+**Topic colour identity** is the single source of truth in the `[topics]` table of `site.toml`. Adding a new topic requires adding an entry there; the colour cascades to card tiles, card content headings, graph nodes, and badges — all via the CSS custom property `--tc` set inline.
 
-**Context processor** (`app/__init__.py`) injects into every template:
-- `topic_colour(topic)` — returns hex colour from `TOPIC_COLOURS`
+**Context processor** (`flash_cards/__init__.py`) injects into every template:
+- `topic_colour(topic)` — returns the hex colour from `site.toml`
+- `site` — the `Site` settings (`site.name`, `site.short_name`, section headings)
 - `edge_edit_enabled` — true when `ALLOW_EDGE_EDIT=1`; shows the remove-link button
 - `site_stats` — `card_count`, `topic_count`, `edge_count`
 - `csrf_token` — session-based token for POST form protection; created only when `ALLOW_EDGE_EDIT=1`, so normal pages set no cookie
 
-**Caching:** the app has no page cache, HTTP caching headers or rate limiting. Production is static, and Caddy handles compression, `Cache-Control` and ETags. `url_for('static', ...)` adds a content-hash `?v=`, because Caddy caches `/static/*` for a year. The shared page script is `app/static/base.js`; `base.html` passes it server URLs in an inline `FC_URLS` object, so add any new URL it needs there rather than writing Jinja into the JS file, and read it in `base.js` through `fcUrl(key, fallbackPath)` (Caddy ignores `?v=`, so a stale cached page can run a newer `base.js`). Header buttons use `data-action` attributes handled in `base.js`, not inline `onclick`, so an early click cannot throw. Outside edit mode, request database connections are read-only.
+**Caching:** the app has no page cache, HTTP caching headers or rate limiting. Production is static, and Caddy handles compression, `Cache-Control` and ETags. `url_for('static', ...)` adds a content-hash `?v=`, because Caddy caches `/static/*` for a year. The shared page script is `flash_cards/static/base.js`; `base.html` passes it server URLs in an inline `FC_URLS` object, so add any new URL it needs there rather than writing Jinja into the JS file, and read it in `base.js` through `fcUrl(key, fallbackPath)` (Caddy ignores `?v=`, so a stale cached page can run a newer `base.js`). Header buttons use `data-action` attributes handled in `base.js`, not inline `onclick`, so an early click cannot throw. Outside edit mode, request database connections are read-only.
 
-**Templates are dedented:** a Jinja extension in `app/__init__.py` strips each template line's leading indentation at compile time (a third of the large pages was indentation). Never put whitespace-sensitive markup (`<pre>`, `<textarea>`) directly in a template, and do not turn on `trim_blocks`: with dedent it can join tokens across a line break. Card HTML inserted through variables is not affected.
+**Templates are dedented:** a Jinja extension in `flash_cards/__init__.py` strips each template line's leading indentation at compile time (a third of the large pages was indentation). Never put whitespace-sensitive markup (`<pre>`, `<textarea>`) directly in a template, and do not turn on `trim_blocks`: with dedent it can join tokens across a line break. Card HTML inserted through variables is not affected.
 
 **Frontend:** no build step. KaTeX (maths) and vis.js (graph) loaded from CDN. Theme (dark/light) and wide mode in `localStorage`, applied via `data-theme` / `data-wide` on `<html>` before paint. Visited cards tracked client-side in `localStorage`.
 
-**Static build:** `uv run python scripts/build_static.py --prefix /flashcards --out dist` renders every page to files (`app/static_site.py`) and fails if a page links to a file it did not write. It needs Linux (tags such as `P(A|B)` are not valid Windows file names), so run it in WSL or leave it to CI. Query strings cannot select a file, so templates link to path routes (`/topic/<slug>`, `/quiz/<slug>`), and with `STATIC_BUILD` set in the app config the pages carry small scripts that stand in for the server: old `?tag=`/`?topic=` links, `/recent?start=&end=`, `/random`, `/barbie` and the `/card/<slug>` lookup on the 404 page. Every new page must be reachable from `page_urls()` in `app/static_site.py`, and must not depend on a query string.
+**Static build:** `uv run python scripts/build_static.py --prefix /flashcards --out dist` renders every page to files (`flash_cards/static_site.py`) and fails if a page links to a file it did not write. It needs Linux (tags such as `P(A|B)` are not valid Windows file names), so run it in WSL or leave it to CI. Query strings cannot select a file, so templates link to path routes (`/topic/<slug>`, `/quiz/<slug>`), and with `STATIC_BUILD` set in the app config the pages carry small scripts that stand in for the server: old `?tag=`/`?topic=` links, `/recent?start=&end=`, `/random`, `/barbie` and the `/card/<slug>` lookup on the 404 page. Every new page must be reachable from `page_urls()` in `flash_cards/static_site.py`, and must not depend on a query string.
 
 **Deployment:** production is the static build, not a running app. On a push to `main`, CI renders the site, copies it to a shared AWS EC2 instance as `~/flashcards-site/releases/<sha>`, and repoints the `current` symlink. Caddy (quant-finance repo) serves it at `/flashcards/` with `file_server`. Build templates' URLs with `url_for` (never root-relative strings) so the prefix works. See `.github/workflows/DEPLOY-EC2.md` for the workflow, the Caddy configuration and rollback.
 
@@ -122,7 +125,7 @@ Each card is a single `.md` file in `cards/<topic>/`. The loader uses regex (not
 ```markdown
 # Concept Name
 
-**Topic:** <must match a key in TOPIC_COLOURS exactly>
+**Topic:** <must match a topic in site.toml exactly>
 **Tags:** tag1, tag2, tag3
 **Created:** YYYY-MM-DD   (optional; drives /recent, falls back to file mtime)
 **Author:** <model name or "Unknown">

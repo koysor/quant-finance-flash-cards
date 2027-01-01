@@ -1,5 +1,14 @@
 import os
 
+from flask import current_app
+
+from flash_cards.config import Site
+
+
+def current_site() -> Site:
+    """The settings of the site the current app serves."""
+    return current_app.config["SITE"]
+
 
 def edge_edit_enabled() -> bool:
     """

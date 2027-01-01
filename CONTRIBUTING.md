@@ -54,7 +54,7 @@ Every card needs the title, the metadata fields and all four sections, in this e
 
 The loader requires `# Title`, `**Topic:**` and `**Tags:**`. `**Created:**` and `**Author:**` are optional to the loader, but include both on new cards. Do not add a `**Level:**` field; it is not a recognised field.
 
-**`**Topic:**`** must exactly match one of the keys in `TOPIC_COLOURS` in `app/routes.py`:
+**`**Topic:**`** must exactly match one of the topics under `[topics]` in `site.toml`:
 
 | Value | Colour | Directory |
 |---|---|---|
@@ -75,7 +75,7 @@ The loader requires `# Title`, `**Topic:**` and `**Tags:**`. `**Created:**` and 
 | `Stochastic Processes` | indigo | `cards/stochastic-processes/` |
 | `Volatility` | fuchsia | `cards/volatility/` |
 
-A topic that is not in `TOPIC_COLOURS` (a typo, say) stops the app at startup with `ValueError: Unknown topic`. To add a genuinely new topic, see [Adding a new topic](#adding-a-new-topic).
+A topic that is not in `site.toml` (a typo, say) stops the app at startup with `ValueError: Unknown topic`. To add a genuinely new topic, see [Adding a new topic](#adding-a-new-topic).
 
 **`**Tags:**`** is a comma-separated list of tags, e.g. `options, Greeks, delta, gamma`. Each tag gets a `/tag/<tag>` page and appears in the tag strip on the index page.
 
@@ -130,9 +130,9 @@ With `ALLOW_EDGE_EDIT=1` set, edges can also be removed at runtime from the card
 
 ## Adding a new topic
 
-1. Add an entry to `TOPIC_COLOURS` in `app/routes.py` first (cards with an unknown topic stop startup):
-   ```python
-   "New Topic": "#hexcolour",
+1. Add an entry under `[topics]` in `site.toml` first (cards with an unknown topic stop startup):
+   ```toml
+   "New Topic" = "#hexcolour"
    ```
 2. Create the directory: `cards/<new-topic>/`
 3. Add at least one card

@@ -32,10 +32,19 @@ from typing import Any
 
 from flask import g
 
-from app.extensions import edge_edit_enabled
+from flash_cards.extensions import edge_edit_enabled
 
-DB_PATH = Path(__file__).parent.parent / "graph.db"
-EDGES_PATH = Path(__file__).parent.parent / "edges.json"
+# Set by configure(); create_app() points them at the site folder.  They are
+# module globals, so one process serves or builds one site at a time.
+DB_PATH: Path
+EDGES_PATH: Path
+
+
+def configure(db_path: Path, edges_path: Path) -> None:
+    """Use this database cache and this ``edges.json``."""
+    global DB_PATH, EDGES_PATH
+    DB_PATH, EDGES_PATH = db_path, edges_path
+
 
 DDL = """
 CREATE TABLE IF NOT EXISTS cards (

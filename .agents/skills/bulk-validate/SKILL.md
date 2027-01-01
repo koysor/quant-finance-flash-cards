@@ -17,7 +17,7 @@ If a topic is given (e.g. `financial-maths`), glob `cards/<topic>/*.md`. Otherwi
 For each card, run these checks:
 
 1. **Structure** — has `# Title`, `**Topic:**`, `**Tags:**`, `**Created:**`, `**Author:**`, `---`, `## Definition`, `## Key Formula`, `## Example`, `## Remember` in the correct order. Note: `**Level:**` is not a recognised field — flag if present.
-2. **Topic** — value exactly matches a key in `TOPIC_COLOURS` in `app/routes.py`
+2. **Topic** — value exactly matches a topic under `[topics]` in `site.toml`
 3. **Tags** — comma-separated, 3–6 tags, all lowercase, no empty tags
 4. **British English** — flag American spellings: normalized/normalised, color/colour, behavior/behaviour, recognize/recognise, modeling/modelling, center/centre, analyze/analyse
 5. **LaTeX** — display maths uses `$$...$$`, inline uses `$...$`; flag `\(...\)`, `\[...\]`, or image-based maths

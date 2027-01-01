@@ -1,7 +1,10 @@
 """Test suite for card parsing, math protection, and loading logic."""
 
+from dataclasses import replace
+
 import pytest
-from app.loader import _protect_math, _parse_card
+from conftest import SITE
+from flash_cards.loader import _protect_math, _parse_card
 
 
 def test_protect_math_basic():
@@ -37,18 +40,12 @@ Testing.
     card_file = topic_dir / "test-card.md"
     card_file.write_text(card_content, encoding="utf-8")
 
-    import app.loader
-
-    original_cards_dir = app.loader.CARDS_DIR
-    app.loader.CARDS_DIR = cards_dir
-    try:
-        card = _parse_card(card_file)
-        assert card["id"] == "calculus/test-card"
-        assert card["name"] == "Test Card"
-        assert card["topic"] == "Calculus"
-        assert card["tags"] == "test,math"
-    finally:
-        app.loader.CARDS_DIR = original_cards_dir
+    site = replace(SITE, root=tmp_path)
+    card = _parse_card(card_file, site)
+    assert card["id"] == "calculus/test-card"
+    assert card["name"] == "Test Card"
+    assert card["topic"] == "Calculus"
+    assert card["tags"] == "test,math"
 
 
 def test_parse_card_missing_topic(tmp_path):
@@ -67,15 +64,9 @@ Testing.
     card_file = topic_dir / "bad-card.md"
     card_file.write_text(card_content, encoding="utf-8")
 
-    import app.loader
-
-    original_cards_dir = app.loader.CARDS_DIR
-    app.loader.CARDS_DIR = cards_dir
-    try:
-        with pytest.raises(ValueError, match=r"Missing '\*\*Topic:\*\*'"):
-            _parse_card(card_file)
-    finally:
-        app.loader.CARDS_DIR = original_cards_dir
+    site = replace(SITE, root=tmp_path)
+    with pytest.raises(ValueError, match=r"Missing '\*\*Topic:\*\*'"):
+        _parse_card(card_file, site)
 
 
 def test_parse_card_missing_tags(tmp_path):
@@ -94,12 +85,6 @@ Testing.
     card_file = topic_dir / "bad-card.md"
     card_file.write_text(card_content, encoding="utf-8")
 
-    import app.loader
-
-    original_cards_dir = app.loader.CARDS_DIR
-    app.loader.CARDS_DIR = cards_dir
-    try:
-        with pytest.raises(ValueError, match=r"Missing '\*\*Tags:\*\*'"):
-            _parse_card(card_file)
-    finally:
-        app.loader.CARDS_DIR = original_cards_dir
+    site = replace(SITE, root=tmp_path)
+    with pytest.raises(ValueError, match=r"Missing '\*\*Tags:\*\*'"):
+        _parse_card(card_file, site)
