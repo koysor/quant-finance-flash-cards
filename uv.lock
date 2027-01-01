@@ -161,8 +161,8 @@ wheels = [
 
 [[package]]
 name = "flash-cards"
-version = "1.3.1"
-source = { git = "https://github.com/koysor/flash-cards?tag=v1.3.1#126d5a81b3e47efa1e47c67b60f2811a05e652c2" }
+version = "1.4.0"
+source = { git = "https://github.com/koysor/flash-cards?tag=v1.4.0#1ac5446a46597bec55bd074c3ce02b814615c23a" }
 dependencies = [
     { name = "aiohttp" },
     { name = "flask" },
@@ -596,7 +596,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "flash-cards", git = "https://github.com/koysor/flash-cards?tag=v1.3.1" }]
+requires-dist = [{ name = "flash-cards", git = "https://github.com/koysor/flash-cards?tag=v1.4.0" }]
 
 [package.metadata.requires-dev]
 dev = [
