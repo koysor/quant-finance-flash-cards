@@ -7,6 +7,10 @@ short_name = "QF Flash Cards"
 description = "Bite-sized revision flash cards for Quantitative Finance exams and interviews, designed for accessibility and clarity."
 card_description = "Bite-sized revision flash card for Quantitative Finance."
 url_prefix = "/flashcards"
+# Where the site is published; pages get canonical links and a sitemap.
+base_url = "https://koysor.duckdns.org"
+# The picture shown when a page is shared, from assets/.
+share_image = "share.png"
 # Empty, so that readers keep the progress already saved in their browsers.
 storage_prefix = ""
 # Named to the servers that "flash-cards check-urls" visits.
@@ -37,3 +41,22 @@ formula = "Key Formula"
 "Statistics" = "#06b6d4"                        # cyan
 "Stochastic Processes" = "#6366f1"              # indigo
 "Volatility" = "#d946ef"                        # fuchsia
+
+# Shown at the top of each topic's page and used as its search description.
+[topic_intros]
+"Banking Regulation" = "Basel capital and liquidity rules, the FRTB, interest rate risk in the banking book, counterparty valuation adjustments, margin and central clearing."
+"Calculus" = "The calculus behind quantitative finance: differentiation and integration, differential equations, numerical methods, series and complex numbers."
+"Computational Finance" = "Numerical pricing and research methods: finite differences, Monte Carlo, Fourier techniques, backtesting and financial data in Python."
+"Derivatives" = "Options and other derivatives: Black-Scholes and binomial pricing, the Greeks, exotic payoffs, option strategies and no-arbitrage relationships."
+"Financial Mathematics" = "Returns, compounding, day counts, asset and liability management, market microstructure and the instruments and strategies used in markets."
+"Fixed Income" = "Bonds, yield curves and interest rate derivatives, from duration and convexity to short rate models, the HJM framework and the LIBOR market model."
+"Linear Algebra" = "Vectors and matrices for finance and machine learning: elimination, rank, eigenvalues, decompositions, positive definite matrices and matrix calculus."
+"Machine Learning" = "Machine learning for finance: supervised and unsupervised methods, neural networks, language models and reinforcement learning."
+"Mathematical Notation" = "How to read the symbols used in quantitative finance, from sums, sets and limits to probability, filtrations and stochastic integrals."
+"Portfolio Theory & Asset Pricing" = "Building and judging portfolios: mean-variance theory, CAPM, factor models, risk parity, Black-Litterman and performance ratios."
+"Probability" = "Random variables, distributions, expectation, dependence, copulas and extreme values, the probability that pricing and risk models rest on."
+"Risk" = "Measuring and managing market, credit, liquidity and model risk: Value at Risk, expected shortfall, stress testing and counterparty exposure."
+"Short Selling" = "How short selling works: borrowing stock, fees, margin, short interest, short squeezes and the rules that apply."
+"Statistics" = "Estimation, hypothesis testing, regression, time series and volatility modelling, Bayesian methods and the pitfalls of backtesting."
+"Stochastic Processes" = "Brownian motion, Itô calculus, stochastic differential equations, jump processes and change of measure, with their use in pricing."
+"Volatility" = "Implied, local and stochastic volatility, the smile and surface, models such as Heston and SABR, and volatility trading."

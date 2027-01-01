@@ -38,7 +38,7 @@ jobs:
   # repo) serves at /flashcards/.  Keep the tag the same as in pyproject.toml.
   site:
     needs: test
-    uses: koysor/flash-cards/.github/workflows/deploy-site.yml@v1.3.1
+    uses: koysor/flash-cards/.github/workflows/deploy-site.yml@v1.4.0
     with:
       name: quant-finance
       remote_dir: flashcards-site
