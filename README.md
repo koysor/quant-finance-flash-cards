@@ -76,7 +76,7 @@ uv run flash-cards build     # into dist/
 - **Notation & Key Terms sidebar** — every card shows the LaTeX symbols and plain-text equation variables used, drawn from `notation.json` and `key-terms.json`
 - **Concept links** — directed relationships between cards with plain-English descriptions, stored in `edges.json`
 - **Formula sheet** — all Key Formula sections aggregated on a single `/formulas` page
-- **Quiz** — `/quiz/<topic>` shows each card's name, reveals its definition and key formula on demand, and remembers which you marked known
+- **Quiz** — `/quiz/<topic>` shows each card's definition with the name blanked out for you to name (or asks the card's question, if it has one), reveals the answer on demand, and remembers which you marked known
 - **Study path** — `/path/<card>` lists a card's nearest prerequisites in learning order
 - **Recent cards** — `/recent` lists cards newest first, grouped by date (`?start=` / `?end=` to narrow it; `recent.json` on the live site)
 - **Learning resources** — curated website and video links per card, stored in `resources.json`
