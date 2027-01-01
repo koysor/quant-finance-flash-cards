@@ -1,0 +1,35 @@
+# Settings the flash card engine (flash_cards/) reads for this site.
+
+# Permanent short name of the site.
+id = "quant-finance"
+name = "Quantitative Finance Flash Cards"
+short_name = "QF Flash Cards"
+description = "Bite-sized revision flash cards for Quantitative Finance exams and interviews, designed for accessibility and clarity."
+card_description = "Bite-sized revision flash card for Quantitative Finance."
+url_prefix = "/flashcards"
+# Empty, so that readers keep the progress already saved in their browsers.
+storage_prefix = ""
+
+[sections]
+required = ["Definition", "Key Formula", "Example", "Remember"]
+summary = "Definition"
+formula = "Key Formula"
+
+# Topic name (as written in a card's **Topic:** field) = colour.
+[topics]
+"Banking Regulation" = "#a855f7"                # purple
+"Calculus" = "#f59e0b"                          # amber
+"Computational Finance" = "#84cc16"             # lime
+"Derivatives" = "#3b82f6"                       # blue
+"Financial Mathematics" = "#10b981"             # emerald
+"Fixed Income" = "#0d9488"                      # teal-dark
+"Linear Algebra" = "#8b5cf6"                    # violet
+"Machine Learning" = "#22c55e"                  # green
+"Mathematical Notation" = "#f97316"             # orange
+"Portfolio Theory & Asset Pricing" = "#14b8a6"  # teal
+"Probability" = "#f43f5e"                       # rose
+"Risk" = "#ef4444"                              # red
+"Short Selling" = "#ec4899"                     # pink
+"Statistics" = "#06b6d4"                        # cyan
+"Stochastic Processes" = "#6366f1"              # indigo
+"Volatility" = "#d946ef"                        # fuchsia

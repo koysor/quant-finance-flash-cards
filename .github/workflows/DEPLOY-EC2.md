@@ -31,10 +31,10 @@ Runs on the same branch are queued, never run in parallel (`concurrency`), so tw
 
 ### static-build
 
-Runs `scripts/build_static.py --prefix /flashcards --out dist` (logic in `app/static_site.py`) and uploads `dist` as a tarball artifact. The build:
+Runs `scripts/build_static.py --prefix /flashcards --out dist` (logic in `flash_cards/static_site.py`) and uploads `dist` as a tarball artifact. The build:
 
 - requests every page through the Flask test client with `X-Forwarded-Prefix: /flashcards`, so `url_for` puts the prefix on every link;
-- writes `/a/b` as `a/b.html`, `/` as `index.html`, plus `404.html`, `recent.json`, `search-data.json` and a copy of `app/static/`;
+- writes `/a/b` as `a/b.html`, `/` as `index.html`, plus `404.html`, `recent.json`, `search-data.json` and a copy of `flash_cards/static/`;
 - fails if a page does not return 200, or if any page links to a file it did not write.
 
 It takes about a minute and produces about 7,450 pages (about 220 MB, a 22 MB tarball). It has to run on Linux, because tags such as `P(A|B)` are not valid Windows file names. Locally, use WSL.

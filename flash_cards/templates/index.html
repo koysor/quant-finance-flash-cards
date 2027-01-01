@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Cards — Quantitative Finance Flash Cards{% endblock %}
+{% block title %}Cards — {{ site.name }}{% endblock %}
 
 {% block head_extra %}
 {% set topic_endpoint = 'main.topic_page' %}
@@ -100,7 +100,7 @@
 <script>
 /* ── Visited card tracking ── */
 (function() {
-  const visited = new Set(JSON.parse(localStorage.getItem('visited_cards') || '[]'));
+  const visited = new Set(JSON.parse(localStorage.getItem('{{ site.storage_prefix }}visited_cards') || '[]'));
   const total   = {{ site_stats.card_count }};
 
   document.querySelectorAll('.card-tile[data-card-id]').forEach(tile => {

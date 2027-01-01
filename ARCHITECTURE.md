@@ -31,13 +31,13 @@ cards/derivatives/black-scholes-equation.md
 
 Card ID: `derivatives/black-scholes-equation` (strip `cards/` prefix and `.md` suffix).
 
-### 2. Loader — `app/loader.py`
+### 2. Loader — `flash_cards/loader.py`
 
 Runs once at startup. Scans `cards/**/*.md` with `Path.rglob`, skips any file whose `st_mtime` matches what is stored in the database (incremental reload), and parses changed files with regex:
 
 ```
 TITLE_RE    ^#\s+(.+)$
-TOPIC_RE    ^\*\*Topic:\*\*\s*(.+)$                        required; must be a TOPIC_COLOURS key
+TOPIC_RE    ^\*\*Topic:\*\*\s*(.+)$                        required; must be a topic in site.toml
 TAGS_RE     ^\*\*Tags:\*\*\s*(.+)$                         required
 CREATED_RE  ^\*\*Created:\*\*\s*(\d{4}-\d{2}-\d{2})\s*$    optional; falls back to the file mtime
 AUTHOR_RE   ^\*\*Author:\*\*\s*(.+)$                       optional; "Unknown" when missing
@@ -45,7 +45,7 @@ AUTHOR_RE   ^\*\*Author:\*\*\s*(.+)$                       optional; "Unknown" w
 
 `markdown-it-py` renders the full Markdown body to HTML (leaving `$...$` and `$$...$$` delimiters intact for client-side KaTeX). The loader also records which `notation.json` symbols and `key-terms.json` variables each card's maths uses. A `ValueError` on a malformed card or an unknown topic is intentionally not caught — it aborts startup so broken cards are never silently ignored.
 
-### 3. Database — `app/db.py` + `graph.db`
+### 3. Database — `flash_cards/db.py` + `graph.db`
 
 SQLite with three tables:
 
@@ -79,28 +79,29 @@ meta
 
 Functions get their connection from `get_db()`. Inside a request it is one connection per request, stored on `g` and closed at teardown. It is read-only (`mode=ro`, no PRAGMAs) unless edge editing is on, since nothing else writes after startup. During the startup load every call shares one `bulk_connection()` transaction, which takes precedence even if another app's request context is active. There is no connection pool: opening a read-only connection costs under 1 ms. Foreign keys only matter for writes, so `PRAGMA foreign_keys = ON` is set on writable connections only.
 
-### 4. Application factory — `app/__init__.py`
+### 4. Application factory — `flash_cards/__init__.py`
 
-`create_app()` wires everything together:
+`create_app(site_folder)` wires everything together. `flash_cards/` is a site-independent engine: `config.py` reads the folder's `site.toml` into a `Site`, which supplies the names, section headings, topics and file locations.
 
 ```python
+site = load_site(site_folder)  # site.toml → app.config["SITE"]
 init_db()  # idempotent DDL — safe to call every restart
 # load notation.json  → app.config["NOTATION"]   (LaTeX symbol definitions)
 # load key-terms.json → app.config["KEY_TERMS"]  (plain variable definitions)
 load_all_cards(
-    notation_dict, key_terms_dict
+    site, notation_dict, key_terms_dict
 )  # mtime-checked upserts + stale card removal
 load_edges_from_file()  # if edges.json changed: clear edges table, repopulate
 # load resources.json → app.config["RESOURCES"]  (per-card website/video links)
 app.register_blueprint(bp)
-# context_processor → injects topic_colour(), topic_slug(), TOPIC_COLOURS, site_stats,
+# context_processor → injects topic_colour(), topic_slug(), TOPIC_COLOURS, site, site_stats,
 #                     csrf_token, edge_edit_enabled, static_build
 # url_defaults      → ?v= content hash on static URLs
 ```
 
 The context processor runs on every page render; `get_site_stats()` is memoised in a module-level dict, so it costs one SQLite query per process. The CSRF token is only created in edge-edit mode, so ordinary pages never touch the session or set a cookie.
 
-### 5. Routes — `app/routes.py`
+### 5. Routes — `flash_cards/routes.py`
 
 Single Flask Blueprint `main`. The remove-link mutation route is POST-only and redirects back to the card detail page (Post/Redirect/Get pattern).
 
@@ -124,14 +125,14 @@ GET  /barbie                    barbie_theme() — sets the theme cookie (easter
 
 `<path:...>` is Flask's path converter, which allows `/` within the parameter. Card IDs need it because they contain a topic segment (e.g. `derivatives/black-scholes-equation`). Tags need it too, because some contain a slash (`30/360`, `dy/dx`).
 
-Topic slugs come from `topic_slug()` (`Portfolio Theory & Asset Pricing` → `portfolio-theory-asset-pricing`), and `TOPIC_BY_SLUG` maps them back. Templates link to the path routes rather than `?topic=`, because the static build cannot store a page per query string. With `STATIC_BUILD` set, `/random` and `/barbie` render pages that do their work in the browser instead of redirecting.
+Topic slugs come from `topic_slug()` (`Portfolio Theory & Asset Pricing` → `portfolio-theory-asset-pricing`), and `Site.topic_by_slug` maps them back. Templates link to the path routes rather than `?topic=`, because the static build cannot store a page per query string. With `STATIC_BUILD` set, `/random` and `/barbie` render pages that do their work in the browser instead of redirecting.
 
-`TOPIC_COLOURS` (dict, top of `routes.py`) is the single source of truth for all topic colour identity. It flows into:
+The `[topics]` table of `site.toml` is the single source of truth for all topic colour identity. It flows into:
 - graph node colours (server-side JSON)
 - `--tc` CSS custom property (set inline on card tiles, card content panel, badge)
 - context processor → `topic_colour()` callable available in every template
 
-### 6. Templates — `app/templates/`
+### 6. Templates — `flash_cards/templates/`
 
 ```
 base.html         Shared layout: fonts, KaTeX CDN, scroll bar, search overlay,
@@ -154,7 +155,7 @@ _legacy_query.html Static-build script sending old ?tag= / ?topic= URLs to the p
 
 The Spotlight-style search overlay fetches all card metadata once from `/search-data.json` and then searches entirely client-side.
 
-### 7. Frontend — `app/static/`
+### 7. Frontend — `flash_cards/static/`
 
 ```
 style.css     ~1650 lines — design tokens as CSS custom properties, dark/light/barbie themes
@@ -183,7 +184,7 @@ No frontend build step. All third-party JS/CSS is CDN:
 
 **HTML pre-rendered at load time, not per request.** `html_content` is stored in the database so each request is a simple SQL query + template render. KaTeX maths rendering happens in the browser, so the server does no maths rendering at all.
 
-**Production is a static build of the same app.** Rather than a second renderer, `app/static_site.py` drives the Flask app through its test client. Local and live pages therefore come from the same templates and views. The few things that need a server (query strings, redirects, cookies) get small browser-side stand-ins in the static build.
+**Production is a static build of the same app.** Rather than a second renderer, `flash_cards/static_site.py` drives the Flask app through its test client. Local and live pages therefore come from the same templates and views. The few things that need a server (query strings, redirects, cookies) get small browser-side stand-ins in the static build.
 
 **Visited card state is client-only.** Stored in `localStorage` — no server sessions, no user accounts. Clearing browser storage resets progress.
 
@@ -219,7 +220,7 @@ Nothing changes at runtime (outside edge-edit mode), so every page is a pure fun
 What the app still does for the pages it renders:
 
 - **Static asset URLs carry a content hash.** `url_for('static', ...)` appends `?v=<hash>` (`version_static_urls` in `create_app()`). Caddy caches `/static/*` for a year, and a changed file gets a new URL.
-- **Shared JavaScript is one file.** The search overlay, theme and wide-mode toggles, mobile menu, random card and keyboard shortcuts live in `app/static/base.js`. It is a plain script loaded at the end of `<body>`, so its top-level names (including `CARDS_READY`, the promise for the card index) are globals for page scripts. Header buttons carry `data-action` attributes that `base.js` handles with one delegated listener, so a click before the script loads does nothing instead of throwing. `base.html` passes it the server URLs it needs in a small inline `FC_URLS` object, and `base.js` reads each through `fcUrl(key, fallbackPath)`: Caddy serves `/static/*` as immutable and ignores `?v=`, so a page cached from an older deploy can run a newer `base.js`, and the fallback (relative to the script's own URL) keeps a key that page lacks working. Kept inline, the script added about 8.6 KB to each of the ~7,450 static pages.
+- **Shared JavaScript is one file.** The search overlay, theme and wide-mode toggles, mobile menu, random card and keyboard shortcuts live in `flash_cards/static/base.js`. It is a plain script loaded at the end of `<body>`, so its top-level names (including `CARDS_READY`, the promise for the card index) are globals for page scripts. Header buttons carry `data-action` attributes that `base.js` handles with one delegated listener, so a click before the script loads does nothing instead of throwing. `base.html` passes it the server URLs it needs in a small inline `FC_URLS` object, and `base.js` reads each through `fcUrl(key, fallbackPath)`: Caddy serves `/static/*` as immutable and ignores `?v=`, so a page cached from an older deploy can run a newer `base.js`, and the fallback (relative to the script's own URL) keeps a key that page lacks working. Kept inline, the script added about 8.6 KB to each of the ~7,450 static pages.
 - **Templates are dedented.** A Jinja extension strips every template line's indentation at compile time. It cut the index from 2.0 MB to 1.3 MB with identical rendering.
 - **Request connections to SQLite are read-only** and skip the PRAGMAs (edit mode keeps a writable one).
 - **No cookies.** The CSRF token is only created in edge-edit mode, so ordinary pages never touch the session.
@@ -228,7 +229,7 @@ Render times with the Flask test client: `/` about 110 ms, `/card/<id>` about 20
 
 ## Deployment
 
-Production is static. `scripts/build_static.py` (logic in `app/static_site.py`) requests every page through the Flask test client with `X-Forwarded-Prefix: /flashcards` and writes each response to a file: `/a/b` becomes `a/b.html`, plus `404.html`, the JSON files and `static/`. That's about 7,450 pages. The build fails if any page links to a file it did not write. `create_app()` wraps the app in `ProxyFix`, which turns the header into `SCRIPT_NAME`, so every `url_for` link carries the prefix. Templates must build URLs with `url_for`, never root-relative strings.
+Production is static. `scripts/build_static.py` (logic in `flash_cards/static_site.py`) requests every page through the Flask test client with `X-Forwarded-Prefix: /flashcards` and writes each response to a file: `/a/b` becomes `a/b.html`, plus `404.html`, the JSON files and `static/`. That's about 7,450 pages. The build fails if any page links to a file it did not write. `create_app()` wraps the app in `ProxyFix`, which turns the header into `SCRIPT_NAME`, so every `url_for` link carries the prefix. Templates must build URLs with `url_for`, never root-relative strings.
 
 A query string cannot select a file, so templates link to path routes (`/topic/<slug>`, `/quiz/<slug>`, `/tag/<path:tag>`). With `STATIC_BUILD` set in the app config, pages carry small scripts that do the server's remaining jobs in the browser:
 
@@ -243,7 +244,7 @@ CI copies the files to the shared EC2 instance as `~/flashcards-site/releases/<s
 
 **New card:** create `cards/<topic>/<slug>.md`, restart the server. No other changes needed if the topic already exists; the static build picks it up automatically.
 
-**New topic:** add an entry to `TOPIC_COLOURS` in `app/routes.py` first (an unknown topic aborts startup), then create the directory and its cards, and restart. The colour cascades automatically to all UI elements, and the topic gets `/topic/<slug>` and `/quiz/<slug>` pages.
+**New topic:** add an entry under `[topics]` in `site.toml` first (an unknown topic aborts startup), then create the directory and its cards, and restart. The colour cascades automatically to all UI elements, and the topic gets `/topic/<slug>` and `/quiz/<slug>` pages.
 
 **New edge:** add an entry to `edges.json` and restart the server. Each entry has `source`, `target`, `label`, and `description` fields. With `ALLOW_EDGE_EDIT=1`, the remove-link form on the card detail page can delete edges at runtime (and writes the change back to `edges.json`).
 
@@ -253,4 +254,4 @@ CI copies the files to the shared EC2 instance as `~/flashcards-site/releases/<s
 
 **New key term:** add an entry to `key-terms.json` mapping a plain variable name (e.g. `dW`) to `{symbol, meaning}`. It will appear in the sidebar of every card whose LaTeX math blocks contain that variable.
 
-**New route:** add a handler to `app/routes.py` and a template to `app/templates/`. The context processor variables (`topic_colour`, `topic_slug`, `site_stats`, `static_build`) are available in all templates automatically. For the page to exist in production, add its URLs to `page_urls()` in `app/static_site.py`, and don't make its content depend on a query string. The build's link check fails if a page links to a URL it did not render.
+**New route:** add a handler to `flash_cards/routes.py` and a template to `flash_cards/templates/`. The context processor variables (`topic_colour`, `topic_slug`, `site_stats`, `static_build`) are available in all templates automatically. For the page to exist in production, add its URLs to `page_urls()` in `flash_cards/static_site.py`, and don't make its content depend on a query string. The build's link check fails if a page links to a URL it did not render.

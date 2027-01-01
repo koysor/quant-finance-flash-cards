@@ -31,12 +31,12 @@ directory), the route extracts the slug (final path segment) and searches for it
 across all topics.  One match → 301 permanent redirect.  Multiple matches → 300
 response with a disambiguation page so the user can pick the correct card.
 
-Topic colours
+Site settings
 -------------
-``TOPIC_COLOURS`` is the single source of truth mapping topic names to hex colour
-strings.  Adding a new topic requires adding an entry here; the colour cascades
-automatically to card tiles, graph nodes, topic badges, and sidebar dots through
-the CSS custom property ``--tc`` set inline on elements.
+Names, topics, colours and section headings come from the site's ``site.toml``
+(see ``flash_cards/config.py``) through ``current_site()``.  A topic's colour
+cascades to card tiles, graph nodes, topic badges and sidebar dots through the
+CSS custom property ``--tc`` set inline on elements.
 """
 
 import json
@@ -56,8 +56,8 @@ from flask import (
 )
 from flask.typing import ResponseReturnValue
 
-from app.extensions import edge_edit_enabled
-from app.db import (
+from flash_cards.extensions import current_site, edge_edit_enabled
+from flash_cards.db import (
     delete_edge,
     find_cards_by_slug,
     get_all_cards,
@@ -75,37 +75,6 @@ from app.db import (
 
 bp = Blueprint("main", __name__)
 
-# Topic name → hex colour.  Must be kept in sync with the card ``**Topic:**`` fields.
-# The colour is injected into every template via the context processor in __init__.py.
-TOPIC_COLOURS: dict[str, str] = {
-    "Banking Regulation": "#a855f7",  # purple
-    "Calculus": "#f59e0b",  # amber
-    "Computational Finance": "#84cc16",  # lime
-    "Derivatives": "#3b82f6",  # blue
-    "Financial Mathematics": "#10b981",  # emerald
-    "Fixed Income": "#0d9488",  # teal-dark
-    "Linear Algebra": "#8b5cf6",  # violet
-    "Machine Learning": "#22c55e",  # green
-    "Mathematical Notation": "#f97316",  # orange
-    "Portfolio Theory & Asset Pricing": "#14b8a6",  # teal
-    "Probability": "#f43f5e",  # rose
-    "Risk": "#ef4444",  # red
-    "Short Selling": "#ec4899",  # pink
-    "Statistics": "#06b6d4",  # cyan
-    "Stochastic Processes": "#6366f1",  # indigo
-    "Volatility": "#d946ef",  # fuchsia
-}
-_DEFAULT_COLOUR = "#4f9ef8"
-
-
-def topic_slug(topic: str) -> str:
-    """URL slug for a topic name: ``Portfolio Theory & Asset Pricing`` → ``portfolio-theory-asset-pricing``."""
-    return re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")
-
-
-#: Slug → topic name, for the ``/topic/<slug>`` and ``/quiz/<slug>`` routes.
-TOPIC_BY_SLUG: dict[str, str] = {topic_slug(t): t for t in TOPIC_COLOURS}
-
 
 def static_build() -> bool:
     """True while ``scripts/build_static.py`` is rendering the site to files."""
@@ -114,40 +83,29 @@ def static_build() -> bool:
 
 def _topic_colour(topic: str) -> str:
     """Return the hex colour for *topic*, falling back to a neutral blue if unknown."""
-    return TOPIC_COLOURS.get(topic, _DEFAULT_COLOUR)
+    return current_site().topic_colour(topic)
 
 
 def _card_excerpt(html_content: str) -> str:
     """
-    Extract a plain-text excerpt from a card's Definition section.
+    Extract a plain-text excerpt from a card's summary section.
 
-    Finds the block of HTML immediately after the ``## Definition`` heading
-    (up to the next ``<h2>``), strips all tags, collapses whitespace, and
-    truncates to 157 characters.  Capturing the full block (rather than only
-    the first ``<p>``) handles Definition sections that open with a list or
-    table rather than a paragraph.
+    Finds the block of HTML immediately after the summary heading (up to the
+    next ``<h2>``), strips all tags, collapses whitespace, and truncates to 157
+    characters.  Capturing the full block (rather than only the first ``<p>``)
+    handles sections that open with a list or table rather than a paragraph.
 
     Used for ``<meta name="description">`` and Open Graph tags.
-    Returns a generic fallback string if no Definition section is found.
+    Returns the site's generic card description if there is no summary section.
     """
-    m = re.search(
-        r"<h2[^>]*>\s*Definition\s*</h2>(.*?)(?=<h2|$)",
-        html_content,
-        re.IGNORECASE | re.DOTALL,
-    )
+    site = current_site()
+    m = site.summary_re.search(html_content)
     if not m:
-        return "Bite-sized revision flash card for Quantitative Finance."
+        return site.card_description
     text = re.sub(r"<[^>]+>", "", m.group(1))
     text = " ".join(text.split())
     return text[:157] + "…" if len(text) > 157 else text
 
-
-# Regex to extract the Key Formula section from pre-rendered card HTML.
-# Used by the /formulas aggregation page to pull only that section from each card.
-_FORMULA_RE = re.compile(
-    r"(<h2[^>]*>\s*Key\s+Formul(?:a|ae)\s*</h2>)(.*?)(?=<h2|$)",
-    re.IGNORECASE | re.DOTALL,
-)
 
 # LaTeX commands that are too visually obvious to need a tooltip on hover.
 # Operators like \frac, \sqrt, arrows, and comparison signs are excluded so that
@@ -207,7 +165,7 @@ def index() -> str:
 @bp.get("/topic/<slug>")
 def topic_page(slug: str) -> str:
     """The card grid for one topic, at a path so the static build can store it."""
-    topic = TOPIC_BY_SLUG.get(slug)
+    topic = current_site().topic_by_slug.get(slug)
     if topic is None:
         abort(404)
     return _render_index("", topic)
@@ -464,7 +422,7 @@ def remove_link(card_id: str) -> ResponseReturnValue:
             abort(400)
         save_edges_to_file()
 
-        from app import (
+        from flash_cards import (
             _invalidate_global_cache,
         )  # local import: avoids a circular import
 
@@ -476,17 +434,18 @@ def remove_link(card_id: str) -> ResponseReturnValue:
 @bp.get("/formulas")
 def formulas() -> str:
     """
-    Render a page aggregating the Key Formula section from every card.
+    Render a page aggregating the formula section from every card.
 
-    Iterates over all cards with content and uses ``_FORMULA_RE`` to extract
-    the HTML between the ``## Key Formula`` heading and the next ``<h2>``.
-    Cards without a Key Formula section are silently skipped.
+    Iterates over all cards with content and uses ``Site.formula_re`` to extract
+    the HTML between the formula heading and the next ``<h2>``.
+    Cards without a formula section are silently skipped.
     Results are grouped by topic.
     """
     cards = get_all_cards_with_content()
+    formula_re = current_site().formula_re
     grouped: dict[str, list] = {}
     for card in cards:
-        m = _FORMULA_RE.search(card["html_content"])
+        m = formula_re.search(card["html_content"])
         if not m:
             continue
         formula_html = m.group(1) + m.group(2)
@@ -569,15 +528,10 @@ def study_path(card_id: str) -> ResponseReturnValue:
     return render_template("path.html", steps=steps, omitted=omitted, card_id=card_id)
 
 
-_DEFINITION_RE = re.compile(
-    r"<h2[^>]*>\s*Definition\s*</h2>(.*?)(?=<h2|$)", re.IGNORECASE | re.DOTALL
-)
-
-
 @bp.get("/quiz")
 def quiz() -> str:
     """
-    Self-test mode: show each card's title, reveal its Definition and Key Formula on demand.
+    Self-test mode: show each card's title, reveal its summary and formula on demand.
 
     ``?topic=<name>`` selects one topic (the page lists topics if omitted), so the
     payload stays to one topic's cards rather than all of them.  Known / unknown
@@ -589,7 +543,7 @@ def quiz() -> str:
 @bp.get("/quiz/<slug>")
 def quiz_topic(slug: str) -> str:
     """The quiz for one topic, at a path so the static build can store it."""
-    topic = TOPIC_BY_SLUG.get(slug)
+    topic = current_site().topic_by_slug.get(slug)
     if topic is None:
         abort(404)
     return _render_quiz(topic)
@@ -603,12 +557,13 @@ def _render_quiz(topic: str) -> str:
         counts[c["topic"]] = counts.get(c["topic"], 0) + 1
 
     items = []
+    site = current_site()
     if topic:
         for c in cards:
             if c["topic"] != topic:
                 continue
-            d = _DEFINITION_RE.search(c["html_content"])
-            f = _FORMULA_RE.search(c["html_content"])
+            d = site.summary_re.search(c["html_content"])
+            f = site.formula_re.search(c["html_content"])
             items.append(
                 {
                     "id": c["id"],
@@ -633,7 +588,7 @@ def graph_view() -> str:
     - ``edges_json`` — one entry per relationship with source, target, label,
       description, and ``shared`` (count of tags in common, used to weight edges).
 
-    Also passes ``legend`` — the subset of TOPIC_COLOURS whose topics actually
+    Also passes ``legend`` — the subset of the site's topics which actually
     appear in the current node set, for the colour key displayed on the graph page.
     """
     all_cards = get_all_cards()
@@ -683,7 +638,7 @@ def graph_view() -> str:
     active_topics = {n["title"] for n in nodes}
     legend = [
         {"topic": t, "colour": c}
-        for t, c in TOPIC_COLOURS.items()
+        for t, c in current_site().topics.items()
         if t in active_topics
     ]
 

@@ -103,12 +103,14 @@ edges.json      Concept relationships — edge source of truth
 resources.json  Per-card learning resources (websites, videos)
 notation.json   LaTeX symbol meanings for the Notation sidebar and hover tooltips
 key-terms.json  Plain variable meanings (dW, S, …) for the Key Terms sidebar
-app/            Flask application package
+site.toml       Site settings: names, URL prefix, section headings, topics and colours
+flash_cards/    Site-independent flash card engine (Flask)
   __init__.py   Application factory (create_app)
   db.py         SQLite schema and all query functions
+  config.py     Reads site.toml
   extensions.py Edit-mode switch (ALLOW_EDGE_EDIT)
   loader.py     Scans cards/, parses metadata, upserts to DB
-  routes.py     All routes + topic colour map
+  routes.py     All routes
   static_site.py Renders every page to static files for production
   templates/    Jinja2 templates
   static/       CSS, shared page script (base.js) and favicon
@@ -137,7 +139,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for a full explanation of how the layers 
 
 **Card edits not showing up** — cards are loaded at startup, and the reloader (`DEBUG=true`) watches `.py` files only, not `.md` files. After editing a card, restart the server, or save any `.py` file when the reloader is on.
 
-**`ValueError: Unknown topic` on startup** — every card's `**Topic:**` must be a key of `TOPIC_COLOURS` in `app/routes.py`. To add a topic, add its entry (name and colour) there first, then create its cards in a new `cards/<topic>/` directory.
+**`ValueError: Unknown topic` on startup** — every card's `**Topic:**` must be listed under `[topics]` in `site.toml`. To add a topic, add its entry (name and colour) there first, then create its cards in a new `cards/<topic>/` directory.
 
 ## Note
 

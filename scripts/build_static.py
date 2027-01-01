@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-Render the flash cards site to static files (see ``app/static_site.py``).
+Render the flash cards site to static files (see ``flash_cards/static_site.py``).
 
     uv run python scripts/build_static.py --prefix /flashcards --out dist
 
 ``--prefix`` is the path the site is served under (production: ``/flashcards``;
-leave it empty to serve from the root).  ``--out`` is emptied first, but only if
+pass an empty string to serve from the root).  The default is ``url_prefix`` in
+``site.toml``.  ``--out`` is emptied first, but only if
 it is empty or holds a previous build.
 """
 
@@ -21,7 +22,7 @@ sys.path.insert(0, str(ROOT))
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument(
-        "--prefix", default="/flashcards", help="URL prefix (default: /flashcards)"
+        "--prefix", help="URL prefix (default: url_prefix in site.toml)"
     )
     parser.add_argument(
         "--out",
@@ -36,12 +37,15 @@ def main() -> int:
     if os.environ.get("ALLOW_EDGE_EDIT") == "1":
         parser.error("unset ALLOW_EDGE_EDIT: edit mode puts edit forms in the pages")
 
-    from app import create_app
-    from app.static_site import BuildError, build
+    from flash_cards import create_app
+    from flash_cards.static_site import BuildError, build
 
-    app = create_app()
+    app = create_app(ROOT)
+    prefix = args.prefix
+    if prefix is None:
+        prefix = app.config["SITE"].url_prefix
     try:
-        result = build(app, args.out.resolve(), args.prefix)
+        result = build(app, args.out.resolve(), prefix)
     except BuildError as e:
         print(f"Static build failed: {e}", file=sys.stderr)
         return 1

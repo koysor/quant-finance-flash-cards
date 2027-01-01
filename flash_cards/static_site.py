@@ -4,14 +4,14 @@ Render the whole site to static files that a web server (Caddy) can serve.
 Every page is a pure function of the files loaded at startup, so the build asks
 the Flask app for each URL through its test client and writes the response to a
 file.  ``STATIC_BUILD`` is set in the app config so the few dynamic routes render
-browser-side stand-ins (see ``app/routes.py``).  Requests carry
+browser-side stand-ins (see ``flash_cards/routes.py``).  Requests carry
 ``X-Forwarded-Prefix``, exactly as Caddy sends it, so every ``url_for`` link
 includes the prefix the site is served under.
 
 File layout: ``/`` → ``index.html``; ``/a/b`` → ``a/b.html``; URLs ending in
 ``.json`` keep their name.  The server maps a request for ``/a/b`` to
 ``a/b.html`` (Caddy: ``try_files {path} {path}.html``).  ``404.html`` is the
-not-found page, and ``app/static`` is copied to ``static/``.
+not-found page, and ``flash_cards/static`` is copied to ``static/``.
 
 No compressed copies are written: Caddy's ``encode`` compresses on the fly
 (about 14 ms for the 2.3 MB graph page), and its ``precompressed`` option makes
@@ -31,8 +31,7 @@ from urllib.parse import unquote
 
 from flask import Flask, url_for
 
-from app.db import get_all_cards
-from app.routes import TOPIC_BY_SLUG
+from flash_cards.db import get_all_cards
 
 #: Marks a directory as build output, so a rebuild only ever deletes its own files.
 MARKER = ".flashcards-static-build"
@@ -69,7 +68,7 @@ def page_urls(app: Flask) -> list[str]:
             {t.strip() for c in cards for t in c["tags"].split(",") if t.strip()}
         )
         topics = sorted({c["topic"] for c in cards})
-        slugs = {v: k for k, v in TOPIC_BY_SLUG.items()}
+        slugs = {v: k for k, v in app.config["SITE"].topic_by_slug.items()}
         urls = [
             url_for("main.index"),
             url_for("main.graph_view"),

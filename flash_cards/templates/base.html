@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}Quantitative Finance Flash Cards{% endblock %}</title>
+  <title>{% block title %}{{ site.name }}{% endblock %}</title>
 
   {% block meta %}
-  <meta name="description" content="Bite-sized revision flash cards for Quantitative Finance exams and interviews, designed for accessibility and clarity.">
+  <meta name="description" content="{{ site.description }}">
   <meta property="og:type"        content="website">
-  <meta property="og:site_name"   content="Quantitative Finance Flash Cards">
-  <meta property="og:title"       content="Quantitative Finance Flash Cards">
-  <meta property="og:description" content="Bite-sized revision flash cards for Quantitative Finance exams and interviews, designed for accessibility and clarity.">
+  <meta property="og:site_name"   content="{{ site.name }}">
+  <meta property="og:title"       content="{{ site.name }}">
+  <meta property="og:description" content="{{ site.description }}">
   <meta name="twitter:card"       content="summary">
   {% endblock %}
 
@@ -61,7 +61,7 @@
         <rect x="2" y="3" width="20" height="14" rx="2"/>
         <path d="M8 21h8M12 17v4"/>
       </svg>
-      Quantitative Finance Flash Cards
+      {{ site.name }}
     </a>
 
     <!-- Centre links (desktop) -->
@@ -293,7 +293,8 @@ const FC_URLS = {
   graph: {{ url_for('main.graph_view') | tojson }},
   formulas: {{ url_for('main.formulas') | tojson }},
   index: {{ url_for('main.index') | tojson }}
-};
+};{% if site.storage_prefix %}
+const FC_STORAGE_PREFIX = {{ site.storage_prefix | tojson }};{% endif %}
 </script>
 <script src="{{ url_for('static', filename='base.js') }}"></script>
 

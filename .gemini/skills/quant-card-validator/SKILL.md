@@ -12,7 +12,7 @@ This skill ensures all flash cards adhere to the project's strict "source of tru
 ### 1. Structure & Metadata
 - **Title**: Must start with a single `# ` followed by the concept name.
 - **Metadata Fields**: Must include exactly these fields in this order:
-  - `**Topic:** <Topic Name>` (Must match `TOPIC_COLOURS` in `app/routes.py`)
+  - `**Topic:** <Topic Name>` (Must match a topic under `[topics]` in `site.toml`)
   - `**Tags:** tag1, tag2` (Comma-separated)
   - `**Author:** <Name/Model>`
 - **Separator**: A horizontal rule `---` must follow the metadata.

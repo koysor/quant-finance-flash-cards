@@ -4,7 +4,8 @@ import json
 
 import pytest
 
-import app.db as db
+import flash_cards.db as db
+from conftest import SITE
 
 
 def _csrf(client) -> str:
@@ -97,14 +98,14 @@ def test_remove_link_bad_edge_id(client, app, edit_enabled):
 
 
 def test_graph_json_escapes_script_close(app):
-    from app import loader
+    from flash_cards import loader
 
     html = loader._md.render("<script>alert(1)</script>")
     assert "<script>" not in html
 
 
 def test_edges_have_no_duplicate_pairs():
-    edges = json.loads(db.EDGES_PATH.read_text(encoding="utf-8"))
+    edges = json.loads(SITE.edges_path.read_text(encoding="utf-8"))
     pairs = [(e["source"], e["target"]) for e in edges]
     assert len(pairs) == len(set(pairs))
 
@@ -153,7 +154,7 @@ def test_index_tile_fade_in_delay_is_capped(client):
 
 
 def test_study_path_is_bounded_and_ends_at_card(app, client):
-    from app.routes import _PATH_MAX, _study_path
+    from flash_cards.routes import _PATH_MAX, _study_path
 
     with app.app_context():
         ids = [r["id"] for r in db.get_all_cards()]

@@ -20,9 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from app.routes import TOPIC_COLOURS  # noqa: E402
+from flash_cards.config import Site, load_site  # noqa: E402
 
-REQUIRED_SECTIONS = ("Definition", "Key Formula", "Example", "Remember")
 MAX_SECTION_WORDS = 150
 MIN_TAGS, MAX_TAGS = 3, 6
 
@@ -46,19 +45,19 @@ def _field(text: str, name: str) -> str | None:
     return match[1] if match else None
 
 
-def _missing_sections(text: str) -> list[str]:
+def _missing_sections(text: str, site: Site) -> list[str]:
     """Required ``##`` headings that are absent or out of order.
 
-    Extra headings are allowed, and "Key Formulae (...)" counts as the formula
-    section.
+    Extra headings are allowed, and a longer heading that starts with the formula
+    section's name, such as "Key Formulae (...)", counts as that section.
     """
     headings = iter(re.findall(r"^## (.+?)\s*$", text, re.MULTILINE))
     missing = []
-    for section in REQUIRED_SECTIONS:
+    for section in site.required_sections:
         remaining = list(headings)
         for index, heading in enumerate(remaining):
             if heading == section or (
-                section == "Key Formula" and heading.startswith("Key Formula")
+                section == site.formula_section and heading.startswith(section)
             ):
                 headings = iter(remaining[index + 1 :])
                 break
@@ -68,7 +67,7 @@ def _missing_sections(text: str) -> list[str]:
     return missing
 
 
-def check_card(text: str) -> tuple[list[str], list[str]]:
+def check_card(text: str, site: Site) -> tuple[list[str], list[str]]:
     """Return ``(errors, warnings)`` for the Markdown source of one card."""
     errors: list[str] = []
     warnings: list[str] = []
@@ -82,11 +81,11 @@ def check_card(text: str) -> tuple[list[str], list[str]]:
         errors.append("**Level:** is not a recognised field")
     if not re.search(r"^---\s*$", text, re.MULTILINE):
         errors.append("no '---' line after the metadata")
-    for section in _missing_sections(text):
+    for section in _missing_sections(text, site):
         errors.append(f"section '## {section}' is missing or out of order")
 
     topic = _field(text, "Topic")
-    if topic is not None and topic not in TOPIC_COLOURS:
+    if topic is not None and topic not in site.topics:
         errors.append(f"unknown topic '{topic}'")
 
     tags = _field(text, "Tags")
@@ -126,7 +125,8 @@ def check_card(text: str) -> tuple[list[str], list[str]]:
 
 
 def main(arguments: list[str]) -> int:
-    targets = [Path(a) for a in arguments] or [ROOT / "cards"]
+    site = load_site(ROOT)
+    targets = [Path(a) for a in arguments] or [site.cards_dir]
     paths: list[Path] = []
     for target in targets:
         found = sorted(target.rglob("*.md")) if target.is_dir() else [target]
@@ -137,7 +137,7 @@ def main(arguments: list[str]) -> int:
 
     failed = warned = 0
     for path in paths:
-        errors, warnings = check_card(path.read_text(encoding="utf-8"))
+        errors, warnings = check_card(path.read_text(encoding="utf-8"), site)
         failed += bool(errors)
         warned += bool(warnings)
         # Warnings across the whole collection would bury the errors.

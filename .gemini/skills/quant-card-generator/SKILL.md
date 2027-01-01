@@ -11,7 +11,7 @@ This skill automates the creation of a new flash card, ensuring it follows all p
 
 ### Step 1: Research & Topic Selection
 - Check `cards/**/*.md` to ensure the concept doesn't already exist.
-- Read `app/routes.py` to confirm the `TOPIC_COLOURS` keys.
+- Read `site.toml` to confirm the `[topics]` names.
 - Choose the most appropriate topic for the new concept.
 
 ### Step 2: Write the Card

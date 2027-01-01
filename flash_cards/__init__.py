@@ -1,17 +1,18 @@
 """
-Application factory for the Quantitative Finance Flash Cards web app.
+Flash card engine: application factory for one site folder.
 
 Startup sequence
 ----------------
-1. ``init_db()``            — create the SQLite schema if it does not exist.
-2. Load ``notation.json``   — LaTeX command definitions stored in app.config["NOTATION"].
-3. Load ``key-terms.json``  — plain variable definitions stored in app.config["KEY_TERMS"].
-4. ``load_all_cards()``     — scan ``cards/**/*.md``, upsert changed cards, remove stale ones.
-5. ``load_edges_from_file()`` — repopulate the edges table from ``edges.json``.
-6. Load ``resources.json``  — per-card learning links stored in app.config["RESOURCES"].
-7. Register the main Blueprint and a context processor that injects template globals
+1. ``load_site()``          — read the site's ``site.toml`` (see ``config.py``).
+2. ``init_db()``            — create the SQLite schema if it does not exist.
+3. Load ``notation.json``   — LaTeX command definitions stored in app.config["NOTATION"].
+4. Load ``key-terms.json``  — plain variable definitions stored in app.config["KEY_TERMS"].
+5. ``load_all_cards()``     — scan ``cards/**/*.md``, upsert changed cards, remove stale ones.
+6. ``load_edges_from_file()`` — repopulate the edges table from ``edges.json``.
+7. Load ``resources.json``  — per-card learning links stored in app.config["RESOURCES"].
+8. Register the main Blueprint and a context processor that injects template globals
    (the CSRF token only in edge-edit mode, so ordinary pages set no cookie).
-8. Add ``?v=<hash>`` versioning to ``url_for('static', ...)`` URLs.
+9. Add ``?v=<hash>`` versioning to ``url_for('static', ...)`` URLs.
 
 Templates are dedented at compile time by ``_DedentTemplates``.  ARCHITECTURE.md
 describes the design.
@@ -22,6 +23,7 @@ import json
 import os
 import re
 import secrets
+from os import PathLike
 from typing import Any
 
 from flask import Flask, g, render_template, session
@@ -29,10 +31,17 @@ from jinja2.ext import Extension
 from werkzeug.exceptions import HTTPException
 from werkzeug.middleware.proxy_fix import ProxyFix
 
-from app.db import bulk_connection, init_db, load_edges_from_file, get_site_stats
-from app.extensions import edge_edit_enabled
-from app.loader import load_all_cards
-from app.routes import bp, TOPIC_COLOURS, _topic_colour, static_build, topic_slug
+from flash_cards.config import Site, load_site, topic_slug
+from flash_cards.db import (
+    bulk_connection,
+    configure,
+    get_site_stats,
+    init_db,
+    load_edges_from_file,
+)
+from flash_cards.extensions import edge_edit_enabled
+from flash_cards.loader import load_all_cards
+from flash_cards.routes import bp, _topic_colour, static_build
 
 
 class _DedentTemplates(Extension):
@@ -68,7 +77,7 @@ def _get_site_stats() -> dict[str, int]:
     return _site_stats_cache
 
 
-def _load_json_config(path: str, default: Any) -> Any:
+def _load_json_config(path: str | PathLike[str], default: Any) -> Any:
     """Load a JSON file and return its contents, or *default* if the file is absent."""
     if os.path.exists(path):
         try:
@@ -79,9 +88,13 @@ def _load_json_config(path: str, default: Any) -> Any:
     return default
 
 
-def create_app() -> Flask:
+def create_app(site: Site | str | PathLike[str]) -> Flask:
     """
-    Create and configure the Flask application.
+    Create and configure the Flask application for one site.
+
+    *site* is a site folder (holding ``site.toml``) or an already loaded
+    ``Site``.  A process works with one site at a time: the database paths and
+    the cached header statistics are those of the most recent call.
 
     Reads the three committed data sources (``notation.json``, ``key-terms.json``,
     ``resources.json``), synchronises the SQLite cache with the card files on disk,
@@ -110,22 +123,24 @@ def create_app() -> Flask:
         )
     app.secret_key = secret or secrets.token_hex(32)
 
-    root = os.path.dirname(app.root_path)
+    if not isinstance(site, Site):
+        site = load_site(site)
+    app.config["SITE"] = site
+    configure(site.db_path, site.edges_path)
 
     init_db()
 
     # notation.json maps LaTeX commands (e.g. "\sigma") to {symbol, meaning} pairs.
     # Used at card-load time to annotate which LaTeX symbols appear in each card.
-    app.config["NOTATION"] = _load_json_config(os.path.join(root, "notation.json"), {})
+    app.config["NOTATION"] = _load_json_config(site.notation_path, {})
 
     # key-terms.json maps plain variable names (e.g. "dW", "S") to {symbol, meaning} pairs.
     # Used at card-load time to annotate which equation variables appear in each card.
-    app.config["KEY_TERMS"] = _load_json_config(
-        os.path.join(root, "key-terms.json"), {}
-    )
+    app.config["KEY_TERMS"] = _load_json_config(site.key_terms_path, {})
 
     with bulk_connection():
         load_all_cards(
+            site,
             app,
             notation_dict=app.config["NOTATION"],
             key_terms_dict=app.config["KEY_TERMS"],
@@ -134,9 +149,7 @@ def create_app() -> Flask:
     _invalidate_global_cache()
 
     # resources.json maps card IDs to {websites, videos} lists shown in the sidebar.
-    app.config["RESOURCES"] = _load_json_config(
-        os.path.join(root, "resources.json"), {}
-    )
+    app.config["RESOURCES"] = _load_json_config(site.resources_path, {})
 
     @app.teardown_appcontext
     def close_db(exc: BaseException | None = None) -> None:
@@ -160,6 +173,8 @@ def create_app() -> Flask:
             the client-side search box.
         TOPIC_COLOURS
             The full topic → colour mapping, used by the graph legend and filters.
+        site
+            The ``Site`` being served: its names, description and section headings.
         topic_slug(topic)
             Callable — the URL slug for ``/topic/<slug>`` and ``/quiz/<slug>``.
         static_build
@@ -179,7 +194,8 @@ def create_app() -> Flask:
             "topic_colour": _topic_colour,
             "topic_slug": topic_slug,
             "static_build": static_build(),
-            "TOPIC_COLOURS": TOPIC_COLOURS,
+            "TOPIC_COLOURS": site.topics,
+            "site": site,
             "site_stats": _get_site_stats(),
             "csrf_token": session.get("csrf_token", "") if edit else "",
             "edge_edit_enabled": edit,

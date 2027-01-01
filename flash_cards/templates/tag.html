@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ tag }} — Quantitative Finance Flash Cards{% endblock %}
+{% block title %}{{ tag }} — {{ site.name }}{% endblock %}
 
 {% block content %}
 <div class="page-header">
@@ -54,7 +54,7 @@
 {% block page_scripts %}
 <script>
 (function() {
-  const visited = new Set(JSON.parse(localStorage.getItem('visited_cards') || '[]'));
+  const visited = new Set(JSON.parse(localStorage.getItem('{{ site.storage_prefix }}visited_cards') || '[]'));
   document.querySelectorAll('.card-tile[data-card-id]').forEach(tile => {
     if (visited.has(tile.dataset.cardId)) tile.classList.add('visited');
   });

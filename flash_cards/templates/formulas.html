@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 
-{% block title %}Formula Sheet — QF Flash Cards{% endblock %}
+{% block title %}Formula Sheet — {{ site.short_name }}{% endblock %}
 
 {% block meta %}
-<meta name="description" content="All Key Formula sections from every flash card, grouped by topic.">
+<meta name="description" content="All {{ site.formula_section }} sections from every flash card, grouped by topic.">
 {% endblock %}
 
 {% block content %}
 <div class="formulas-page">
   <div class="formulas-header">
     <h1 class="formulas-title">Formula Sheet</h1>
-    <p class="formulas-subtitle">All Key Formula sections, grouped by topic</p>
+    <p class="formulas-subtitle">All {{ site.formula_section }} sections, grouped by topic</p>
     <button class="btn-primary print-btn" onclick="window.print()">Print</button>
   </div>
 
@@ -51,7 +51,7 @@
   </section>
   {% endfor %}
   {% else %}
-  <p class="muted">No cards have a Key Formula section yet.</p>
+  <p class="muted">No cards have a {{ site.formula_section }} section yet.</p>
   {% endif %}
 </div>
 {% endblock %}

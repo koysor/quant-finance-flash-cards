@@ -88,7 +88,7 @@ def test_edit_mode_puts_the_csrf_token_in_the_page(client, edit_enabled):
 def test_request_connections_are_read_only(app):
     import sqlite3
 
-    import app.db as db
+    import flash_cards.db as db
 
     with app.test_request_context("/"):
         with pytest.raises(sqlite3.OperationalError, match="readonly"):
@@ -96,7 +96,7 @@ def test_request_connections_are_read_only(app):
 
 
 def test_edit_mode_connections_can_write(app, edit_enabled):
-    import app.db as db
+    import flash_cards.db as db
 
     with app.test_request_context("/"):
         db.get_db().execute("DELETE FROM edges WHERE 0")

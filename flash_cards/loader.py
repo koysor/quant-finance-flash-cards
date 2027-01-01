@@ -8,7 +8,7 @@ full Markdown parser, so the field names and bold-asterisk syntax are required):
 
     # Concept Name
 
-    **Topic:** <must match a TOPIC_COLOURS key exactly>
+    **Topic:** <must match a topic in site.toml exactly>
     **Tags:** tag1, tag2, tag3
     **Author:** <model name or "Unknown">
 
@@ -41,7 +41,8 @@ from typing import Any
 from flask import Flask
 from markdown_it import MarkdownIt
 
-from app.db import (
+from flash_cards.config import Site
+from flash_cards.db import (
     delete_card,
     get_all_card_ids,
     get_all_card_mtimes,
@@ -49,8 +50,6 @@ from app.db import (
     set_meta,
     upsert_card,
 )
-
-CARDS_DIR = Path(__file__).parent.parent / "cards"
 
 # Regex patterns for extracting required metadata fields from raw Markdown text.
 TITLE_RE = re.compile(r"^#\s+(.+)$", re.MULTILINE)
@@ -211,6 +210,7 @@ def _restore_math(html: str) -> str:
 
 def _parse_card(
     path: Path,
+    site: Site,
     notation_dict: dict[str, Any] | None = None,
     key_terms_dict: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -225,6 +225,8 @@ def _parse_card(
     ----------
     path
         Absolute path to the ``.md`` file.
+    site
+        The site the card belongs to, which fixes its ID and the allowed topics.
     notation_dict
         Optional mapping from ``notation.json``; if provided, LaTeX commands
         found in the card are stored in the ``notation`` field.
@@ -246,17 +248,15 @@ def _parse_card(
             raise ValueError(f"Missing '{field}' in {path}")
         return m.group(1).strip()
 
-    card_id = path.relative_to(CARDS_DIR).with_suffix("").as_posix()
+    card_id = path.relative_to(site.cards_dir).with_suffix("").as_posix()
     name = _require(TITLE_RE, "title (#)")
     topic = _require(TOPIC_RE, "**Topic:**")
     tags = _require(TAGS_RE, "**Tags:**")
 
-    from app.routes import (
-        TOPIC_COLOURS,
-    )  # local import: routes imports app.db, not the loader
-
-    if topic not in TOPIC_COLOURS:
-        raise ValueError(f"Unknown topic '{topic}' in {path}; add it to TOPIC_COLOURS")
+    if topic not in site.topics:
+        raise ValueError(
+            f"Unknown topic '{topic}' in {path}; add it to [topics] in site.toml"
+        )
 
     # Normalise tags: strip whitespace around each comma-separated value.
     tags = ",".join(t.strip() for t in tags.split(","))
@@ -299,6 +299,7 @@ def _parse_card(
 
 
 def load_all_cards(
+    site: Site,
     app: Flask | None = None,
     notation_dict: dict[str, Any] | None = None,
     key_terms_dict: dict[str, Any] | None = None,
@@ -315,6 +316,8 @@ def load_all_cards(
 
     Parameters
     ----------
+    site
+        The site whose cards are loaded.
     app
         Flask application instance for logging; if ``None``, prints to stdout.
     notation_dict
@@ -327,21 +330,28 @@ def load_all_cards(
     int
         Total number of card files found on disk (not just those reloaded).
     """
-    paths = sorted(CARDS_DIR.rglob("*.md"))
+    cards_dir = site.cards_dir
+    paths = sorted(cards_dir.rglob("*.md"))
     stored_mtimes = get_all_card_mtimes()
 
     # Cards embed notation/key-term lookups and rendered HTML, so a change to
-    # either dictionary or to the parser invalidates every cached row.
+    # either dictionary, to the list of topics or to the engine invalidates
+    # every cached row.
+    engine = b"".join(
+        p.read_bytes() for p in sorted(Path(__file__).parent.glob("*.py"))
+    )
     fingerprint = hashlib.sha256(
-        json.dumps([notation_dict, key_terms_dict], sort_keys=True).encode()
-        + Path(__file__).read_bytes()
+        json.dumps(
+            [notation_dict, key_terms_dict, sorted(site.topics)], sort_keys=True
+        ).encode()
+        + engine
     ).hexdigest()
     if get_meta("parse_fingerprint") != fingerprint:
         stored_mtimes = {}
     loaded = 0
 
     for path in paths:
-        card_id = path.relative_to(CARDS_DIR).with_suffix("").as_posix()
+        card_id = path.relative_to(cards_dir).with_suffix("").as_posix()
         current_mtime = path.stat().st_mtime
         stored_mtime = stored_mtimes.get(card_id)
 
@@ -349,13 +359,13 @@ def load_all_cards(
             continue  # file unchanged — skip expensive re-parse
 
         card = _parse_card(
-            path, notation_dict, key_terms_dict
+            path, site, notation_dict, key_terms_dict
         )  # raises ValueError on bad card
         upsert_card(card)
         loaded += 1
 
     # Remove database rows for cards whose source files have been deleted.
-    live_ids = {p.relative_to(CARDS_DIR).with_suffix("").as_posix() for p in paths}
+    live_ids = {p.relative_to(cards_dir).with_suffix("").as_posix() for p in paths}
     stale = get_all_card_ids() - live_ids
     for card_id in stale:
         delete_card(card_id)

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Quiz — QF Flash Cards{% endblock %}
+{% block title %}Quiz — {{ site.short_name }}{% endblock %}
 
 {% block meta %}
 <meta name="description" content="Self-test mode: see a concept's name, recall its definition, then reveal it.">
@@ -56,7 +56,7 @@
 <script>
 const ITEMS = {{ items|tojson }};
 const CARD_URL = {{ url_for('main.card_detail', card_id='__ID__')|tojson }};
-const KEY = 'quiz_known';
+const KEY = '{{ site.storage_prefix }}quiz_known';
 function loadKnown() { try { return new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { return new Set(); } }
 function saveKnown(s) { try { localStorage.setItem(KEY, JSON.stringify([...s])); } catch (e) {} }
 
