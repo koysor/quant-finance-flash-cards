@@ -2,7 +2,14 @@
 
 ## Using Claude Code Skills
 
-If you are using Claude Code to contribute, the following skills automate card creation and maintenance:
+If you are using Claude Code to contribute, these skills automate card creation and maintenance. They are shared by all the flash card sites, in the `koysor-skills` plugin. Install it once:
+
+```bash
+claude plugin marketplace add koysor/repo-tools
+claude plugin install koysor-skills@repo-tools --scope user
+```
+
+The skills read [AUTHORING.md](AUTHORING.md) for this site's audience, style and sources. Their full names start `koysor-skills:`, such as `/koysor-skills:generate-card`.
 
 ### Creating content
 - **`generate-card`**: `generate card: "[Concept Name]"` — Writes the card file, finds related cards, appends edges to `edges.json`, and adds learning resources to `resources.json`.
@@ -10,16 +17,16 @@ If you are using Claude Code to contribute, the following skills automate card c
 - **`add-resources`**: `add resources: "[topic]"` — Populates `resources.json` entries (websites + videos) for cards that have none. Omit the argument to process all missing cards.
 
 ### Reviewing quality
-- **`validate-card`**: `validate card: "[card-id]"` — Checks structure, metadata, British English spelling, and finance relevance for a single card.
+- **`validate-card`**: `validate card: "[card-id]"` — Checks structure, metadata, British English spelling, and the rules in AUTHORING.md for a single card.
 - **`bulk-validate`**: `bulk validate: "[topic]"` — Runs validation checks across an entire topic directory (or all cards if no argument given) and produces a summary report.
 - **`review-card`**: `review card: "[card-id]"` — Content-quality review: suggests improvements to Definition, Example, and Remember sections.
-- **`review-edges`**: `/review-edges` — Audits `edges.json` for broken references, missing descriptions, and quality issues.
-- **`find-duplicates`**: `/find-duplicates` — Scans the library for cards with significant concept overlap and recommends merges or clarifications.
+- **`review-edges`**: `/koysor-skills:review-edges` — Audits `edges.json` for broken references, missing descriptions, and quality issues.
+- **`find-duplicates`**: `/koysor-skills:find-duplicates` — Scans the library for cards with significant concept overlap and recommends merges or clarifications.
 
 ### Maintenance
-- **`update-docs`**: `/update-docs` — Recounts cards and edges, updates the README.md stats line and per-topic table, and syncs the skills list in this file.
-- **`gap-analysis`**: `/gap-analysis` — Identifies orphaned cards, topic connectivity gaps, and concepts referenced across cards that lack their own card.
-- **`validate-links`**: `/validate-links` — Validates all URLs in `resources.json` and offers to fix or remove broken links.
+- **`update-docs`**: `/koysor-skills:update-docs` — Updates the README.md stats line and per-topic table.
+- **`gap-analysis`**: `/koysor-skills:gap-analysis` — Identifies orphaned cards, topic connectivity gaps, and concepts referenced across cards that lack their own card.
+- **`validate-links`**: `/koysor-skills:validate-links` — Validates all URLs in `resources.json` and offers to fix or remove broken links.
 
 ---
 
