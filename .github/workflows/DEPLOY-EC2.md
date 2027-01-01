@@ -27,14 +27,14 @@ Runs on the same branch are queued, never run in parallel (`concurrency`), so tw
 
 ### test
 
-`uv sync --locked`, then `uv run pytest -q` with a dummy `SECRET_KEY`, since `create_app()` refuses to start without one. The tests use temporary copies of the database and `edges.json`. Ruff and `ty` then run, so a lint or type error stops the publish.
+`uv sync --locked`, then `uv run pytest -q`, which checks every card and edge. Ruff and `ty` then run, so a lint or type error stops the publish.
 
 ### static-build
 
-Runs `scripts/build_static.py --prefix /flashcards --out dist` (logic in `flash_cards/static_site.py`) and uploads `dist` as a tarball artifact. The build:
+Runs the [engine](https://github.com/koysor/flash-cards)'s `flash-cards build --prefix /flashcards --out dist` and uploads `dist` as a tarball artifact. The build:
 
 - requests every page through the Flask test client with `X-Forwarded-Prefix: /flashcards`, so `url_for` puts the prefix on every link;
-- writes `/a/b` as `a/b.html`, `/` as `index.html`, plus `404.html`, `recent.json`, `search-data.json` and a copy of `flash_cards/static/`;
+- writes `/a/b` as `a/b.html`, `/` as `index.html`, plus `404.html`, `recent.json`, `search-data.json` and a copy of the engine's `static/` files;
 - fails if a page does not return 200, or if any page links to a file it did not write.
 
 It takes about a minute and produces about 7,450 pages (about 220 MB, a 22 MB tarball). It has to run on Linux, because tags such as `P(A|B)` are not valid Windows file names. Locally, use WSL.

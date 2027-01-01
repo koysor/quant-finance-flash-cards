@@ -38,7 +38,7 @@ Create the card at `cards/<topic-slug>/<concept-slug>.md` using the standard for
 - Delete the disposable `graph.db`.
 - Restart the Flask server to trigger a reload:
   ```bash
-  pkill -f "python run.py" 2>/dev/null; rm -f graph.db; uv run python run.py &
+  lsof -ti tcp:5000 | xargs -r kill 2>/dev/null; rm -f graph.db; uv run flash-cards serve &
   ```
 - Verify the new card's page is live (e.g., using `curl -I http://127.0.0.1:5000/card/<card_id>`).
 

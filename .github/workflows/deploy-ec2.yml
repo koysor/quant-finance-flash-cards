@@ -23,8 +23,6 @@ jobs:
         uses: astral-sh/setup-uv@v7
 
       - name: Run tests
-        env:
-          SECRET_KEY: ci-test-secret-key
         run: |
           uv sync --locked
           uv run pytest -q
@@ -51,7 +49,7 @@ jobs:
       - name: Render the static site
         run: |
           uv sync --locked
-          uv run python scripts/build_static.py --prefix /flashcards --out dist
+          uv run flash-cards build --prefix /flashcards --out dist
           tar czf site.tar.gz -C dist .
           ls -l site.tar.gz
 

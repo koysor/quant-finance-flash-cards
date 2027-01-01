@@ -81,7 +81,7 @@ This reproduces the committed files byte-for-byte, so the diff shows only the en
 Run the URL validator against only the new card's resources to catch broken links before they enter the repository:
 
 ```bash
-uv run python scripts/validate_urls.py --force
+uv run flash-cards check-urls --force
 ```
 
 If any URLs fail validation:
@@ -96,15 +96,15 @@ Do **not** proceed to the next step until validation passes with zero failures.
 
 Delete `graph.db` and restart the Flask dev server so the new card and edges are loaded.
 
-`FLASK_DEBUG=1` is **required**: `create_app()` raises `RuntimeError` unless either `SECRET_KEY` is set in the environment or debug mode is on. Without it the server dies immediately, and because it is backgrounded the failure is silent — a stale `app.log` or an already-running instance can make it look as though the restart succeeded.
+The server is backgrounded, so a startup failure is silent: a stale `app.log` or an already-running instance can make it look as though the restart succeeded.
 
 ```bash
 lsof -ti tcp:5000 | xargs -r kill 2>/dev/null
 rm -f graph.db app.log
-FLASK_DEBUG=1 uv run python run.py > app.log 2>&1 &
+uv run flash-cards serve > app.log 2>&1 &
 ```
 
-Stop the old server **by port, not by `pkill -f`**. Any `pkill -f` pattern that matches `run.py` also matches the shell executing this block — the launch line two rows down contains that literal string in its own command line — so `pkill` kills the caller and the whole restart aborts with exit code 144 before the server is ever started. Bracket tricks like `[r]un\.py` do not help, because it is the *launch* line being matched, not the pattern.
+Stop the old server **by port, not by `pkill -f`**. Any `pkill -f` pattern that matches the server also matches the shell executing this block — the launch line two rows down is in its own command line — so `pkill` kills the caller and the whole restart aborts with exit code 144 before the server is ever started. Bracket tricks like `[f]lash-cards` do not help, because it is the *launch* line being matched, not the pattern.
 
 Then confirm the server actually came up before reporting success. Poll rather than using a fixed `sleep` — startup rebuilds `graph.db` by parsing every card, which takes well over ten seconds once the collection is large, so a short fixed wait reports a false failure on a healthy server:
 

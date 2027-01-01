@@ -1,4 +1,4 @@
-# Settings the flash card engine (flash_cards/) reads for this site.
+# Settings the flash card engine (https://github.com/koysor/flash-cards) reads.
 
 # Permanent short name of the site.
 id = "quant-finance"
@@ -9,6 +9,10 @@ card_description = "Bite-sized revision flash card for Quantitative Finance."
 url_prefix = "/flashcards"
 # Empty, so that readers keep the progress already saved in their browsers.
 storage_prefix = ""
+# Named to the servers that "flash-cards check-urls" visits.
+repository = "https://github.com/koysor/quant-finance-flash-cards"
+# These block automated requests, so their links are not checked.
+unchecked_domains = ["www.investopedia.com", "financeunlocked.com", "link.springer.com"]
 
 [sections]
 required = ["Definition", "Key Formula", "Example", "Remember"]

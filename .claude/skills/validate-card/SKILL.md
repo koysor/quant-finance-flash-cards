@@ -4,7 +4,7 @@ description: Validate a flash card's structure, metadata, spelling, and finance 
 allowed-tools: Read, Grep, Glob, Bash
 ---
 
-Validate the card at the given path (or all cards if no path given). First run `uv run python scripts/check_cards.py <path>`, which decides items 2 to 4, most of 1 and 5, and warns about tag count and section length. Report its findings as they are, then judge items 6 and 7 yourself and check for bare `$` currency (item 5), which the script does not.
+Validate the card at the given path (or all cards if no path given). First run `uv run flash-cards check . <path>`, which decides items 2 to 4, most of 1 and 5, and warns about tag count and section length. Report its findings as they are, then judge items 6 and 7 yourself and check for bare `$` currency (item 5), which the script does not.
 
 The rules:
 

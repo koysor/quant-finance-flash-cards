@@ -4,7 +4,7 @@ Automate the verification of all external learning resources (websites and video
 
 ## Instructions
 
-1.  **Run Validation:** Execute `uv run python scripts/validate_urls.py --force`.
+1.  **Run Validation:** Execute `uv run flash-cards check-urls --force`.
 2.  **Analyze Results:**
     *   If all URLs pass, inform the user that the knowledge graph's external links are healthy.
     *   If failures are found, list the specific cards and titles that have broken links.
@@ -20,4 +20,4 @@ Automate the verification of all external learning resources (websites and video
 ## Verification
 
 After removing or replacing links, run the validation script again to ensure the file is now clean:
-`uv run python scripts/validate_urls.py --force`
+`uv run flash-cards check-urls --force`

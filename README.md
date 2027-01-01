@@ -7,28 +7,29 @@ Bite-sized revision flash cards for Quantitative Finance exams and interviews, d
 ## Running the app
 
 ```bash
-uv sync                                  # install dependencies
-FLASK_DEBUG=1 uv run python run.py       # http://127.0.0.1:5000
+uv sync                      # install dependencies, including the engine
+uv run flash-cards serve     # http://127.0.0.1:5000
 ```
 
-`bash launch_app.sh` (or `launch_app.bat` on Windows) does both. `FLASK_DEBUG=1` is required locally: without it, `create_app()` refuses to start unless `SECRET_KEY` is set. Add `DEBUG=true` for the debugger and the reloader.
+`bash launch_app.sh` (or `launch_app.bat` on Windows) does both, with the reloader on.
 
 On first run the app scans `cards/` and loads `edges.json`, building `graph.db` automatically (a few seconds). Later starts skip unchanged cards. Adding or editing a card takes effect on the next server restart.
 
-After cloning, install the git pre-commit hooks so URL validation and README stats run automatically:
+After cloning, install the git pre-commit hook so URL validation and README stats run automatically:
 
 ```bash
-bash scripts/install_hooks.sh
+uv run flash-cards install-hooks
 ```
+
+## The engine
+
+This repo holds the cards and this site's settings (`site.toml`). The app, templates, static build and checks come from the [flash-cards engine](https://github.com/koysor/flash-cards), pinned to a release in `pyproject.toml`. Its README lists every command and setting.
 
 ## Environment variables
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `SECRET_KEY` | Required unless `FLASK_DEBUG=1` | Flask session signing key. With `FLASK_DEBUG=1` (local development) a random key is generated and changes on restart; the launch scripts set this. The static build sets a throwaway one. |
 | `PORT` | `5000` | Port for the development server. |
-| `FLASK_DEBUG` | unset | Set to `1` for local development: lets the app start without `SECRET_KEY` (a random key is generated). |
-| `DEBUG` | `false` | Set to `true` to run `run.py` with Flask's debugger and reloader. |
 | `ALLOW_EDGE_EDIT` | unset | Set to `1` to enable the card-page "remove link" button, which rewrites `edges.json`. Never set it for the static build, which refuses to run with it. |
 
 ## Topics
@@ -54,12 +55,12 @@ bash scripts/install_hooks.sh
 
 ## Deployment (AWS EC2)
 
-Live at https://koysor.duckdns.org/flashcards/ as a static site. On every push to `main`, GitHub Actions runs the tests, renders every page to HTML with `scripts/build_static.py` (failing on any broken link), and copies the files over SSH to the shared EC2 instance. There, Caddy from the quant-finance repo serves them under `/flashcards/`, and no Python runs on the server. See [`.github/workflows/DEPLOY-EC2.md`](.github/workflows/DEPLOY-EC2.md) for the workflow, the Caddy configuration, rollback and the deploy key.
+Live at https://koysor.duckdns.org/flashcards/ as a static site. On every push to `main`, GitHub Actions runs the tests, renders every page to HTML with `flash-cards build` (failing on any broken link), and copies the files over SSH to the shared EC2 instance. There, Caddy from the quant-finance repo serves them under `/flashcards/`, and no Python runs on the server. See [`.github/workflows/DEPLOY-EC2.md`](.github/workflows/DEPLOY-EC2.md) for the workflow, the Caddy configuration, rollback and the deploy key.
 
 To build the site locally (Linux or WSL; some tag names are not valid Windows file names):
 
 ```bash
-uv run python scripts/build_static.py --prefix /flashcards --out dist
+uv run flash-cards build     # into dist/
 ```
 
 ## Features
@@ -104,32 +105,21 @@ resources.json  Per-card learning resources (websites, videos)
 notation.json   LaTeX symbol meanings for the Notation sidebar and hover tooltips
 key-terms.json  Plain variable meanings (dW, S, …) for the Key Terms sidebar
 site.toml       Site settings: names, URL prefix, section headings, topics and colours
-flash_cards/    Site-independent flash card engine (Flask)
-  __init__.py   Application factory (create_app)
-  db.py         SQLite schema and all query functions
-  config.py     Reads site.toml
-  extensions.py Edit-mode switch (ALLOW_EDGE_EDIT)
-  loader.py     Scans cards/, parses metadata, upserts to DB
-  routes.py     All routes
-  static_site.py Renders every page to static files for production
-  templates/    Jinja2 templates
-  static/       CSS, shared page script (base.js) and favicon
-scripts/        Static build, README stats, URL validation, git hook installer
-tests/          pytest suite
-run.py          Development server entry point
+tests/          Checks on this site's content and settings
 graph.db        Runtime only — gitignored, fully regenerable
 ```
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for a full explanation of how the layers fit together.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for how the content, engine and deployment fit together.
 
-## Scripts & git hooks
+## Commands & git hook
 
-| Script | Purpose |
+| Command | Purpose |
 |---|---|
-| `scripts/build_static.py` | Renders the site to `dist/` for production (`--prefix /flashcards --out dist`). Fails on any broken link. Linux or WSL only. CI runs it. |
-| `scripts/validate_urls.py` | Validates every URL in `resources.json` with async HEAD requests. On commit, the git hook checks the cards changed in `resources.json` (`--changed`) and stops the commit on a broken link. Run manually with `uv run python scripts/validate_urls.py --force`, or add `--card <card-id>` to check one card's URLs. |
-| `scripts/update_readme_stats.py` | Recounts cards, topics, and edges, then updates the stats line in `README.md`. Runs automatically on commit when `cards/` or `edges.json` is staged. |
-| `scripts/install_hooks.sh` | Installs the pre-commit hook into `.git/hooks/`. Run once after cloning: `bash scripts/install_hooks.sh`. |
+| `uv run flash-cards check` | Checks every card and edge against the authoring rules. |
+| `uv run flash-cards build` | Renders the site to `dist/`. Fails on any broken link. Linux or WSL only. |
+| `uv run flash-cards check-urls --force` | Validates every URL in `resources.json`; add `--card <card-id>` for one card. The git hook checks changed entries on commit and stops it on a broken link. |
+| `uv run flash-cards update-stats` | Recounts cards, topics and edges in `README.md`. The git hook runs it when `cards/` or `edges.json` is staged. |
+| `uv run flash-cards install-hooks` | Installs the pre-commit hook. Run once after cloning. |
 
 ## Troubleshooting
 
@@ -137,7 +127,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for a full explanation of how the layers 
 
 **`graph.db` corrupted or out of sync** — delete `graph.db` and restart the server. The database is a disposable cache rebuilt entirely from the Markdown files and JSON sources.
 
-**Card edits not showing up** — cards are loaded at startup, and the reloader (`DEBUG=true`) watches `.py` files only, not `.md` files. After editing a card, restart the server, or save any `.py` file when the reloader is on.
+**Card edits not showing up** — cards are loaded at startup, and the reloader (`--debug`) watches Python files only. Restart the server after editing a card.
 
 **`ValueError: Unknown topic` on startup** — every card's `**Topic:**` must be listed under `[topics]` in `site.toml`. To add a topic, add its entry (name and colour) there first, then create its cards in a new `cards/<topic>/` directory.
 

@@ -3,9 +3,9 @@ name = "quant-finance-flash-cards"
 version = "0.1.0"
 description = "Bite-sized revision flash cards for Quantitative Finance exams and interviews, designed for accessibility and clarity."
 requires-python = ">=3.14"
+# The engine.  Upgrade by changing the tag under [tool.uv.sources].
 dependencies = [
-    "flask>=3.1.3",
-    "markdown-it-py>=4.0.0",
+    "flash-cards",
 ]
 
 [project.urls]
@@ -13,20 +13,16 @@ Repository = "https://github.com/koysor/quant-finance-flash-cards"
 
 [dependency-groups]
 dev = [
-    "aiohttp>=3.13.3",
     "pytest>=8.0.0",
-    "pytest-cov>=7.1.0",
-    "pytest-flask>=1.3.0",
     "ruff>=0.17.1",
     "ty>=1.2.0",
 ]
 
+[tool.uv.sources]
+flash-cards = { git = "https://github.com/koysor/flash-cards", tag = "v1.0.0" }
+
 [tool.pytest.ini_options]
-# Each app test copies the ~10 MB graph.db into its own tmp_path, about
-# 570 MB per run. Keeping every run's directories (pytest keeps the last
-# three) fills a small tmpfs /tmp and SQLite then fails with "disk I/O
-# error". Keep temp directories only for failed tests, for debugging.
-tmp_path_retention_policy = "failed"
+testpaths = ["tests"]
 
 [tool.ruff.lint]
 # Bug-catching rules only (syntax errors, undefined names, unused imports).

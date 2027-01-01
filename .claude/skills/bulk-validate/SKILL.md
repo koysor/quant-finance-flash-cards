@@ -13,8 +13,8 @@ Target: $ARGUMENTS (topic directory name like `financial-maths`, or omit to chec
 The mechanical rules (structure, metadata, topic, tags, spelling, maths syntax, section length) are checked by a script, so do not re-check them by reading cards:
 
 ```bash
-uv run python scripts/check_cards.py                    # all cards
-uv run python scripts/check_cards.py cards/<topic>      # one topic
+uv run flash-cards check                       # all cards
+uv run flash-cards check . cards/<topic>      # one topic
 ```
 
 With a path argument it also lists warnings (tag count, section length).

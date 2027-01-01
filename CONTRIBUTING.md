@@ -148,10 +148,10 @@ The colour cascades automatically to card tiles, the graph, content headings, an
 Run `uv run pytest` for the automated tests, then start the server and check:
 
 ```bash
-FLASK_DEBUG=1 uv run python run.py
+uv run flash-cards serve
 ```
 
-(In PowerShell: `$env:FLASK_DEBUG=1; uv run python run.py`. `bash launch_app.sh` or `launch_app.bat` does the same.)
+(`bash launch_app.sh` or `launch_app.bat` does the same.)
 
 1. Your card appears on the index page under the correct topic
 2. The card detail page renders correctly, including maths
@@ -160,5 +160,5 @@ FLASK_DEBUG=1 uv run python run.py
 The live site is a static build. CI runs it on every pull request and fails on any broken link. To run it yourself (Linux or WSL only, because some tag names are not valid Windows file names):
 
 ```bash
-uv run python scripts/build_static.py --prefix /flashcards --out dist
+uv run flash-cards build
 ```
