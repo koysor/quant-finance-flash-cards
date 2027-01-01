@@ -85,6 +85,8 @@ uv run flash-cards build     # into dist/
 
 ## Stack
 
+Provided by the engine:
+
 | Layer | Technology |
 |---|---|
 | Server | Python 3.14, Flask 3 |
@@ -105,6 +107,7 @@ resources.json  Per-card learning resources (websites, videos)
 notation.json   LaTeX symbol meanings for the Notation sidebar and hover tooltips
 key-terms.json  Plain variable meanings (dW, S, …) for the Key Terms sidebar
 site.toml       Site settings: names, URL prefix, section headings, topics and colours
+AUTHORING.md    Audience, style and sources for writing cards
 tests/          Checks on this site's content and settings
 graph.db        Runtime only — gitignored, fully regenerable
 ```
@@ -137,4 +140,4 @@ The flash cards in this repository are generated with [Claude Opus](https://www.
 
 ## Adding a card
 
-Create a `.md` file in the appropriate `cards/<topic>/` directory and restart the server. It goes live on the next push to `main`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the required format and content rules.
+Create a `.md` file in the appropriate `cards/<topic>/` directory and restart the server. It goes live on the next push to `main`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the required format, content rules and Claude Code skills, and [AUTHORING.md](AUTHORING.md) for who the cards are written for.

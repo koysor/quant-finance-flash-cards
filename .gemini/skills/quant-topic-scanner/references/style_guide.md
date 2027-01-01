@@ -65,7 +65,7 @@ A stock is bought for £50 and sold for £55 a year later, having paid a £1 div
 $$R = \frac{55 - 50 + 1}{50} = \frac{6}{50} = 12\%$$
 
 ## Remember
-Using **returns** (rather than raw price changes) is the fundamental starting point for almost all quantitative modeling. It normalises data, allowing a £5 stock and a £500 stock to be compared on equal footing.
+Using **returns** (rather than raw price changes) is the fundamental starting point for almost all quantitative modelling. It normalises data, allowing a £5 stock and a £500 stock to be compared on equal footing.
 
 ### Portfolio Weights
 # Portfolio Weights

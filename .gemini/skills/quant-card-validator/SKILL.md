@@ -5,7 +5,7 @@ description: Validate quantitative finance flash card structure, metadata, Briti
 
 # Quant Card Validator
 
-This skill ensures all flash cards adhere to the project's strict "source of truth" architecture and stylistic requirements.
+This skill ensures all flash cards adhere to the project's strict "source of truth" architecture and stylistic requirements, set out in `AUTHORING.md`. Start by running `uv run flash-cards check . <path>`, which checks the structure, metadata, topic and spelling.
 
 ## Validation Checklist
 
@@ -14,6 +14,7 @@ This skill ensures all flash cards adhere to the project's strict "source of tru
 - **Metadata Fields**: Must include exactly these fields in this order:
   - `**Topic:** <Topic Name>` (Must match a topic under `[topics]` in `site.toml`)
   - `**Tags:** tag1, tag2` (Comma-separated)
+  - `**Created:** YYYY-MM-DD` (optional, but expected on new cards)
   - `**Author:** <Name/Model>`
 - **Separator**: A horizontal rule `---` must follow the metadata.
 - **Required Sections**: Must contain these `## ` headers in order:
@@ -23,16 +24,7 @@ This skill ensures all flash cards adhere to the project's strict "source of tru
   - `## Remember`
 
 ### 2. Topic Consistency
-The `**Topic:**` field must be one of these existing categories:
-- Calculus
-- Derivatives
-- Financial Mathematics
-- Linear Algebra
-- Mathematical Notation
-- Probability
-- Risk
-- Statistics
-- Stochastic Processes
+The `**Topic:**` field must exactly match a topic under `[topics]` in `site.toml`.
 
 ### 3. British English (Mandatory)
 Flag and fix any American spellings. Common targets:

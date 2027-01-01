@@ -6,7 +6,7 @@ This file provides context and instructions for the **Quantitative Finance Flash
 
 ## Project Overview
 
-A Flask-based web application that manages revision flash cards for Quantitative Finance. The project is designed with a "source of truth in the filesystem" architecture, where card content and relationships are stored in Markdown and JSON files, while a SQLite database acts as a disposable, regenerable cache.
+Revision flash cards for Quantitative Finance, published as a static site. This repo is the *site*: card content and relationships in Markdown and JSON files, plus settings in `site.toml`. The application that renders them is the [flash-cards engine](https://github.com/koysor/flash-cards). [AUTHORING.md](AUTHORING.md) says who the cards are for and how to write them.
 
 ### Agent Skills
 The project includes specialized Gemini skills to automate workflows:
@@ -16,7 +16,7 @@ The project includes specialized Gemini skills to automate workflows:
 - **`quant-katex-specialist`**: Ensures consistent LaTeX formatting using `notation.json`.
 - **`quant-resource-manager`**: Manages external links in `resources.json` and updates project statistics.
 
-### Core Technologies
+### Core Technologies (in the engine)
 - **Backend:** Python 3.14, Flask 3, SQLite (standard library)
 - **Frontend:** Jinja2 templates, Vanilla CSS (CSS custom properties), KaTeX (maths rendering), vis-network (graph visualisation)
 - **Package Management:** [uv](https://docs.astral.sh/uv/)
@@ -90,7 +90,7 @@ Cards are stored in `cards/<topic>/<slug>.md`. They MUST follow a strict format 
 ...
 ```
 
-- **Required fields:** `**Topic:**`, `**Tags:**` and `**Author:**` are extracted by regex; a card missing any of them raises `ValueError` at startup. `**Created:**` is conventional but not parsed — it is stripped from the rendered output, and `/recent` sorts by the file's modification time instead.
+- **Required fields:** the title, `**Topic:**` and `**Tags:**` are extracted by regex; a card missing any of them raises `ValueError` at startup. `uv run flash-cards check` also requires `**Author:**` and the `---` line. `**Created:**` is optional to both: it orders `/recent`, which otherwise falls back to the file's modification time, so set it on new cards.
 - **British English:** Use British spelling (e.g., "normalised", "behaviour").
 - **Maths:** Use `$...$` for inline and `$$...$$` for display maths (KaTeX).
 - **Topic Identity:** Topics must match keys in the `[topics]` table of `site.toml`.

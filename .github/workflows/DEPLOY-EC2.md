@@ -29,7 +29,7 @@ Runs on the same branch are queued, never run in parallel (`concurrency`), so tw
 
 The `site` job is the engine's reusable workflow, pinned to the same tag as the dependency in `pyproject.toml`. This repo passes it the names and secrets below; how it builds, publishes and checks the site is described under [Deploy a site](https://github.com/koysor/flash-cards#deploy-a-site) in the engine's README.
 
-The build takes about a minute and produces about 7,450 pages (about 220 MB, a 22 MB tarball). It has to run on Linux, because tags such as `P(A|B)` are not valid Windows file names. Locally, use WSL.
+The build takes about a minute and produces about 7,600 pages (about 160 MB, a 12 MB tarball). It has to run on Linux, because tags such as `P(A|B)` are not valid Windows file names. Locally, use WSL.
 
 A release goes to `~/flashcards-site/releases/<sha>`, and `~/flashcards-site/current` is repointed at it. The live check fetches `/flashcards/`, `/flashcards/graph` and a card page over HTTPS.
 

@@ -59,7 +59,7 @@ Every card needs the title, the metadata fields and all four sections, in this e
 
 ### Metadata rules
 
-The loader requires `# Title`, `**Topic:**` and `**Tags:**`. `**Created:**` and `**Author:**` are optional to the loader, but include both on new cards. Do not add a `**Level:**` field; it is not a recognised field.
+The app will not start without `# Title`, `**Topic:**` and `**Tags:**`, and `uv run flash-cards check` (which the tests run) also requires `**Author:**`. `**Created:**` is optional, but include it on new cards. Do not add a `**Level:**` field; it is not a recognised field.
 
 **`**Topic:**`** must exactly match one of the topics under `[topics]` in `site.toml`:
 
