@@ -19,7 +19,7 @@ dev = [
 ]
 
 [tool.uv.sources]
-flash-cards = { git = "https://github.com/koysor/flash-cards", tag = "v1.0.0" }
+flash-cards = { git = "https://github.com/koysor/flash-cards", tag = "v1.1.0" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
