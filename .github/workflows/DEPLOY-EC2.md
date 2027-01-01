@@ -1,6 +1,6 @@
 # Deploying the flash cards
 
-The live site, https://koysor.duckdns.org/flashcards/, is a set of static files. [`deploy-ec2.yml`](deploy-ec2.yml) renders every page with the Flask app at build time and copies the result to the shared EC2 instance. Caddy, which belongs to the `quant-finance` repo, serves the files there directly. No Python runs on the server.
+The live site, https://koysor.duckdns.org/flashcards/, is a set of static files. [`deploy-ec2.yml`](deploy-ec2.yml) tests the content, then calls the engine's [`deploy-site.yml`](https://github.com/koysor/flash-cards/blob/main/.github/workflows/deploy-site.yml), which renders every page at build time and copies the result to the shared EC2 instance. Caddy, which belongs to the `quant-finance` repo, serves the files there directly. No Python runs on the server.
 
 ```
 Internet (HTTPS :443)
@@ -14,41 +14,24 @@ Caddy (quant-finance/docker/Caddyfile)
 ## Workflow
 
 ```
-test ──► static-build ──► publish-static (SSH upload ──► live check)
+test ──► site / build ──► site / publish (SSH upload ──► live check)
 ```
 
 | Event | Behaviour |
 |---|---|
 | Push to `main` | Runs everything, including the publish |
-| Pull request to `main` | Runs `test` and `static-build`, so a broken link fails the PR; no publish |
+| Pull request to `main` | Runs `test` and `site / build`, so a broken link fails the PR; no publish |
 | `workflow_dispatch` | Manual run from the Actions tab |
 
 Runs on the same branch are queued, never run in parallel (`concurrency`), so two publishes cannot prune each other's release.
 
-### test
+`test` runs `uv sync --locked`, then `uv run pytest -q`, which checks every card and edge. Ruff and `ty` then run, so a lint or type error stops the publish.
 
-`uv sync --locked`, then `uv run pytest -q`, which checks every card and edge. Ruff and `ty` then run, so a lint or type error stops the publish.
+The `site` job is the engine's reusable workflow, pinned to the same tag as the dependency in `pyproject.toml`. This repo passes it the names and secrets below; how it builds, publishes and checks the site is described under [Deploy a site](https://github.com/koysor/flash-cards#deploy-a-site) in the engine's README.
 
-### static-build
+The build takes about a minute and produces about 7,600 pages (about 160 MB, a 12 MB tarball). It has to run on Linux, because tags such as `P(A|B)` are not valid Windows file names. Locally, use WSL.
 
-Runs the [engine](https://github.com/koysor/flash-cards)'s `flash-cards build --prefix /flashcards --out dist` and uploads `dist` as a tarball artifact. The build:
-
-- requests every page through the Flask test client with `X-Forwarded-Prefix: /flashcards`, so `url_for` puts the prefix on every link;
-- writes `/a/b` as `a/b.html`, `/` as `index.html`, plus `404.html`, `recent.json`, `search-data.json` and a copy of the engine's `static/` files;
-- fails if a page does not return 200, or if any page links to a file it did not write.
-
-It takes about a minute and produces about 7,450 pages (about 220 MB, a 22 MB tarball). It has to run on Linux, because tags such as `P(A|B)` are not valid Windows file names. Locally, use WSL.
-
-### publish-static
-
-Push and manual runs only. It writes the `EC2_SSH_KEY` secret and an `ec2` host alias to `~/.ssh/config` and uses the runner's own `ssh`. It connects only to a server holding the key in the `EC2_HOST_KEY` variable. It doesn't use `appleboy/ssh-action`, which downloads a binary from GitHub releases on every run. Over one SSH connection it then:
-
-1. streams the tarball into `~/flashcards-site/releases/<sha>.tmp`, then renames it to `releases/<sha>`;
-2. repoints `~/flashcards-site/current` at it in one rename (`ln -sfn` + `mv -T`). The link target is relative, so it also resolves inside the Caddy container;
-3. deletes all but the three newest releases, never the live one;
-4. removes the old gunicorn container and its image if they are still there (a no-op once gone).
-
-A final step fetches `/flashcards/`, `/flashcards/graph` and a card page over HTTPS.
+A release goes to `~/flashcards-site/releases/<sha>`, and `~/flashcards-site/current` is repointed at it. The live check fetches `/flashcards/`, `/flashcards/graph` and a card page over HTTPS.
 
 ## Caddy
 

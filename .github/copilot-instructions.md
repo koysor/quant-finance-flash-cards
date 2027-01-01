@@ -16,9 +16,9 @@ Startup scans the card library; allow it to finish and treat malformed-card
 errors as failures.
 
 In CI, `code-quality.yml` runs Ruff and ty. `deploy-ec2.yml` runs pytest, Ruff
-and ty (`test`) and the full static build with its link check (`static-build`)
-on pull requests as well as pushes; `publish-static`, which copies the site to
-EC2, runs only on pushes to `main`. The static build needs Linux:
+and ty (`test`), then calls the engine's `deploy-site.yml` (`site`): the full
+static build with its link check runs on pull requests as well as pushes; the
+copy to EC2 does not run on pull requests. The static build needs Linux:
 `uv run flash-cards build`.
 
 ## Architecture and sources of truth
@@ -45,7 +45,10 @@ application code here.
   both on new cards. Follow them with `Definition`, `Key Formula`, `Example`,
   and `Remember` sections. The loader extracts metadata by exact-format
   patterns; a missing required field or a topic not in
-  `site.toml` prevents startup.
+  `site.toml` prevents startup. `uv run flash-cards check` (run by the tests)
+  also requires `Author` and the `---` line after the metadata.
+- `AUTHORING.md` sets the audience, what each section must do and the preferred
+  sources.
 - Keep cards concise, use British English, and connect the `Remember` section
   to quantitative finance. Use `$...$` and `$$...$$` for KaTeX.
 - In Markdown table cells, avoid raw `|` in LaTeX and avoid multiline LaTeX

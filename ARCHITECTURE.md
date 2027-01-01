@@ -18,10 +18,11 @@ site.toml      ─┘
 | Names, URL prefix, section headings, topics and colours | `site.toml` |
 | Engine version | the `tag` under `[tool.uv.sources]` in `pyproject.toml` |
 | Loading, database, routes, templates, styling, static build, checks | the engine repo (its `CLAUDE.md` describes the design) |
-| Deployment | `.github/workflows/`, served by Caddy from the `quant-finance` repo |
+| How to write cards | `AUTHORING.md` (audience and style), `CONTRIBUTING.md` (format) |
+| Deployment | `.github/workflows/deploy-ec2.yml`, which calls the engine's `deploy-site.yml`; Caddy from the `quant-finance` repo serves the files |
 
 A card's ID is its path under `cards/` without `.md`. Moving a card changes its ID and breaks edges and resources that refer to it.
 
 ## Deployment
 
-Production is static: on a push to `main`, CI runs `flash-cards build` and copies the files to the shared EC2 instance. No Python runs on the server. See [`.github/workflows/DEPLOY-EC2.md`](.github/workflows/DEPLOY-EC2.md) for the workflow, Caddy configuration and rollback.
+Production is static: on a push to `main`, CI tests the content, then the engine's deploy workflow runs `flash-cards build` and copies the files to the shared EC2 instance. No Python runs on the server. See [`.github/workflows/DEPLOY-EC2.md`](.github/workflows/DEPLOY-EC2.md) for the workflow, Caddy configuration and rollback.

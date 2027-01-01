@@ -28,6 +28,8 @@ After significant changes, update the global card and edge counts in `README.md`
 - **Action**: Use `uv sync` to ensure the environment matches the `pyproject.toml`.
 
 ## Resource Quality Guidelines
+`AUTHORING.md` has the preferred sources in order.
+
 - **Websites**: Prefer **Paul's Online Math Notes**, **Wolfram MathWorld**, **Investopedia**, or academic lecture notes.
 - **Videos**: Prefer **3Blue1Brown**, **Khan Academy**, **MIT OpenCourseWare**, or **Wilmott** channel content.
 - **Titles**: Titles should be concise and mention the source (e.g., "Khan Academy — Chain Rule").

@@ -15,10 +15,10 @@ This skill automates the creation of a new flash card, ensuring it follows all p
 - Choose the most appropriate topic for the new concept.
 
 ### Step 2: Write the Card
-Create the card at `cards/<topic-slug>/<concept-slug>.md` using the standard format:
+Read `AUTHORING.md`, then create the card at `cards/<topic-slug>/<concept-slug>.md` using the standard format:
 - **British English** (e.g., *normalised*, *behaviour*, *colour*).
 - **A Level standard** mathematics (rigorous but accessible).
-- **Sections**: `# Title`, `**Topic:**`, `**Tags:**`, `**Author:**`, `---`, `## Definition`, `## Key Formula`, `## Example`, `## Remember`.
+- **Sections**: `# Title`, `**Topic:**`, `**Tags:**`, `**Created:**`, `**Author:**`, `---`, `## Definition`, `## Key Formula`, `## Example`, `## Remember`.
 - **The "Remember" Test**: Ensure the `## Remember` section explicitly connects the maths to a quantitative finance application.
 
 ### Step 3: Map Graph Edges

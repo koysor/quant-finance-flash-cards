@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This repo holds **content and settings only**. The Flask app, templates, styling, static build, card checks and link checker come from [`flash-cards`](https://github.com/koysor/flash-cards), installed as a dependency pinned to a tag. Never copy engine code back here.
 
 - **To change behaviour or appearance**, work in the engine repo (a sibling clone, `../flash-cards`) and follow its `CLAUDE.md`. Try it against these cards with `uv run --with-editable ../flash-cards flash-cards serve`.
-- **To take a new engine version**, change the `tag` under `[tool.uv.sources]` in `pyproject.toml`, run `uv lock`, and open a pull request; CI builds the whole site with it.
+- **To take a new engine version**, change the `tag` under `[tool.uv.sources]` in `pyproject.toml` and the matching `@tag` in `.github/workflows/deploy-ec2.yml`, run `uv lock`, and open a pull request; CI builds the whole site with it.
 - **Settings** specific to this site (names, URL prefix, browser storage prefix, section headings, topics and colours, unchecked link domains) are in `site.toml`. Keep `storage_prefix` empty: readers' progress is saved under unprefixed keys.
 
 ## Environment
@@ -44,7 +44,7 @@ if [ "$code" != "200" ]; then echo "FAILED ($code)"; tail -30 app.log; fi
 
 ## Testing
 
-`uv run pytest` checks this site's content and settings: every card and edge must pass `flash-cards check`, so an error blocks the deploy (tag count and section length only warn). The engine has its own tests. CI's `static-build` job renders every page and fails on a broken internal link.
+`uv run pytest` checks this site's content and settings: every card and edge must pass `flash-cards check`, so an error blocks the deploy (tag count and section length only warn). The engine has its own tests. CI's `site / build` job renders every page and fails on a broken internal link.
 
 After changing cards, also start the server and check:
 1. The card appears on the index page under the correct topic
@@ -89,6 +89,8 @@ Each card is a single `.md` file in `cards/<topic>/`. The loader uses regex (not
 
 ## Remember
 ```
+
+[AUTHORING.md](AUTHORING.md) says who the cards are for, what each section must do and which sources to use. The card skills (`generate-card`, `validate-card` and others) come from the `koysor-skills` plugin in the `repo-tools` repo, not from this one.
 
 **Content rules:**
 - British English throughout (e.g. "normalised", "behaviour", "recognise")

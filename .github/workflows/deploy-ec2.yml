@@ -33,116 +33,19 @@ jobs:
           uv run ruff format --check .
           uv run ty check
 
-  static-build:
+  # Builds the static site with the engine's workflow and, except on pull
+  # requests, publishes it to ~/flashcards-site, which Caddy (quant-finance
+  # repo) serves at /flashcards/.  Keep the tag the same as in pyproject.toml.
+  site:
     needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v7
-
-      # Renders every page and fails if any page links to a file that was not
-      # written, so this also runs on pull requests.  Linux only: tags such as
-      # P(A|B) cannot be Windows file names.
-      - name: Render the static site
-        run: |
-          uv sync --locked
-          uv run flash-cards build --prefix /flashcards --out dist
-          tar czf site.tar.gz -C dist .
-          ls -l site.tar.gz
-
-      - name: Upload the site
-        uses: actions/upload-artifact@v7
-        with:
-          name: static-site
-          path: site.tar.gz
-          retention-days: 7
-
-  publish-static:
-    needs: static-build
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download the site
-        uses: actions/download-artifact@v8
-        with:
-          name: static-site
-
-      - name: Set up SSH
-        env:
-          EC2_HOST: ${{ secrets.EC2_HOST }}
-          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
-          # The server's public host key, as "ssh-ed25519 AAAA..."
-          EC2_HOST_KEY: ${{ vars.EC2_HOST_KEY }}
-        run: |
-          : "${EC2_HOST_KEY:?Set the EC2_HOST_KEY repository variable}"
-          install -m 700 -d ~/.ssh
-          # Connect only to the server holding this key, whatever its address
-          printf 'ec2 %s\n' "$EC2_HOST_KEY" > ~/.ssh/known_hosts
-          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/ec2
-          chmod 600 ~/.ssh/ec2
-          cat >> ~/.ssh/config <<EOF
-          Host ec2
-            HostName $EC2_HOST
-            User ec2-user
-            IdentityFile ~/.ssh/ec2
-            IdentitiesOnly yes
-            BatchMode yes
-            HostKeyAlias ec2
-            StrictHostKeyChecking yes
-            ConnectTimeout 30
-            ConnectionAttempts 3
-            ServerAliveInterval 30
-            ServerAliveCountMax 4
-          EOF
-
-      # Unpacks into ~/flashcards-site/releases/<sha>, then repoints the
-      # "current" symlink in one rename.  The target is relative, so it also
-      # resolves inside the Caddy container, which mounts ~/flashcards-site.
-      # Keeps the three newest releases for a quick rollback (repoint the link).
-      - name: Publish to EC2
-        timeout-minutes: 10
-        env:
-          SHA: ${{ github.sha }}
-        run: |
-          script=$(cat <<REMOTE
-          set -e
-          site=\$HOME/flashcards-site
-          rel=releases/$SHA
-          mkdir -p "\$site/releases"
-          cd "\$site"
-          rm -rf "\$rel.tmp"
-          mkdir "\$rel.tmp"
-          tar xzf - -C "\$rel.tmp"
-          rm -rf "\$rel"
-          mv "\$rel.tmp" "\$rel"
-          # tar gives the directory the archive's mtime; stamp it so the
-          # newest-first pruning below sees publish order.
-          touch "\$rel"
-          ln -sfn "\$rel" current.tmp
-          mv -T current.tmp current
-          ls -1dt releases/*/ | tail -n +4 | grep -vx "\$rel/" | xargs -r rm -rf
-          echo "Published \$rel (\$(du -sh "\$rel" | cut -f1))"
-
-          # The site used to run as a gunicorn container (compose project
-          # "flashcards") from a clone in ~/quant-finance-flash-cards, whose
-          # docker/.env held its SECRET_KEY.  Remove the container, its image
-          # and the clone if still there; a no-op once they are gone.
-          docker ps -aq --filter label=com.docker.compose.project=flashcards | xargs -r docker rm -f
-          docker image rm ghcr.io/koysor/quant-finance-flash-cards:latest 2>/dev/null || true
-          rm -rf "\$HOME/quant-finance-flash-cards"
-          REMOTE
-          )
-          ssh ec2 "$script" < site.tar.gz
-
-      # Caddy (quant-finance repo) serves ~/flashcards-site/current directly,
-      # so the new release is live as soon as the link is repointed.
-      - name: Check the live site
-        run: |
-          # Retries ride out a Caddy restart, e.g. a quant-finance deploy running now.
-          for path in "" graph card/derivatives/black-scholes-equation; do
-            curl -sf -o /dev/null --retry 5 --retry-delay 10 --retry-all-errors "https://koysor.duckdns.org/flashcards/$path"
-            echo "OK /flashcards/$path"
-          done
+    uses: koysor/flash-cards/.github/workflows/deploy-site.yml@v1.1.0
+    with:
+      name: quant-finance
+      remote_dir: flashcards-site
+      live_url: https://koysor.duckdns.org/flashcards/
+      check_paths: graph card/derivatives/black-scholes-equation
+      publish: ${{ github.event_name != 'pull_request' }}
+      host_key: ${{ vars.EC2_HOST_KEY }}
+    secrets:
+      ssh_host: ${{ secrets.EC2_HOST }}
+      ssh_key: ${{ secrets.EC2_SSH_KEY }}
